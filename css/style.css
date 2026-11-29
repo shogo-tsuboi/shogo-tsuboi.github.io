@@ -53,12 +53,16 @@ nav ul {
     border-bottom: none;
 }
 
+.one-column {
+    padding: 0 2em 0 2em;
+}
+
 .two-column {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 3em;
     width: 100%;
-    padding: 1.5em 2em 0 2em;
+    padding: 0 2em 0 2em;
 }
 
 .col-left {
