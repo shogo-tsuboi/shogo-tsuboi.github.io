@@ -135,6 +135,15 @@
 <li>巻末に用語集もついている。手元に置いておいて、辞書代わりに使うこともできる。</li>
 </ul>
 
+
+<div class="share-links" aria-label="この記事を共有">
+    <span>共有:</span>
+    <a class="js-share-x" target="_blank" rel="noopener noreferrer">X</a>
+    <a class="js-share-bsky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+    <a class="js-share-hatena" target="_blank" rel="noopener noreferrer">はてブ</a>
+    <button type="button" class="js-copy-url">URLをコピー</button>
+</div>
+
 </main>
 
 </div>
@@ -146,6 +155,43 @@
 </footer>
 
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "116d3fa4bee14234b390d89c9c17efbb"}'></script><!-- End Cloudflare Web Analytics -->
+
+<script>
+(() => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const url = canonical ? canonical.href : window.location.href;
+    const rawTitle = document.title.replace(/\s*\|\s*坪井祥吾$/, "");
+
+    const encUrl = encodeURIComponent(url);
+    const encText = encodeURIComponent(`${rawTitle} | 坪井祥吾`);
+
+    document.querySelectorAll(".js-share-x").forEach((el) => {
+        el.href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    });
+
+    document.querySelectorAll(".js-share-bsky").forEach((el) => {
+        el.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${rawTitle} | 坪井祥吾 ${url}`)}`;
+    });
+
+    document.querySelectorAll(".js-share-hatena").forEach((el) => {
+        el.href = `https://b.hatena.ne.jp/entry/${url.replace(/^https?:\/\//, "")}`;
+    });
+
+    document.querySelectorAll(".js-copy-url").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(url);
+                const prev = btn.textContent;
+                btn.textContent = "コピー済み";
+                setTimeout(() => { btn.textContent = prev; }, 1500);
+            } catch {
+                window.prompt("URLをコピーしてください:", url);
+            }
+        });
+    });
+})();
+</script>
+
 </body>
 
 </html>

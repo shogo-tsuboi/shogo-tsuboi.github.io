@@ -147,6 +147,38 @@ footer {
     max-width: none !important;
 }
 
+.share-links {
+    margin-top: 2.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #ddd;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.95rem;
+}
+
+.share-links a,
+.share-links button {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid #007E66;
+    border-radius: 4px;
+    color: #007E66;
+    background: transparent;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.share-links a:hover,
+.share-links button:hover {
+    background: #007E66;
+    color: #fff;
+}
+
+
+
 @media (max-width: 900px) {
     body {
         font-size: 16px;
