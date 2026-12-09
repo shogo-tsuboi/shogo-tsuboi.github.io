@@ -88,6 +88,15 @@
 <li>Thomasson, A. L. (2017). &quot;What Can We Do, When We Do Metaphysics?&quot; In G. D’Oro &amp; S. Overgaard (Eds.), The Cambridge Companion to Philosophical Methodology, Cambridge University Press, 101–121.  <a href="https://doi.org/10.1017/9781316344118.007" target="_blank">https://doi.org/10.1017/9781316344118.007</a> （邦訳：「私たちが形而上学を行うとき、私たちは何を行うことができるのか？」『現代思想2020年1月号 特集＝現代思想の総展望2020』松井隆明訳, 2019年, 131–149.）</li>
 </ul>
 
+
+<div class="share-links" aria-label="この記事を共有">
+    <span>共有:</span>
+    <a class="js-share-x" target="_blank" rel="noopener noreferrer">X</a>
+    <a class="js-share-bsky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+    <a class="js-share-hatena" target="_blank" rel="noopener noreferrer">はてブ</a>
+    <a href="#" class="js-copy-url">URLをコピー</a>
+</div>
+
     </main>
 </div>
 
@@ -96,6 +105,43 @@
 <a href="https://philpeople.org/profiles/shogo-tsuboi" target="_blank">PhilPeople</a> <br>
 <a href="https://researchmap.jp/shogo_tsuboi?lang=en" target="_blank">researchmap</a>
 </footer>
+
+<script>
+(() => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const url = canonical ? canonical.href : window.location.href;
+    const rawTitle = document.title.replace(/\s*\|\s*坪井祥吾$/, "");
+
+    const encUrl = encodeURIComponent(url);
+    const encText = encodeURIComponent(`${rawTitle} | 坪井祥吾`);
+
+    document.querySelectorAll(".js-share-x").forEach((el) => {
+        el.href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    });
+
+    document.querySelectorAll(".js-share-bsky").forEach((el) => {
+        el.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${rawTitle} | 坪井祥吾 ${url}`)}`;
+    });
+
+    document.querySelectorAll(".js-share-hatena").forEach((el) => {
+        el.href = `https://b.hatena.ne.jp/entry/${url.replace(/^https?:\/\//, "")}`;
+    });
+
+    document.querySelectorAll(".js-copy-url").forEach((el) => {
+        el.addEventListener("click", async (e) => {
+            e.preventDefault();
+            try {
+                await navigator.clipboard.writeText(url);
+                const prev = el.textContent;
+                el.textContent = "コピー済み";
+                setTimeout(() => { el.textContent = prev; }, 1500);
+            } catch {
+                window.prompt("URLをコピーしてください:", url);
+            }
+        });
+    });
+})();
+</script>
 
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "116d3fa4bee14234b390d89c9c17efbb"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
