@@ -141,7 +141,7 @@
     <a class="js-share-x" target="_blank" rel="noopener noreferrer">X</a>
     <a class="js-share-bsky" target="_blank" rel="noopener noreferrer">Bluesky</a>
     <a class="js-share-hatena" target="_blank" rel="noopener noreferrer">はてブ</a>
-    <button type="button" class="js-copy-url">URLをコピー</button>
+    <a href="#" class="js-copy-url">URLをコピー</a>
 </div>
 
 </main>
@@ -153,8 +153,6 @@
 <a href="https://philpeople.org/profiles/shogo-tsuboi" target="_blank">PhilPeople</a> <br>
 <a href="https://researchmap.jp/shogo_tsuboi?lang=en" target="_blank">researchmap</a>
 </footer>
-
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "116d3fa4bee14234b390d89c9c17efbb"}'></script><!-- End Cloudflare Web Analytics -->
 
 <script>
 (() => {
@@ -177,13 +175,14 @@
         el.href = `https://b.hatena.ne.jp/entry/${url.replace(/^https?:\/\//, "")}`;
     });
 
-    document.querySelectorAll(".js-copy-url").forEach((btn) => {
-        btn.addEventListener("click", async () => {
+    document.querySelectorAll(".js-copy-url").forEach((el) => {
+        el.addEventListener("click", async (e) => {
+            e.preventDefault();
             try {
                 await navigator.clipboard.writeText(url);
-                const prev = btn.textContent;
-                btn.textContent = "コピー済み";
-                setTimeout(() => { btn.textContent = prev; }, 1500);
+                const prev = el.textContent;
+                el.textContent = "コピー済み";
+                setTimeout(() => { el.textContent = prev; }, 1500);
             } catch {
                 window.prompt("URLをコピーしてください:", url);
             }
@@ -191,6 +190,8 @@
     });
 })();
 </script>
+
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "116d3fa4bee14234b390d89c9c17efbb"}'></script><!-- End Cloudflare Web Analytics -->
 
 </body>
 
