@@ -129,10 +129,19 @@ h5 {
 
 footer {
     width: 100%;
-    border-top: 1px solid var(--sub-color);
+    background-color: var(--main-color);
+    color: var(--base-color);
     margin-top: 4em;
     padding: 2em;
     text-align: center;
+}
+
+footer a {
+    color: var(--base-color);
+}
+
+footer a:hover {
+    color: #ffffff;
 }
 
 .formula-container {
@@ -162,11 +171,15 @@ footer {
     border: none;
     background: none;
     font: inherit;
-    color: inherit;
+    color: var(--main-color);
+    text-decoration: underline;
+    text-decoration-style: dotted;
     cursor: pointer;
 }
 
-
+.share-links button:hover {
+    color: var(--sub-color);
+}
 
 @media (max-width: 900px) {
     body {
@@ -192,7 +205,6 @@ footer {
     .col-left {
         position: static;
     }
-
 }
 
 @media print {
