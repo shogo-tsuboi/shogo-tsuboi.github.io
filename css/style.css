@@ -100,7 +100,6 @@ ul li:last-child {
 
 h2 {
     font-size: 1.3em;
-    margin-top: 0;
 }
 
 h3 {
@@ -205,6 +204,7 @@ footer {
 
     .col-left {
         position: static;
+        border-bottom: 1px solid var(--sub-color);
     }
 }
 
