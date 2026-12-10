@@ -30,7 +30,7 @@ header.top-bar {
     align-items: center;
     flex-wrap: wrap;
     gap: 1.5em;
-    padding: 1.5em 2em;
+    padding: 1.5em 2em 0 2em;
     border-bottom: none;
 }
 
@@ -189,7 +189,7 @@ footer {
     header.top-bar {
         flex-direction: column;
         align-items: flex-start;
-        padding: 1.2em 1.25em;
+        padding: 1.2em 1.25em 0 1.25em;
     }
 
     .two-column {
