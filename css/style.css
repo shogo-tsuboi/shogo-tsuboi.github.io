@@ -211,11 +211,11 @@ footer {
     }
     
     .toc h3 {
-        padding-top: 0;
+        margin-top: 0;
     }
     
     .toc ol {
-        padding-tobbom: 0;
+        margin-bottom: 0;
     }
 }
 
