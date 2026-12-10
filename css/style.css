@@ -129,19 +129,10 @@ h5 {
 
 footer {
     width: 100%;
-    background-color: var(--main-color);
-    color: var(--base-color);
+    border-top: 1px solid var(--sub-color);
     margin-top: 4em;
     padding: 2em;
     text-align: center;
-}
-
-footer a {
-    color: var(--base-color);
-}
-
-footer a:hover {
-    color: #ffffff;
 }
 
 .formula-container {
