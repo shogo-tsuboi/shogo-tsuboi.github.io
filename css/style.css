@@ -204,7 +204,10 @@ footer {
 
     .col-left {
         position: static;
-        border-bottom: 1px solid var(--sub-color);
+    }
+    
+    .toc {
+        background-color: gray:
     }
 }
 
