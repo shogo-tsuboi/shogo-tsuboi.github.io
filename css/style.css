@@ -209,6 +209,14 @@ footer {
     .toc {
         border: 1px solid var(--sub-color);
     }
+    
+    .toc h3 {
+        padding-top: 0;
+    }
+    
+    .toc ol {
+        padding-tobbom: 0;
+    }
 }
 
 @media print {
