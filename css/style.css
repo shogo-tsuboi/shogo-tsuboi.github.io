@@ -90,28 +90,59 @@ a:hover {
     color: var(--sub-color);
 }
 
-ul li {
+ul li,
+ol li {
     margin-bottom: 0.5em;
 }
 
-ul li:last-child {
+ul li:last-child,
+ol li:last-child {
     margin-bottom: 0;
 }
 
 h2 {
     font-size: 1.3em;
+    margin-top: 2em;
+    margin-bottom: 0.6em;
 }
 
 h3 {
     font-size: 1.2em;
+    margin-top: 1.6em;
+    margin-bottom: 0.5em;
 }
 
 h4 {
     font-size: 1.1em;
+    margin-top: 1.4em;
+    margin-bottom: 0.4em;
 }
 
 h5 {
     font-size: 1em;
+}
+
+blockquote {
+    margin: 1.5em 0;
+    padding: 0.2em 0 0.2em 1.2em;
+    border-left: 3px solid var(--sub-color);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+}
+
+th,
+td {
+    border-bottom: 1px solid var(--sub-color);
+    padding: 0.5em 0.8em;
+    text-align: left;
+}
+
+th {
+    border-top: 1px solid var(--sub-color);
 }
 
 #profile-picture {
@@ -205,17 +236,19 @@ footer {
     .col-left {
         position: static;
     }
-    
+
     .toc {
         border: 1px solid var(--sub-color);
+        padding: 1em 1.2em;
     }
-    
+
     .toc h3 {
         margin-top: 0;
     }
-    
+
     .toc ol {
         margin-bottom: 0;
+        padding-left: 1.4em;
     }
 }
 
