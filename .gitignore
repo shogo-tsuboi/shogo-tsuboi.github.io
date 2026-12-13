@@ -17,6 +17,7 @@ env/
 .pytest_cache/
 .ruff_cache/
 
-# Local / Build artifacts
+# Drafts & Local artifacts
+drafts/
 *.log
 *.tmp
