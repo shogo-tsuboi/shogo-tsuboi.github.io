@@ -169,6 +169,19 @@ ol li:last-child {
     margin-bottom: 0;
 }
 
+ul.cv-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul.cv-list li {
+    margin-bottom: 0.7em;
+}
+
+ul.cv-list li:last-child {
+    margin-bottom: 0;
+}
+
 h1, h2, h3, h4, h5 {
     line-height: 1.4;
     letter-spacing: -0.01em;
