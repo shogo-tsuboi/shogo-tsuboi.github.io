@@ -1,14 +1,12 @@
 # OS / Editor
 .DS_Store
 Thumbs.db
-desktop.ini
 *~
 *.swp
 *.swo
-.vscode/
-.idea/
 
 # Python
+*.py
 __pycache__/
 *.py[cod]
 *$py.class
@@ -16,6 +14,9 @@ __pycache__/
 .venv/
 venv/
 env/
+.pytest_cache/
+.ruff_cache/
 
-# Drafts（公開サイトに含めない下書き）
-drafts/
+# Local / Build artifacts
+*.log
+*.tmp

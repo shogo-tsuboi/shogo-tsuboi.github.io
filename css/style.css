@@ -384,19 +384,73 @@ footer {
     }
 
     .two-column {
-        grid-template-columns: 1fr;
-        gap: 2em;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
         padding: 1em 1.25em 0 1.25em;
     }
 
-    .col-left {
-        position: static;
+    .two-column > h1,
+    .col-right > article > h1 {
+        order: 1;
+        width: 100%;
+        margin-top: 0;
+        margin-bottom: 0.4em;
+    }
+
+    .col-left:not(:has(#profile-picture)),
+    .col-right,
+    .col-right > article {
+        display: contents;
+    }
+
+    .col-left:not(:has(#profile-picture)) > * {
+        order: 5;
+    }
+
+    .col-left:not(:has(#profile-picture)) > p:first-child {
+        order: 2;
+        margin-top: 0;
+        margin-bottom: 0.6em;
+    }
+
+    .col-left:not(:has(#profile-picture)) > p:not(:first-child) {
+        order: 3;
+        margin-top: 0;
+        margin-bottom: 1.2em;
+        font-size: 0.88em;
+        line-height: 1.65;
+    }
+
+    .col-left:not(:has(#profile-picture)) > .toc {
+        order: 4;
+        margin: 0 0 1.6em 0;
+    }
+
+    .col-right > article > *:not(h1) {
+        order: 5;
+    }
+
+    .col-right > article > h1 + * {
+        margin-top: 0;
+    }
+
+    .col-right > .share-links {
+        order: 6;
+        margin-top: 2rem;
+    }
+
+    .col-right > .to-top {
+        order: 7;
     }
 
     .col-left:has(#profile-picture) {
+        position: static;
+        order: 2;
         display: flex;
         align-items: flex-start;
         gap: 1.25em;
+        margin-bottom: 2em;
     }
 
     #profile-picture {
@@ -445,11 +499,96 @@ footer {
 
     body {
         font-size: 14px;
+        background-color: #FFFFFF;
+    }
+
+    header.top-bar {
+        padding: 0 0 1em 0;
+    }
+
+    nav,
+    .lang-switch,
+    .share-links,
+    .to-top {
+        display: none !important;
+    }
+
+    .one-column {
+        max-width: none;
+        padding: 0;
     }
 
     .two-column {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        max-width: none;
         padding: 0;
+    }
+
+    .two-column > h1,
+    .col-right > article > h1 {
+        order: 1;
+        width: 100%;
+        margin-top: 0;
+        margin-bottom: 0.4em;
+    }
+
+    .col-left:not(:has(#profile-picture)),
+    .col-right,
+    .col-right > article {
+        display: contents;
+    }
+
+    .col-left:not(:has(#profile-picture)) > * {
+        order: 5;
+    }
+
+    .col-left:not(:has(#profile-picture)) > p:first-child {
+        order: 2;
+        margin-top: 0;
+        margin-bottom: 0.6em;
+    }
+
+    .col-left:not(:has(#profile-picture)) > p:not(:first-child) {
+        order: 3;
+        margin-top: 0;
+        margin-bottom: 1.2em;
+        font-size: 0.88em;
+        line-height: 1.65;
+    }
+
+    .col-left:not(:has(#profile-picture)) > .toc {
+        order: 4;
+        margin: 0 0 1.6em 0;
+    }
+
+    .col-right > article > *:not(h1) {
+        order: 5;
+    }
+
+    .col-right > article > h1 + * {
+        margin-top: 0;
+    }
+
+    .col-left:has(#profile-picture) {
+        position: static;
+        order: 2;
+        display: flex;
+        align-items: flex-start;
+        gap: 1.25em;
+        margin-bottom: 2em;
+    }
+
+    #profile-picture {
+        width: 140px;
+        flex-shrink: 0;
+        margin-bottom: 0;
+    }
+
+    #profile-text {
+        flex: 1;
+        min-width: 0;
     }
 
     h1 {
@@ -458,9 +597,18 @@ footer {
 
     h2 {
         font-size: 16px;
+        break-after: avoid;
     }
 
     h3, h4, h5 {
         font-size: 15px;
+        break-after: avoid;
+    }
+
+    footer {
+        background-color: transparent;
+        border-top: 1px solid var(--border-color);
+        margin-top: 3em;
+        padding: 1.5em 0 0 0;
     }
 }
