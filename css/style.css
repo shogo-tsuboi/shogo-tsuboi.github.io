@@ -399,9 +399,14 @@ footer {
     }
 
     .col-left:not(:has(#profile-picture)),
-    .col-right,
+    .col-right:has(> article),
     .col-right > article {
         display: contents;
+    }
+
+    .col-right:not(:has(> article)) {
+        order: 3;
+        width: 100%;
     }
 
     .col-left:not(:has(#profile-picture)) > * {
@@ -535,9 +540,14 @@ footer {
     }
 
     .col-left:not(:has(#profile-picture)),
-    .col-right,
+    .col-right:has(> article),
     .col-right > article {
         display: contents;
+    }
+
+    .col-right:not(:has(> article)) {
+        order: 3;
+        width: 100%;
     }
 
     .col-left:not(:has(#profile-picture)) > * {
