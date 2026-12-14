@@ -147,6 +147,8 @@ a {
     text-decoration-style: dotted;
     text-underline-offset: 0.22em;
     text-decoration-thickness: 1px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
     transition: color 0.15s ease;
 }
 
@@ -334,13 +336,16 @@ footer {
 .formula-container {
     width: 100%;
     overflow-x: auto;
+    overflow-y: visible;
     padding: 1em 0;
 }
 
 .formula-container mjx-container {
-    display: inline-block;
     min-width: 100%;
-    max-width: none !important;
+}
+
+mjx-container:not([display="true"]) {
+    margin: 0 0.08em;
 }
 
 .share-links {
