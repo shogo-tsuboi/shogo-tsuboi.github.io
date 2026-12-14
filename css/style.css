@@ -114,8 +114,30 @@ nav a[aria-current="page"] {
     position: sticky;
     top: 2.5em;
     align-self: start;
+    max-height: calc(100vh - 4em);
+    overflow-y: auto;
+    padding-right: 0.5em;
     font-size: 0.92em;
     color: var(--muted-color);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 149, 147, 0.45) transparent;
+}
+
+.col-left::-webkit-scrollbar {
+    width: 4px;
+}
+
+.col-left::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.col-left::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 149, 147, 0.45);
+    border-radius: 2px;
+}
+
+.col-left::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(148, 149, 147, 0.8);
 }
 
 .col-left > p:first-child,
@@ -438,6 +460,12 @@ mjx-container:not([display="true"]) {
         margin-bottom: 0.4em;
     }
 
+    .col-left {
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
+    }
+
     .col-left:not(:has(#profile-picture)),
     .col-right:has(> article),
     .col-right > article {
@@ -577,6 +605,12 @@ mjx-container:not([display="true"]) {
         width: 100%;
         margin-top: 0;
         margin-bottom: 0.4em;
+    }
+
+    .col-left {
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
     }
 
     .col-left:not(:has(#profile-picture)),
