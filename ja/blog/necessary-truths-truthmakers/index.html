@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+
+    <title>【論文】必然的真理はTruthmakerを持たないのか？ | 坪井祥吾</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="canonical" href="https://shogo-tsuboi.github.io/ja/blog/necessary-truths-truthmakers/" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="※本記事は、拙稿「必然的真理はTruthmakerを持たないのか？」（『科学哲学』第58巻第1号、2025年、25–40頁）の著者最終稿です。">
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <meta property="og:title" content="【論文】必然的真理はTruthmakerを持たないのか？">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://shogo-tsuboi.github.io/ja/blog/necessary-truths-truthmakers/">
+    <meta property="og:image" content="https://shogo-tsuboi.github.io/ja/blog/necessary-truths-truthmakers/ogp.png">
+    <meta property="og:site_name" content="坪井祥吾">
+    <meta property="og:description" content="※本記事は、拙稿「必然的真理はTruthmakerを持たないのか？」（『科学哲学』第58巻第1号、2025年、25–40頁）の著者最終稿です。">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body>
+
+<header class="top-bar">
+    <div class="site-title" id="top"><a href="/ja/">坪井祥吾</a></div>
+    <nav aria-label="Primary">
+        <ul>
+            <li><a href="/ja/">ホーム</a></li>
+            <li><a href="/ja/blog/" aria-current="page">ブログ</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="two-column">
+    <aside class="col-left">
+        <p><time datetime="2026-12-14">2026-12-14</time> 投稿</p>
+        <p>※本記事は、拙稿「必然的真理はTruthmakerを持たないのか？」（『科学哲学』第58巻第1号、2025年、25&ndash;40頁、DOI: <a href="https://doi.org/10.4216/jpssj.58.1_1-25" target="_blank" rel="noopener noreferrer">10.4216/jpssj.58.1_1-25</a>）の著者最終稿をHTML化したものです。</p>
+        <div class="toc">
+            <h3>目次</h3>
+            <ol>
+                <li><a href="#sec-intro">はじめに</a></li>
+                <li><a href="#sec-argument-against">必然的真理はTruthmakerを持たないとする論証</a></li>
+                <li><a href="#sec-two-meaning">「依存する」の二つの意味</a></li>
+                <li><a href="#sec-counterargument">論証への反論</a></li>
+                <li><a href="#sec-tm-for-necessary-truths">必然的真理はどのようなTruthmakerを持つか？</a></li>
+                <li><a href="#sec-conclusion">おわりに</a></li>
+                <li><a href="#references">文献</a></li>
+            </ol>
+        </div>
+    </aside>
+
+    <main class="col-right">
+        <article>
+            <h1 id="article-title">【論文】必然的真理はTruthmakerを持たないのか？</h1>
+
+            <section class="abstract">
+                <h2>Abstract</h2>
+                <p>
+                    There is a widely accepted claim that necessary truths lack truthmakers. The (implicit) argument for this claim hinges on the ideas that necessary truths hold regardless of what exists, and that truth depends on the existence of its truthmaker. By analyzing the role of dependence in truthmaking, the claim that necessary truths cannot have truthmakers is challenged. I distinguish two senses of &ldquo;dependence&rdquo; and argue that necessary truths can have a &ldquo;productive&rdquo; kind of truthmaker. Finally, I propose an account of truthmakers for a certain class of necessary truths&mdash;&mdash;metaphysical necessities&mdash;&mdash;based on essentialism.
+                </p>
+            </section>
+
+            <h2 id="sec-intro">1. はじめに</h2>
+
+            <p>
+                真なる命題について、それが存在するおかげでその命題が真になるようなものを、その命題の truthmaker と言う [1]。最も単純な仕方では、truthmakerなる概念は次のように定義される。
+            </p>
+            <div class="inline-note">
+                <p><strong>[1]</strong> 本稿では、truthmaker はどのような存在論的カテゴリーに属するものであるのか&mdash;&mdash;事態 (states of affairs) なのか、トロープ (trope) なのか、として対象 (qua-object) なのか&mdash;&mdash;という問題についてなんの仮定も置かない（この点については秋葉 (2014) を参照）。以下では、事例に応じて、日本語の響きとしてもっとも自然に感じられるものをtruthmakerとしている（ときには個体、ときには事態、というように）が、読者は自身の形而上学に馴染むように、適当に事例を読み替えてよい。</p>
+            </div>
+            <dl>
+                <dt><strong>(Truthmaker)</strong></dt>
+                <dd>存在者$e$が命題$\phi$のtruthmakerである iff $\phi$が真であることは$e$が存在することに依存する (depends on)。</dd>
+            </dl>
+            <p>
+                （この定義が述べる内容は、定義項に現れる「依存する」という語の意味しだいで変わるが、この点はまさしく<a href="#sec-two-meaning">第3節</a>の主題である。）例えば、「月が存在する」という命題のtruthmakerは、月そのものだろう。というのも、その命題は、月という天体が存在することのおかげで真になっているように思われるからである。
+            </p>
+            <p>
+                Truthmaker理論は、上述のような、真理と存在にかんする素朴な考えを形而上学理論に仕立て上げたものである。上の例からも示唆されるように、truthmaker理論は、真理についての実在論的な見解&mdash;&mdash;<strong>真理は存在に依存する</strong> (truth depends on being)&mdash;&mdash;と、不可分ではないにせよ、強い結びつきを持つ。そして、この実在論的な考えを推し進めると、「全ての真理は、何らかのtruthmakerを持つ」という主張に至る。これを<strong>全面主義</strong> (Maximalism) と言う。全面主義は次のように定式化される (Armstrong 2004, 5)。
+            </p>
+            <dl>
+                <dt><strong>（全面主義）</strong></dt>
+                <dd>任意の命題$\phi$について、$\phi$が真であるならば、$\phi$のtruthmakerが存在する。</dd>
+            </dl>
+            <p>
+                Truthmakingなる考え方を受け入れるならば全面主義をとらなければならない、というわけではない。しかしながら、「真理は存在に依存する」というスローガンがtruthmaker理論の背後にある以上、全面主義はデフォルトの立場だとは言ってよいだろう。というのも、そのスローガンが意味するところは、素直に解釈すれば、「一般に、何が真であるかは、何が存在するかに依存する」というものだろうからである。これは、少なくとも一見したところ、全面主義とよく似ている。
+            </p>
+            <p>
+                ところが、全面主義には多くの反論が寄せられる。中でも本稿で取り上げるのは、必然的真理はtruthmakerを持たない、とする反論である [2]。反論の内容は<a href="#sec-argument-against">第2節</a>で詳しく見るが、ここで概要だけ明らかにしておくと、それは次のようなものである。「必然的真理というのは、どのような状況であっても、何が存在しても真であるような命題のことだ。これはつまり、必然的真理が真であるのは、何が存在するのかには依存しないことがらであることを意味する。したがって、必然的真理はtruthmakerを持たない。」
+            </p>
+            <div class="inline-note">
+                <p><strong>[2]</strong> 他には、全称的真理や否定的真理にtruthmakerはない、とするのが代表的な反論である。秋葉 (2014), Armstrong (2004), Asay (2020), MacBride and Daly (2024) などを参照。</p>
+            </div>
+            <p>
+                確かに、この反論は一見したところもっともらしい。だが、本稿ではこの見かけが誤りであると主張する。まず<a href="#sec-argument-against">第2節</a>で、必然的真理はtruthmakerを持たないとする論証の構造を明らかにする。<a href="#sec-two-meaning">第3節</a>で、「依存する」には二つの意味があると主張する。<a href="#sec-counterargument">第4節</a>で、問題の論証に対して反対論証を与える。最後に<a href="#sec-tm-for-necessary-truths">第5節</a>で、ある種類の必然的真理（形而上学的必然性）に対し、それがどのようなtruthmakerを持つのかを論じる。
+            </p>
+
+            <h2 id="sec-argument-against">2. 必然的真理はTruthmakerを持たないとする論証</h2>
+
+            <p>
+                すでに述べた通り、多くの形而上学者は、必然的真理はtruthmakerを持たないということを半ば自明視している [3]。以下はその種の主張の典型的なものである [4]。
+            </p>
+            <div class="inline-note">
+                <p><strong>[3]</strong> 一方で、必然的真理は（実質的な）truthmakerを持つと主張する者も、少数派ではあるが、存在する (Armstrong 2004; Linsky 1994)。また、Asay (2020) は、必然的真理は自明な、非実質的なtruthmakerを持つと主張している。</p>
+                <p><strong>[4]</strong> 他にも、MacBride and Daly (2024, Sect. 2.2), Rodriguez-Pereyra (2006, 190), 高取 (2024, 311 n. 11), 佐金・梶本 (2012) などで、全面主義の典型的な反例として必然的真理のtruthmakerの問題が取り上げられている。</p>
+            </div>
+            <blockquote>
+                <p>特に、必然的真理はtruthmakerを必要としないものと普通は考えられている。というのも、それらは何があろうと（存在しようと）真だからである。(Simons 2005, 254)</p>
+                <p>もちろん、真理のうちには必然的真理（特に分析的真理）と呼ばれるものもあり、それらまでもが世界のうちにtruthmakerをもつと主張するのは無謀かもしれない（例えば〈全ての寡婦は既婚者である〉は世界が何を含んでいようと真だろう）。(秋葉 2011, 118)</p>
+                <p>必然的命題のアイデンティティからそれが真であることが出てくる以上、それを真にするために他の存在者がなぜ存在しなければならないのか私にはわからない。(Mellor 2002, 213)</p>
+            </blockquote>
+            <p>
+                いずれの形而上学者も、必然的真理は何が存在しても真になる、という前提から、必然的真理はtruthmakerを持たない、という結論を導いている。例えば Simons は、必然的真理は「何があろうと（存在しようと）真だ」という前提を置き、そこから「必然的真理はtruthmakerを必要としない」と結論している。また、秋葉は、必然的真理（特に分析的真理）は「世界が何を含んでいようと真だ」という前提に基づき、必然的真理が「世界のうちにtruthmakerをもつと主張するのは無謀かもしれない」と主張している。Mellor については上記の二人ほどはっきりとはしていないが、とはいえ、「必然的命題のアイデンティティ」というのが、何があっても真になるという必然的真理の本質的な特徴を指している、と考えれば、やはり同種の議論を行っているものとみなせる。すなわち、上で引用した形而上学者ら（そしておそらく他の多くの形而上学者らも）は、
+            </p>
+            <dl>
+                <dt><strong>（頑強性）</strong></dt>
+                <dd>任意の存在者$x$について、$\phi$が必然的真理ならば、$x$が存在しなかったとしても$\phi$だっただろう。</dd>
+            </dl>
+            <p>
+                という前提（必然的真理は何が存在するかに対して頑強であるということ）から、必然的真理はtruthmakerを持たない、という結論を導いているように見えるのである。
+            </p>
+            <p>
+                しかしながら、頑強性のみからは、「必然的真理はtruthmakerを持たない」という主張は論理的には出てこない。その主張のためには、さらに追加の前提が必要である。そして、その隠れた前提として直ちに推察されるのは、「真理は存在に依存する」というtruthmaker理論のスローガンである。すなわち、命題の真偽は世界に何が存在するのかに依存しなければならない、というような前提が、頑強性から「必然的真理はtruthmakerを持たない」という主張を導く議論の背後にあるように思われるのである。この前提は、次のような原理としてまとめられる [5, 6]。
+            </p>
+            <div class="inline-note">
+                <p><strong>[5]</strong> 鋭敏性の原理は、truthmakerを論じる文脈ではっきりと取り沙汰されることは少ない。例外として、Asay (2020, 43) が次のように述べるとき、Asayは鋭敏性の原理をほとんど明示的に認めていると言えよう。「だが、〈パンダが存在する〉は、本当に、［パンダの］ジアジアのおかげで真なのだろうか？ 仮に彼女が存在しなかったとしても、パンダが存在するということはおそらく依然として真だっただろう。〈パンダが存在する〉の真理は、ジアジアに特に依存しているわけではないように見える[...]。」</p>
+                <p><strong>[6]</strong> このように定式化される鋭敏性の原理は、いわゆる &ldquo;Truth Supervenes on Being&rdquo; テーゼ (Bigelow 1988; Lewis 2001) とは、似ているが異なる。実際、以下のようにして、鋭敏性の原理とこのテーゼは、全く対照的な結論を導く。&ldquo;Truth Supervenes on Being&rdquo; テーゼは、大まかには、真理は存在にスーパーヴィーンすると主張するものである。よって、「現に真である命題$\phi$が偽になるとしたら、何らかの現に存在するもの$e$が存在しなくなる」という条件が満たされる場合、$e$は$\phi$のtruthmakerだということになる。だが、すると、$\phi$として必然的真理をとると、それは偽になることがありえないため、任意の$e$が上述の条件を空虚に満たすことになる。したがって、任意のものが任意の必然的真理のtruthmaker<strong>である</strong>ことになる。この見解は、必然的真理はtruthmakerを持た<strong>ない</strong>という主張の、ある意味で対極に位置するものと言えよう。Asay (2020) はこの、任意のものが任意の必然的真理のtruthmakerだとする見解を採用している。</p>
+            </div>
+            <dl>
+                <dt><strong>（鋭敏性）</strong></dt>
+                <dd>存在者$e$が命題$\phi$のtruthmakerならば、もし$e$が存在しなかったとすれば$\phi$ではなかっただろう。</dd>
+            </dl>
+            <p>
+                例えば、月が「月が存在する」という命題のtruthmakerだとすれば、たしかに、月が存在しなかったとすれば「月が存在する」という命題は偽だっただろう。その命題の真偽は、月の有無に鋭敏なのである。
+            </p>
+            <p>
+                鋭敏性の原理を用いると、必然的真理がtruthmakerを持たないと言う結論を導く論証は、大筋としては以下のように再構成できる。任意の必然的真理$\phi$について、まさにそれが必然的真理であるということによって、どんなものが存在していようといまいと$\phi$は真だっただろう（頑強性）。このことから、どんな存在者$e$についても、「$e$が存在しなかったとしても$\phi$だっただろう」が導かれる。このことからさらに、「$e$が存在しなかったとしたら$\phi$ではなかっただろう」は成り立たないことが帰結する。（ここでは、すぐ後に述べる規則 (#) を使っている。）これはすなわち、鋭敏性の原理の後件の否定である。よって鋭敏性の原理の対偶により、どんなものも$\phi$のtruthmakerにはならない、と結論される。（論証終わり。）
+            </p>
+            <p>
+                次のように形式化すれば、以上の論証の構造がよりはっきりする。
+            </p>
+            <ol>
+                <li id="arg-1">$\phi$は必然的真理である。（前提）</li>
+                <li id="arg-2">任意の存在者$x$について、$\phi$が必然的真理ならば、もし$x$が存在しなかったとしても$\phi$だっただろう。（頑強性）</li>
+                <li id="arg-3">もし$e$が存在しなかったとしても$\phi$だっただろう。（<a href="#arg-1">1</a>, <a href="#arg-2">2</a>, Modus Ponens と全称量化除去より）</li>
+                <li id="arg-4">もし$e$が存在しなかったとしたら$\phi$ではなかっただろう、ということは成り立たない。（<a href="#arg-3">3</a> と規則 # より）</li>
+                <li id="arg-5">$e$が$\phi$のtruthmakerならば、もし$e$が存在しなかったとすれば$\phi$ではなかっただろう。（鋭敏性）</li>
+                <li id="arg-6">$e$は$\phi$のtruthmakerではない。（<a href="#arg-5">5</a> の対偶と <a href="#arg-4">4</a> より）</li>
+                <li id="arg-7">したがって、任意の存在者 $x$ について、$x$は$\phi$のtruthmakerではない。（全称量化導入より）</li>
+            </ol>
+            <p>
+                この論証は形式的に妥当であり [7]、結論も望み通り「どんなものも必然的真理のtruthmakerにはならない」という趣旨のものになっている。
+            </p>
+            <div class="inline-note">
+                <p><strong>[7]</strong> 形式的妥当性を確かめるために、論証を形式化しておこう。$\to, \land, \lnot$は古典論理における通常の文結合子、$\forall$は可能な個体の集合の上を走る全称量化子、$E$は現に存在する個体の全てに、かつそれらのみに当てはまる存在述語とする。さらに、反事実的条件文の二項文オペレーターとして$&gt;$を導入する。そして、「truthmakingオペレーター」として$\mathbf{TM}_{x}$を導入する。（$\mathbf{TM}_{e} P$は「$e$は$\phi$のtruthmakerである」と読む。）以上の言語を用いると、問題の論証は次のように形式化される。</p>
+                <ol>
+                    <li>$\Box \phi$ （前提）</li>
+                    <li>$(\forall x) (\Box \phi \to (\lnot Ex &gt; \phi))$ （頑強性）</li>
+                    <li>$\lnot Ee &gt; \phi$ （1, 2, Modus Ponens と全称量化除去より）</li>
+                    <li>$\lnot(\lnot Ee &gt; \lnot \phi)$ （3 と規則 ## より）</li>
+                    <li>$\mathbf{TM}_{e} \phi \to (\lnot Ee &gt; \lnot \phi)$ （鋭敏性）</li>
+                    <li>$\lnot\mathbf{TM}_{e} \phi$ （5 の対偶と 4 より）</li>
+                    <li>$\therefore (\forall x) \lnot\mathbf{TM}_{x} \phi$ （全称量化導入より）</li>
+                </ol>
+            </div>
+            <p>
+                必然的真理はtruthmakerを持たない、という主張の根拠として、形而上学者らの間で暗黙裡に想定されていると推測される論証は以上の通りである。あくまでこれは推測であるが、とはいえ、ここまでの議論によって、これがそれほど的はずれな推測ではないことは示されたものと思う。少なくとも、上でとりあげた Simons、秋葉、Mellor の主張を上述の形に再構成することは許されるだろう。
+            </p>
+            <p>
+                さて、この論証における実質的な仮定は頑強性と鋭敏性であるが、次節以降で私は、特に鋭敏性の原理が成り立たないということを主張する。仮にそうであれば、論証全体もうまくいかず、それゆえ「必然的真理はtruthmakerを持たない」という結論も、少なくともこの形の論証からは導けないということになる。
+            </p>
+            <p>
+                しかし、次節に移る前に、この論証に含まれる小さな問題についてコメントしたい。その小さな問題とは、論証の途中で次の推論規則が用いられていることである。
+            </p>
+            <dl>
+                <dt><strong>(#)</strong></dt>
+                <dd>「$\phi$ だったら $\psi$ だっただろう」から、 「$\phi$ だったら $\psi$ ではなかっただろう、ということはない」を導いてよい [8]。</dd>
+            </dl>
+            <div class="inline-note">
+                <p><strong>[8]</strong> この規則は、<strong>(##)</strong> $\phi &gt; \psi / \lnot ( \phi &gt; \lnot \psi )$ と形式化される。</p>
+            </div>
+            <p>
+                $\phi$が不可能な文ではない限り、この規則には特に問題はない。例えば、「雨が降ったら地面が濡れるだろう」から、「雨が降っても地面は濡れないだろう、ということはない」と導くのは、正しい推論であろう。しかしながら、$\phi$が不可能な文&mdash;&mdash;前件が不可能な条件文を counterpossibles という (Kocurek 2021)&mdash;&mdash;であるとき、この規則は問題を引き起こす。というのも、現在広く受け入れられているStalnakerやLewis流の可能世界ベースの意味論だと、前件が不可能であるような条件文は、後件が何であろうと真になる（別の言い方をすれば、counterpossiblesは全て空虚に真ということになる）からである [9]。すると、規則 (#) の前提部分は常に真（counterpossibleだから）だが結論部分は常に偽（counterpossibleの否定だから）ということになり、推論は常に成り立たないということになる。
+            </p>
+            <div class="inline-note">
+                <p><strong>[9]</strong> その種の意味論のもとでは、単純化すれば、「$\phi$ だったら $\psi$ だっただろう」が可能世界$w$で真であることは、$\phi$が成り立つような可能世界のうちで$w$と最も似ている可能世界において$\psi$が成り立つ、ということである。だが、いま $\phi$ は不可能だと仮定しているため、$\phi$が成り立つような可能世界はそもそも存在しない。よって、世界$w$として何をとってもこの条件は空虚に満たされるため、「$\phi$ だったら $\psi$ だっただろう」はどの世界においても真となる。</p>
+            </div>
+            <p>
+                もし、全てのcounterpossibleが空虚に真であるとすると、私たちが問題としている論証にとっても不都合がある。理由は以下の通りである。仮に、論証に登場する存在者$e$が必然的存在者であるとしよう。（必然的真理のtruthmakerが必然的存在者であるとすることは、正しいかどうかはさておき、ごく自然な発想であろう。）すると、「$e$が存在する」は必然的に真であることになり、それゆえ「$e$が存在しない」は不可能ということになる。だが論証の中で、規則 (#) を用いて、「$e$が存在しなかったとしたら$\phi$は偽だっただろう、ということは成り立たない」という主張を導いている。すると「$e$が存在しなかったとしたら$\phi$は偽だっただろう」はcounterpossibleとなり、よって空虚に真であり、それゆえこの主張全体は、残念ながら偽になる。すなわち、Stalnaker-Lewis流の意味論を採用し、かつ$e$が必然的存在者である場合には、上述の論証はうまくいかないのである。
+            </p>
+            <p>
+                Counterpossiblesの問題に対する対処法は二つある。一つは、論証に現れる存在者$e$を偶然的存在者に制限するというものである。この場合は、論証の結論を、「必然的真理は<strong>偶然的な</strong> truthmaker を持たない」と修正すればよい。もう一つの対処法は、全てのcounterpossiblesが空虚に真である、という前提を拒否することである。この方針をとると、条件文のスタンダードな意味論を放棄しなければならなくなるデメリットはあるものの、結論は変えずに済む。また、空虚ではないcounterpossiblesの意味論の研究も最近進んでいるところであり (Kocurek 2021, Sect. 2.2)、こちらの方針にも見込みは十分にある。
+                そこで本稿では、より一般的な主張&mdash;&mdash;必然的真理は、必然的存在者であろうと偶然的存在者であろうと一切の truthmaker を持たない&mdash;&mdash;を結論として持つ、後者の方針を想定して議論する。
+            </p>
+            <p>
+                以上で、必然的真理はtruthmakerを持たないとする論証の再構成と、その論証に現れる小さな問題（counterpossiblesの問題）へのひとまずの対処は完了である。
+                以下では、この論証を掘り崩すことを試みる。問題視するのは、鋭敏性の原理である。
+            </p>
+
+            <h2 id="sec-two-meaning">3. 「依存する」の二つの意味</h2>
+
+            <p>
+                Truthmaker理論のスローガンは、「真理は存在に依存する」というものだった。そして、鋭敏性の原理は、このスローガンが意味するところの一部をより正確に述べ直したものとして意図されていた。だが、真理が存在に「依存する」ということには、少なくとも二通りの読み方があること、そしてそれゆえ、スローガンの正確な意味もまた、鋭敏性の原理によって表されるのとは別のものがあることを、本節と次節で示す。
+            </p>
+            <p>
+                そのために本節では、何かが何かに「依存する」とはどういうことかについての手がかりとして、因果の哲学を参照する。なぜこれを参照するのかといえば、因果の哲学での主要な問題の一つとして因果的な依存とは何かという問題があり、この問題は目下の、真理が存在に依存するとはどういうことか、という問題と構造的な類似性があるからである。
+            </p>
+            <p>
+                参照するのは、<strong>差異形成</strong> (difference-making) としての因果と、<strong>産出</strong> (production) としての因果を別種のものだと捉える見解である (Godfrey-Smith 2009; Hall 2004; Psillos 2009)。差異形成としての因果は、次のように特徴づけられる。出来事$c$が別の出来事$e$を差異形成として引き起こすとは、(i) $c$が生じたとすれば$e$も生じただろうし、(ii) $c$が生じなかったとすれば$e$も生じなかっただろう、ということだ。別の言い方をすれば、原因$c$の生起・不生起が、結果$e$の生起・不生起に何らかの<strong>違いをもたらす</strong> (make a difference) ということである。他方で産出としての因果は、おおよそ次のように特徴づけられる。出来事$c$が別の出来事$e$を産出として引き起こすとは、$c$の生起から$e$の生起に至る、時空的に連続した一連の出来事が存在する、ということだ。換言すれば、$c$が成り立つことが、何らかの因果的なプロセスを経由して、$e$の成立を<strong>生み出す</strong> (produce) ということである。
+            </p>
+            <p>
+                これら二種類の因果は、別個のものだとされる。というのも、一方の実例だが他方の実例ではないような因果関係の例があるからである。
+            </p>
+            <dl>
+                <dt><strong>（差異形成だが産出でない因果）</strong></dt>
+                <dd>私が水やりを忘れたせいで花が枯れたとする。このとき、水やりを忘れたこと ($c$) は花が枯れたこと ($e$) を引き起こしている。そして、仮に水やりを忘れなかったとすれば、花は枯れなかっただろうから、これは差異形成としての因果と言える。だが、原因$c$から結果$e$に至る時空的に連続したプロセスは存在しない。というのも、ここで原因$c$は水やりを忘れるということであり、これは何もしなかったということであって、そして無はいかなる因果的なプロセスも構成しないから。よって、これは産出としての因果ではない [10]。</dd>
+                <dt><strong>（産出だが差異形成でない因果）</strong></dt>
+                <dd>ある暗殺者が標的となる人物を射殺したとする。ただし、別の熟練の暗殺者がバックアップとして控えており、一人目の暗殺者が失敗したときはこのバックアップが標的を必ず殺すことになっていた。このとき、一人目の暗殺者が発砲したこと ($c$) は標的が死んだこと ($e$) を引き起こしている。そして、原因 $c$ から結果 $e$ に至るプロセスが存在する（発射された弾丸が移動し、標的に命中し、......等々）ため、これは産出としての因果である。しかし、仮に一人目の暗殺者が失敗したとしても、バックアップが控えているために、標的は変わらず死んでいただろう。したがって、これは差異形成としての因果ではない [11]。</dd>
+            </dl>
+            <div class="inline-note">
+                <p><strong>[10]</strong> この種の因果は不作為 (omission) と呼ばれる。</p>
+                <p><strong>[11]</strong> この種の因果は先回り (preemption) と呼ばれる。</p>
+            </div>
+            <p>
+                差異形成としての因果と産出としての因果が本当に別種のものであるのかについては議論がある [12]。しかし、上の二つの例は、いずれも、日常的な語り方としては特に奇妙な点はないだろう。そこで本稿では、差異形成と産出を区別すること自体には、概念上の問題はないと仮定する。
+            </p>
+            <div class="inline-note">
+                <p><strong>[12]</strong> 例えば、Corkum (2022) などを参照。</p>
+            </div>
+            <p>
+                私は、因果における差異形成／産出の区別と同様の区別を、真理が存在に「依存する」ということにも適用することを提案する。言い換えると私は、差異形成としてのtruthmakingと、産出としてのtruthmakingを区別する。すなわち、存在者$e$が命題$\phi$を差異形成としてtruthmakeするというのは、(i) $e$が存在したとすれば$\phi$は真だっただろうし、(ii) $e$が存在しなかったとすれば$\phi$は偽だっただろう、ということである。他方で、存在者$e$が命題$\phi$を産出としてtruthmakeするとは、$e$が存在するということから、$\phi$が真であるということに至る、ある種の（非因果的な）プロセスがあるということである。
+            </p>
+            <p>
+                以上の区別について、さらに明確化をしておこう。とはいえ、一つ目の、差異形成としてのtruthmakingは、すでに本稿のここまでの議論に現れているものである。特に、前段落での差異形成としてのtruthmakingの特徴づけの (ii) は、鋭敏性の原理そのものである。したがって、前節冒頭で引用した哲学者らは、陰に陽に、真理の存在への依存を差異形成的に捉えていたものと言える。
+            </p>
+            <p>
+                続いて二つ目、産出としてのtruthmakingなるものは、もう少し説明が必要であろう。特に、「ある種の（非因果的な）プロセス」とは何であるかが明らかではない。だがこれは、産出としての因果におけるプロセスというものの役割と類比的に考えれば、それほど奇妙なものではないとわかる。因果的なプロセスは、原因から結果に至る出来事の連鎖である。この連鎖の役割は、原因が結果を産出するに至る経緯を、順番に説明することを可能にしてくれるという点に存する。先の暗殺者の例で言えば、弾丸が発射されたことで弾丸が高速で移動し、それによって標的の頭部に強い力が加わり、......、そして標的は死に至ったのだ、といった具合である。これと同様に、産出としてのtruthmakingが成立するためには、存在者$e$が存在することから命題$\phi$が真であることに至る、順を追った説明的な関係が成り立っていればよい [13, 14]。例えば、私の家にあるサボテンという存在者は、「私の家にはサボテンまたはアイビーがある」という命題の産出的な意味でのtruthmakerとなるだろう。というのも、サボテンの存在が、「私の家にはサボテンがある」という命題のtruthmakerとなり、そしてこの命題の真理が、選言の意味論的規則にしたがって「私の家にはサボテンまたはアイビーがある」という命題の真理を根拠づける、といった具合で、サボテンの存在から当の命題の真理へと至る非因果的な説明的関係が成り立っているからである。
+            </p>
+            <div class="inline-note">
+                <p><strong>[13]</strong> この考えは、命題の真理が存在するものに依存すると言うためには、その真理に対して、「何らかのTM [= truthmaker] の存在を出発点とした多かれ少なかれ直接的な説明が存在」すればよい、とする秋葉 (2011, Sect. 3.3) の見解と、実質的には同じかもしれない。ただし、秋葉はそのような説明が存在したとしても、その「何らかのTM」は当の真理のtruthmakerではないとする一方で、本稿は、その「何らかのTM」は当の真理の（産出的な意味での）truthmakerであるとする。</p>
+                <p><strong>[14]</strong> しかし、いったい「非因果的な説明的関係」とは何なのか？ この問いに答えることは本稿の射程を越えるが、それは<strong>形而上学的根拠づけ</strong> (metaphysical grounding) として理解されるのがよいように私には思われる (Fine 2012; Rosen 2010; Schaffer 2009)。すなわち、因果プロセスを成り立たせているのが原因から結果に至る因果関係の連鎖であるのと同様に、truthmakingの非因果的なプロセスを成り立たせているのは、存在から真理に至る根拠づけ関係の連鎖だ、と考えるのである（truthmakingを根拠づけによって定義する試みとしては Correia (2014), Kitamura (2016) 等を参照）。ともあれ、ここで重要なのは、その説明的な関係が何と呼ばれるかというよりは、その関係が差異形成的なもの<strong>ではなく</strong>産出的なものだということである。</p>
+            </div>
+            <p>
+                理解の助けとして、産出としてのtruthmakingの実例だが差異形成としてのtruthmakingの実例ではないようなものも与えておこう。
+            </p>
+            <dl>
+                <dt><strong>（産出だが差異形成でないtruthmaking）</strong></dt>
+                <dd>今日はたまたま雨であるとする。このとき、今日は雨だという事態は、「今日は雨であるまたは雨ではない」という命題の産出的なtruthmakerと言えよう。というのも、その事態の存在が「今日は雨である」という命題を真にし、その命題が選言の意味論規則によって「今日は雨であるまたは雨ではない」という命題を真にする、という非因果的なプロセスが存在するからである。しかしながら、これは差異形成としてのtruthmakingではない。というのも、仮に今日がたまたま雨でなかったとすると、今日は晴れや曇りであるはずなので、この場合は「今日は雨ではない」が真になるため、結局「今日は雨であるまたは雨ではない」は変わらず真となるからである。</dd>
+            </dl>
+            <p>
+                （他方で、差異形成だが産出でないtruthmakingの実例を構成することは、少なくとも私にはできなかった。もしそのような実例が存在しないのだとすると、そのことは、少なくともtruthmakingにかんしては、産出のほうが差異形成よりも基礎的であることを示唆する。これは興味深い論点だが、本稿の主題からは外れるため、これ以上は追求しないことにする。）
+            </p>
+            <p>
+                そして、重要なことに、産出としてのtruthmakingは鋭敏性の原理を<strong>満たすとは限らない</strong>。このことは、上述の産出だが差異形成ではないtruthmakingの例においてすでに示されている。今日は雨であるという事態は「今日は雨であるまたは雨ではない」という命題の産出的な意味でのtruthmakerであるが、しかし、この事態が存在しなかったとしても、当の命題は真のままなのである。
+            </p>
+
+            <h2 id="sec-counterargument">4. 論証への反論</h2>
+
+            <p>
+                本節では、必然的真理がtruthmakerを持たないとする論証に反論する。そのために、「産出としてのtruthmaking」として前節で導入したものが、真正のtruthmakingとして認めるに値することを示す。仮にこれが正しければ、前節の終わりで確認したように産出としてのtruthmakingは鋭敏性の原理を満たさないため、この原理に依存した問題の論証は失敗していることになるわけである。
+            </p>
+            <p>
+                私は、産出としてのtruthmakingは真正のtruthmakingだということを支持する二つの議論を提出する。一つは、鋭敏性の原理が、選言的命題にかんするもっともらしい原理と矛盾する、という議論である。もう一つは、truthmakerに期待される機能は、産出者としてのtruthmakerによって十分に果たされる、という議論である。
+            </p>
+
+            <h3 id="sec-disjunction">4.1. 鋭敏性の原理は選言的命題にかんするもっともらしい原理と矛盾する</h3>
+
+            <p>
+                Truthmakingを差異形成としてとらえる見方は、選言的真理のtruthmakerについての広く認められる原理と矛盾する。その原理とは、次のものである。
+            </p>
+            <dl>
+                <dt><strong>（選言の原理）</strong></dt>
+                <dd>$e$が$\phi$のtruthmakerであるならば、$e$は$\phi \lor \psi$のtruthmakerである。（$\psi$は任意の命題。）</dd>
+            </dl>
+            <p>
+                この原理はもっともらしい [15]。例として、「私の家にはサボテンがある」という命題を取り上げよう。また、現に、私の家にはサボテンがあるとしよう。すると、この命題のtruthmakerは（私の家にあるものとしての）そのサボテンと言ってよいだろう。ここでさらに、「私の家にはサボテンまたはアイビーがある」という選言的命題を考える。この選言的命題は真であり、そしてこれがなぜ真であるのかといえば、それは私の家にサボテンがあるからである。すなわち、この選言的命題のtruthmakerは、先の単純な命題と同じ、サボテンである。以上の例はどのような選言的命題にも一般化できるはずであり、したがって選言の原理の正しさを強く支持する。
+            </p>
+            <div class="inline-note">
+                <p><strong>[15]</strong> 選言の原理のもっともらしさについて補足をしておく。（選言の原理）は、次の原理、<br>
+                <strong>(Disjunction Thesis)</strong> $e$が$\phi \lor \psi$のtruthmakerである iff $e$は$\phi$のtruthmakerである、または$e$は$\psi$のtruthmakerである<br>
+                の右から左への方向と同値である。そして、たしかにこのDisjunction Thesisは、truthmakerについての研究の中で、しばしば問題含みのものだと言われる（Read (2000) はこの原理の反例と思われる事例を挙げている）。だが、そのときに問題視されるのは左から右への方向である。左から右への方向、すなわち（選言の原理）については明らかに正しいとするのが共有された見解のように思われる (Restall 1996, 335)。</p>
+            </div>
+            <p>
+                しかしながら、鋭敏性の原理は、この選言の原理と矛盾する。引き続き、「私の家にはサボテンまたはアイビーがある」という選言的命題を例として取り上げよう。この命題のtruthmakerの一つは、すでに見た通り、私の家にあるサボテンといってよいだろう。だが、仮に私の家にサボテンが存在しなかったとしても、この命題は偽になるとは限らない。というのも、サボテンがなくともアイビーがあれば、この命題は真になるからである。したがって、以上の例は鋭敏性の原理の反例となっている。重要なことに、この反例は、どんな選言的命題についても作ることができる。
+            </p>
+            <p>
+                以上の反例により、選言的命題にかんするtruthmakingが差異形成的なものであるとすると、選言の原理と矛盾することがわかる。だが、上で確認した通り、選言の原理はきわめてもっともらしい。とすれば、選言的命題にかんするtruthmakingは差異形成的なものではありえない。そして、現在私たちが得られる唯一の代替案は、産出としてのtruthmakingである。
+            </p>
+
+            <h3 id="sec-function">4.2. Truthmakerに期待される機能は産出者としてのtruthmakerによって十分に果たされる</h3>
+
+            <p>
+                「真理は存在に依存する」というスローガンが述べているのは、真理よりも存在の方が形而上学的に<strong>先立つ</strong> (prior) ということである (Asay 2020, 2)。別の言い方をすれば、命題が真であることは、それ自体で端的に成り立つことではなく、さらに何が存在するのかによって<strong>説明</strong>されなければならない、ということだ (北村 2014)。そして命題のtruthmakerは、まさにこの役割を期待されるものである。つまり、その命題が真であることが、その命題のtruthmakerの存在によって説明される、ということである。
+            </p>
+            <p>
+                産出者としてのtruthmakerは、この説明的役割を十分に果たしてくれる。前節で、産出だが差異形成ではないtruthmakingの例として挙げた、「今日は雨であるまたは雨ではない」という命題のtruthmaker&mdash;&mdash;今日は雨だ、という事態&mdash;&mdash;は、当の命題が真であることを、次のような仕方でよく説明している。すなわち、今日は雨だ、という事態が「今日は雨だ」という命題を真にし、このことと選言についての意味論的規則によって「今日は雨であるまたは雨ではない」という命題が真になる、という具合に、truthmakerから問題の命題の真理に至る順を追った説明が、この産出者としてのtruthmakerのおかげで可能になっているのである。
+            </p>
+            <p>
+                また、この例が、選言的真理の例であることも注目に値する。直前の<a href="#sec-disjunction">第4.1節</a>では、差異形成的なtruthmakerは、選言的真理のtruthmakerにはなりえないということが論じられた。そして今の例では、産出的なtruthmakerは選言的真理のtruthmakerになりうるということが示された。以上から導くべき結論は、少なくとも選言的真理のtruthmakerを突き止めようとする際には、産出的なtruthmakingを勘定に入れなければならない、ということであろう。
+            </p>
+
+            <h2 id="sec-tm-for-necessary-truths">5. 必然的真理はどのようなTruthmakerを持つか？</h2>
+
+            <p>
+                前節までで、必然的真理がtruthmakerを持たないとする論証がうまくいっていないという否定的な主張を行った。本節では、必然的真理がどのようなtruthmakerを持つのかについて、肯定的な主張をいくらか行う。
+            </p>
+            <p>
+                ただし、本節の議論は、二重に制約されている。第一に、本節では、必然的真理一般ではなく、ある特定の種類の必然的真理&mdash;&mdash;<strong>形而上学的な必然性</strong> (metaphysical necessity) と呼ばれるもの&mdash;&mdash;に限って議論する。よって、概念的必然性や論理的必然性などの他の種類の必然性がどのようなtruthmakerを持つのかについて、以下では何も述べない。第二に、本節では、ある特定の形而上学的立場&mdash;&mdash;<strong>本質主義</strong> (essentialism)&mdash;&mdash;を前提する。よって、本質主義に反対する者にとっては、以下の議論は説得力を持たないだろう。紙幅の都合上、以下の議論をより制約のない形に展開することは別稿に譲りたい。本節のねらいは、必然的真理がtruthmakerを持つという考えが全く見込みがないというわけではない、と示すことにある。そして、その一つの根拠として、形而上学的に必然的な真理がtruthmakerを持つということが本質主義から導かれる、と私は主張したいわけである。
+            </p>
+            <p>
+                それでは、まず、形而上学的に必然的な真理とはなにか。その典型例としては、「タマは必然的に猫である」というような真理が挙げられる。この真理は、タマという個体が、必然的に、猫という種に属するということを述べている。全く同タイプの必然的真理として、「ソクラテスは人間である」「エッフェル塔は人工物である」等が挙げられよう。これらの例に共通する特徴は、任意の個体（タマ、ソクラテス、エッフェル塔、......）は、それが現に属しているところの種（猫、人間、人工物、......）に必然的に属する、ということである。
+                続いて、本質主義とはなにか。それは、次のような考えである (Fine 1994; Kripke 1980)。
+            </p>
+            <dl>
+                <dt><strong>（本質主義）</strong></dt>
+                <dd>任意の個体$a$に対して一連の性質$F_1, F_2, \ldots$が存在して、$a$は$F_1, F_2, \ldots$を本質的に持つ。すなわち、これらの性質のいずれかを持たなければ、$a$はもはや$a$ではなくなる。</dd>
+            </dl>
+            <p>
+                本質主義者によれば、例えば、猫のタマは、「猫である」「動物である」「ミケとクロから生まれた」......等々の性質を本質的に持っている。そして、タマは、猫ではなかったらもはやタマではない、と本質主義者は主張するのである [16]。
+            </p>
+            <div class="inline-note">
+                <p><strong>[16]</strong> 本質主義は、ある意味ではきわめて素朴な見解と言える。それゆえ、それに賛同するものも多くいる一方で、批判も少なくない。代表的な批判には、「タマは必然的に猫である」のような本質言明の真偽は文脈依存的だとするものがある (Lewis 1968; 2002; Quine 1953)。だが本節では、こうした批判は単に無視する。</p>
+            </div>
+            <p>
+                以下で提示する議論によって、本質主義を仮定すると、任意の形而上学的に必然的な真理について、それがtruthmakerを持つことが導かれる。さらに、本稿にとって重要なこととして、そのtruthmakerは産出的なtruthmakerでなければならない。というのも、<a href="#sec-argument-against">第2</a>&ndash;<a href="#sec-two-meaning">3節</a>での議論から直ちに導かれるように、必然的真理は差異形成的な意味でのtruthmakerは持ちえないからである。
+            </p>
+            <p>
+                議論はこうである。例として、「タマは必然的に猫である」という形而上学的に必然的な真理を取り上げよう。示したいのは、タマという個体が、その真理の産出的なtruthmakerだということである。よって、「タマが存在する」という事実から、「タマは必然的に猫である」にいたる、何らかの説明的なプロセスが存在すればよい。そこで、猫のタマが存在すると仮定する。すると、「同一性なくして存在者なし」の原則にしたがって、存在する以上、タマは自己同一的である。また、本質主義のテーゼにしたがって、タマは一連の本質的性質$F_1, F_2, \ldots$を持つ。それらのうち一つは、「猫である」という性質であろう。ここで再び本質主義のテーゼにより、タマは、猫であることなくしては、タマではありえなかった。すなわち、タマは、必然的に猫である。以上により、「タマは存在する」から「タマは必然的に猫である」に至る説明的なプロセスが存在するため、タマという個体は「タマは必然的に猫である」という真理のtruthmakerである。
+            </p>
+            <p>
+                以上と同タイプの議論は、タマだけでなく、どんな個体についても適用可能である。したがって、次の一般的な主張が成り立つ。すなわち、任意の個体$a$と、$a$ が持つ任意の必然的性質$F$について、$a$は必然的に$F$だという真理の産出的な意味でのtruthmakerは、$a$そのものである。
+            </p>
+            <p>
+                最後に、以上の議論に対する懸念を解消して、本節を終えたい [17]。その懸念は、タマが存在しないような世界における「タマは猫である」の真理値がどう定まるのかという問題と関連しているため、まずはその問題を確認しよう [18]。問題は次のようなものである。「タマは偶然的存在者であるから、タマが存在しないような可能世界は存在する。ところが、そのような世界においては、タマは猫なのだろうか、それとも猫ではないのだろうか？ 存在しないものが猫である（または猫でない）とはどういうことだろうか？」
+            </p>
+            <div class="inline-note">
+                <p><strong>[17]</strong> 以下の論点は匿名の査読者による。指摘に感謝する。</p>
+                <p><strong>[18]</strong> これはいわゆる「可能な非存在のパズル (the puzzle of possible non-existence)」である。Fine (2005) 参照。</p>
+            </div>
+            <p>
+                この問題に対するよく知られた対処法は、当の真理を、「<strong>タマが存在するならば、</strong>タマは猫である」という条件文に変換するというものである [19]。こうすることにより、タマが存在する世界においてはこの条件文は問題なく真であり、そして、タマが存在しない世界においても、その前件が偽であるために、条件文全体は（空虚に）真になる。ところが、一見したところ、この解決の仕方は、本論文の眼目と緊張関係にある。というのも、条件文に変換されなければならないような特殊な必然的真理がtruthmakerを持つことが、はたして「必然的真理はtruthmakerを持たない」とする見解への反論として機能するかが明らかではないからである。本論文冒頭で挙げたような形而上学者らの見解は、そのような変換を要する特別な必然的真理ではなく、端的な必然的真理（何の条件もなしにすべての可能世界で真になるような真理）がtruthmakerを持たない、とするものであるように見える。もしそうならば、「タマは猫である」のような、条件文への変換を要する必然的真理がtruthmakerを持つと言うだけでは、そのような見解への反論としては不十分である。
+            </p>
+            <div class="inline-note">
+                <p><strong>[19]</strong> この解決策は Kripke (1971, 137) に帰される。この解決策を含む定説とそれらの問題点については Fine (2005, Sect. 4&ndash;5) を見よ。Fine はまた、独自の解決策を提案してもいる (Fine 2005, Sect. 6)。</p>
+            </div>
+            <p>
+                しかし、以上の懸念は当たらない。というのも、本質主義に基づく上述の議論を自然に拡張すれば、端的な必然的真理のうちにもtruthmakerを持つものがある、ということが導かれるからである。そのためには、タマのような偶然的存在者だけではなく、数や集合といった必然的存在者にもまた本質的性質が紐づけられている、ということを認めさえすればよい。例えば、仮に、$2$ という数が、$1$ の後続者であるという性質を本質的に持つとする。すると、先と同じ論法によって、「$2$ は必然的に $1$ の後続者である」という必然的真理は、$2$ をその truthmaker として持つということが導かれる。全く同様にして、任意の必然的存在者に本質的性質を帰属させる言明は、その当の存在者をtruthmakerとして持つと言うことができる。そして重要なことに、「$2$ は必然的に $1$ の後続者である」というような、必然的存在者に本質的性質を帰属させる種類の言明は、その存在者が必然的に存在するがゆえに、あらゆる可能世界において真、つまり、端的な必然的真理である。すなわち、条件文への変換を要する特殊な必然的真理だけでなく、端的にすべての可能世界で成り立つような必然的真理のなかにもまたtruthmakerを持つものがあるということが、以上の議論によって示されたということである。加えて言えば、「$2$ は必然的に $1$ の後続者である」のような必然的存在者についての真理は、明らかに、端的な必然的真理の典型例と呼ぶべきものであろう。したがって、本質主義に基づく本節での私の議論は、「（端的な）必然的真理はtruthmakerを持たない」とする主張への反論として、申し分なく機能するはずなのである。
+            </p>
+            <p>
+                以上から、本質主義に基づいた論法を自然に拡張することで、必然的存在者に本質的性質を帰属させるという種類の端的な必然的真理がtruthmakerを持つと結論できる。ただしもちろん、拡張の際に置いた「偶然的存在者だけでなく必然的存在者もまた本質的性質を持つ」という前提には議論の余地があるかもしれないが、この点を追求することは別の機会に譲りたい。重要なのは、タマについての論法を認めつつ $2$ についての論法を認めないためにはこの前提を否定する必要があり、しかしそのためには一定の理由が与えられなければならないということである。
+            </p>
+
+            <h2 id="sec-conclusion">6. おわりに</h2>
+
+            <p>
+                本稿で私は、必然的真理がtruthmakerを持たないとする「通説」に対して反論した。その「通説」は、truthmakerについて鋭敏性の原理を仮定することによって成り立つものであった（<a href="#sec-argument-against">第2節</a>）。しかし、truthmakingは産出的なものと差異形成的なものに区別されるのであり、そして産出的なtruthmakingは鋭敏性の原理を満たさないのであった（<a href="#sec-two-meaning">第3節</a>）。さらに、産出的なtruthmakingは、真正のtruthmakingと言えると私は主張した（<a href="#sec-counterargument">第4節</a>）。以上より、産出的なtruthmakingを見落としている「通説」には問題があることが示された。最後に、より積極的な主張として、形而上学的に必然的な真理は、それが主題とする個体を、その産出的なtruthmakerとして持つということが、本質主義という見解から導かれることを見た（<a href="#sec-tm-for-necessary-truths">第5節</a>）。
+            </p>
+            <p>
+                本稿の議論によって、「必然的真理はtruthmakerを持たない」とする論証に欠陥があることは示されたはずである。だが、この議論は、「これこれでないことを支持するしかじかの論証はうまくいっていない」という、否定的なタイプのものであった。肯定的な主張としては、唯一最後の節で、形而上学的必然性がtruthmakerを持つという議論を行った。しかしこの議論も、本質主義という仮定のもとでのみ成り立つものである。必然的真理一般（形而上学的な必然性だけでなく）が、本質主義という仮定なしでもtruthmakerを持つのかどうかという問題は、未解決のまま残されている。
+            </p>
+
+            <h3>謝辞</h3>
+            <p>
+                本研究は JSPS 科研費 JP25KJ1304 の助成を受けたものである。匿名の査読者一名と井頭昌彦氏からは、本論文の草稿に対して有益なコメントをいただいた。ここに感謝申し上げる。
+            </p>
+
+            <hr>
+
+            <h2 id="references">文献</h2>
+            <ul>
+                <li>秋葉剛史 (2011) 「Truthmaker 原理はなぜ制限されるべきか」『科学哲学』44(2), pp. 115&ndash;134, DOI: <a href="https://doi.org/10.4216/jpssj.44.2_115" target="_blank" rel="noopener noreferrer">10.4216/jpssj.44.2_115</a>．</li>
+                <li>秋葉剛史 (2014) 『真理から存在へ:〈真にするもの〉の形而上学』春秋社.</li>
+                <li>Armstrong, David M. (2004) <em>Truth and Truthmakers</em>, New York: Cambridge University Press.</li>
+                <li>Asay, Jamin (2020) <em>A Theory of Truthmaking: Metaphysics, Ontology, and Reality</em>, New York: Cambridge University Press.</li>
+                <li>Bigelow, John (1988) <em>The Reality of Numbers: A Physicalist's Philosophy of Mathematics</em>, New York: Oxford University Press.</li>
+                <li>Corkum, Phil (2022) &ldquo;Is &lsquo;Cause&rsquo; Ambiguous?,&rdquo; <em>Philosophical Studies</em>, 179, pp. 2945&ndash;2971, DOI: <a href="https://doi.org/10.1007/s11098-022-01809-2" target="_blank" rel="noopener noreferrer">10.1007/s11098-022-01809-2</a>.</li>
+                <li>Correia, Fabrice (2014) &ldquo;From Grounding to Truth-Making: Some Thoughts,&rdquo; in Reboul, A. eds. <em>Mind, Values, and Metaphysics</em>, pp. 85&ndash;98, Springer, Cham, DOI: <a href="https://doi.org/10.1007/978-3-319-04199-5_6" target="_blank" rel="noopener noreferrer">10.1007/978-3-319-04199-5_6</a>.</li>
+                <li>Fine, Kit (1994) &ldquo;Essence and Modality,&rdquo; <em>Philosophical Perspectives</em>, 8, pp. 1&ndash;16, DOI: <a href="https://doi.org/10.2307/2214160" target="_blank" rel="noopener noreferrer">10.2307/2214160</a>.</li>
+                <li>Fine, Kit (2005) &ldquo;Necessity and Non-Existence,&rdquo; in Fine, K. <em>Modality and Tense: Philosophical Papers</em>, pp. 321&ndash;354, Oxford: Oxford University Press.</li>
+                <li>Fine, Kit (2012) &ldquo;Guide to Ground,&rdquo; in Correia, F. and B. Schnieder eds. <em>Metaphysical Grounding: Understanding the Structure of Reality</em>, pp. 37&ndash;80, Cambridge: Cambridge University Press.</li>
+                <li>Godfrey-Smith, Peter (2009) &ldquo;Causal Pluralism,&rdquo; in Beebee, H., C. Hitchcock, and P. Menzies eds., <em>The Oxford Handbook of Causation</em>, Oxford: Oxford University Press, DOI: <a href="https://doi.org/10.1093/oxfordhb/9780199279739.003.0017" target="_blank" rel="noopener noreferrer">10.1093/oxfordhb/9780199279739.003.0017</a>.</li>
+                <li>Hall, Ned (2004) &ldquo;Two Concepts of Causation,&rdquo; in Collins, J., N. Hall, and L. Paul eds., <em>Causation and Counterfactuals</em>, pp. 225&ndash;276, MA: MIT Press.</li>
+                <li>北村直彰 (2014)「存在論の方法としての Truthmaker 理論」『科学哲学』47(1), pp. 1&ndash;17, DOI: <a href="https://doi.org/10.4216/jpssj.47.1_1" target="_blank" rel="noopener noreferrer">10.4216/jpssj.47.1_1</a>.</li>
+                <li>Kitamura, Naoaki (2016) &ldquo;The Groundedness of Negative Truths,&rdquo; <em>Annals of the Japan Association for Philosophy of Science</em>, 24, pp. 1&ndash;19, DOI: <a href="https://doi.org/10.4288/jafpos.24.0_1" target="_blank" rel="noopener noreferrer">10.4288/jafpos.24.0_1</a>.</li>
+                <li>Kocurek, Alexander W. (2021) &ldquo;Counterpossibles,&rdquo; <em>Philosophy Compass</em>, 16(11), e12787, DOI: <a href="https://doi.org/10.1111/phc3.12787" target="_blank" rel="noopener noreferrer">10.1111/phc3.12787</a>.</li>
+                <li>Kripke, Saul (1971) &ldquo;Identity and Necessity,&rdquo; in Munitz, M. K. ed. <em>Identity and individuation</em>, pp. 135&ndash;164, New York: New York University Press.</li>
+                <li>Kripke, Saul (1980) <em>Naming and Necessity</em>, Cambridge, MA: Harvard University Press, 邦訳：八木沢敬・野家啓一訳『名指しと必然性&mdash;&mdash;様相の形而上学と心身問題』勁草書房、1985 年.</li>
+                <li>Lewis, David (1968) &ldquo;Counterpart Theory and Quantified Modal Logic,&rdquo; <em>Journal of Philosophy</em>, 65(5), pp. 113&ndash;126, DOI: <a href="https://doi.org/10.2307/2024555" target="_blank" rel="noopener noreferrer">10.2307/2024555</a>.</li>
+                <li>Lewis, David (2001) &ldquo;Truthmaking and Difference-Making,&rdquo; <em>N&ocirc;us</em>, 35(4), pp. 602&ndash;615, DOI: <a href="https://doi.org/10.1111/0029-4624.00354" target="_blank" rel="noopener noreferrer">10.1111/0029-4624.00354</a>.</li>
+                <li>Lewis, David (2002) &ldquo;Things Qua Truthmakers,&rdquo; in Lillehammer, H. and G. Rodriguez-Pereyra eds., <em>Real Metaphysics: Essays in Honour of D. H. Mellor</em>, pp. 25&ndash;38, London: Routledge.</li>
+                <li>Linsky, Bernard (1994) &ldquo;Truth Makers for Modal Propositions,&rdquo; <em>The Monist</em>, 77(2), pp. 192&ndash;206, DOI: <a href="https://doi.org/10.5840/monist19947729" target="_blank" rel="noopener noreferrer">10.5840/monist19947729</a>.</li>
+                <li>MacBride, Fraser and Christopher Daly, &ldquo;Truthmakers,&rdquo; <em>The Stanford Encyclopedia of Philosophy</em> (Summer 2025 Edition), Zalta, E. N. and U. Nodelman eds., URL: <a href="https://plato.stanford.edu/archives/sum2025/entries/truthmakers/" target="_blank" rel="noopener noreferrer">https://plato.stanford.edu/archives/sum2025/entries/truthmakers/</a>.</li>
+                <li>Mellor, D. Hugh (2002) &ldquo;Real Metaphysics: Replies,&rdquo; in Rodriguez-Pereyra, G. and H. Lillehammer eds., <em>Real Metaphysics: Essays in Honour of D. H. Mellor</em>, pp. 212&ndash;238, London: Routledge.</li>
+                <li>Psillos, Stathos (2009) &ldquo;Causal Pluralism,&rdquo; in Vanderbeeken, R. and B. D'Hooghe eds., <em>Worldviews, Science, and Us: Studies of Analytical Metaphysics: A Selection of Topics from a Methodological Perspective</em>, pp. 131&ndash;151, World Scientific.</li>
+                <li>Quine, Willard V. O. (1953) &ldquo;Reference and Modality,&rdquo; in <em>From a Logical Point of View</em>, second, revised edition, Harvard: Harvard University Press, 邦訳：飯田隆訳「指示と様相」『論理的観点から』勁草書房、215&ndash;251 頁、1992 年.</li>
+                <li>Read, Stephen (2000) &ldquo;Truthmakers and the Disjunction Thesis,&rdquo; <em>Mind</em>, 109, pp. 67&ndash;79, DOI: <a href="https://doi.org/10.1093/mind/109.433.67" target="_blank" rel="noopener noreferrer">10.1093/mind/109.433.67</a>.</li>
+                <li>Restall, Greg (1996) &ldquo;Truthmakers, Entailment and Necessity,&rdquo; <em>Australasian Journal of Philosophy</em>, 74(2), pp. 331&ndash;340, DOI: <a href="https://doi.org/10.1080/00048409612347331" target="_blank" rel="noopener noreferrer">10.1080/00048409612347331</a>.</li>
+                <li>Rodriguez-Pereyra, Gonzalo (2006) &ldquo;Truthmakers,&rdquo; <em>Philosophy Compass</em>, 1(2), pp. 186&ndash;200, DOI: <a href="https://doi.org/10.1111/j.1747-9991.2006.00018.x" target="_blank" rel="noopener noreferrer">10.1111/j.1747-9991.2006.00018.x</a>.</li>
+                <li>Rosen, Gideon (2010) &ldquo;Metaphysical Dependence: Grounding and Reduction,&rdquo; in Hale, B. and A. Hoffmann eds., <em>Modality: Metaphysics, Logic, and Epistemology</em>, pp. 109&ndash;135, Oxford: Oxford University Press.</li>
+                <li>佐金武・梶本尚敏 (2012)「Truthmaker 原理の制限は正当化されたか」『科学哲学』45(2), pp. 131&ndash;134, DOI: <a href="https://doi.org/10.4216/jpssj.45.131" target="_blank" rel="noopener noreferrer">10.4216/jpssj.45.131</a>．</li>
+                <li>Schaffer, Jonathan (2009) &ldquo;On What Grounds What,&rdquo; in David, M., D. J. Chalmers, and R. Wasserman eds., <em>Metametaphysics: New Essays on the Foundations of Ontology</em>, pp. 347&ndash;383, Oxford: Oxford University Press.</li>
+                <li>Simons, Peter (2005) &ldquo;Negatives, Numbers, and Necessity: Some Worries about Armstrong's Version of Truthmaking,&rdquo; <em>Australasian Journal of Philosophy</em>, 83(2), pp. 253&ndash;261, DOI: <a href="https://doi.org/10.1080/00048400500111162" target="_blank" rel="noopener noreferrer">10.1080/00048400500111162</a>.</li>
+                <li>高取正大 (2024) 「〈真にするもの〉の理論の概説」『分析形而上学の最前線』pp. 295&ndash;314, 春秋社.</li>
+            </ul>
+        </article>
+
+        <div class="share-links" aria-label="この記事を共有">
+            <span>共有:</span>
+            <a class="js-share-x" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="js-share-bsky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+            <a class="js-share-hatena" target="_blank" rel="noopener noreferrer">はてブ</a>
+            <a href="#" class="js-copy-url">URLをコピー</a>
+        </div>
+
+        <div class="to-top">
+            <a href="#top">ページの先頭へ</a>
+            <a href="/ja/blog/">記事一覧へ</a>
+        </div>
+    </main>
+</div>
+
+<footer>
+&#x1F4E7; tsuboishogo98 at gmail dot com <br>
+<a href="https://philpeople.org/profiles/shogo-tsuboi" target="_blank" rel="noopener noreferrer">PhilPeople</a> <br>
+<a href="https://orcid.org/0009-0004-4500-2648" target="_blank" rel="noopener noreferrer">ORCID</a> <br>
+<a href="https://scholar.google.com/citations?user=lXJKEBEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> <br>
+<a href="https://researchmap.jp/shogo_tsuboi" target="_blank" rel="noopener noreferrer">researchmap</a> <br>
+<a href="https://x.com/TSUBOI_Shogo" target="_blank" rel="noopener noreferrer">X</a>
+</footer>
+
+<script>
+(() => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const url = canonical ? canonical.href : window.location.href;
+    const rawTitle = document.title.replace(/\s*\|\s*坪井祥吾$/, "");
+
+    const encUrl = encodeURIComponent(url);
+    const encText = encodeURIComponent(`${rawTitle} | 坪井祥吾`);
+
+    document.querySelectorAll(".js-share-x").forEach((el) => {
+        el.href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    });
+
+    document.querySelectorAll(".js-share-bsky").forEach((el) => {
+        el.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${rawTitle} | 坪井祥吾 ${url}`)}`;
+    });
+
+    document.querySelectorAll(".js-share-hatena").forEach((el) => {
+        el.href = `https://b.hatena.ne.jp/entry/${url.replace(/^https?:\/\//, "")}`;
+    });
+
+    document.querySelectorAll(".js-copy-url").forEach((el) => {
+        el.addEventListener("click", async (e) => {
+            e.preventDefault();
+            try {
+                await navigator.clipboard.writeText(url);
+                const prev = el.textContent;
+                el.textContent = "コピー済み";
+                setTimeout(() => { el.textContent = prev; }, 1500);
+            } catch {
+                window.prompt("URLをコピーしてください:", url);
+            }
+        });
+    });
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "116d3fa4bee14234b390d89c9c17efbb"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>
