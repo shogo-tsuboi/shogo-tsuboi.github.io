@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+
+    <title>【論文】弱く完全な根拠づけのためのシンプルなシークエント計算 | 坪井祥吾</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="canonical" href="https://shogo-tsuboi.github.io/ja/blog/simple-sequent-ja/" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="※本記事は、拙稿 “A Simple Sequent Calculus for Weak Full Grounding”（Journal of Logic, Language, and Information, 2026）の日本語訳です。">
+
+<script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        svg: {
+            scale: 0.95,
+            displayOverflow: 'linebreak'
+        }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-svg.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <meta property="og:title" content="【論文】弱く完全な根拠づけのためのシンプルなシークエント計算">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://shogo-tsuboi.github.io/ja/blog/simple-sequent-ja/">
+    <meta property="og:image" content="https://shogo-tsuboi.github.io/ja/blog/simple-sequent-ja/ogp.png">
+    <meta property="og:site_name" content="坪井祥吾">
+    <meta property="og:description" content="※本記事は、拙稿 “A Simple Sequent Calculus for Weak Full Grounding”（Journal of Logic, Language, and Information, 2026）の日本語訳です。">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body>
+
+<header class="top-bar">
+    <div class="site-title" id="top"><a href="/ja/">坪井祥吾</a></div>
+    <nav aria-label="Primary">
+        <ul>
+            <li><a href="/ja/">ホーム</a></li>
+            <li><a href="/ja/blog/" aria-current="page">ブログ</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="two-column">
+    <aside class="col-left">
+        <p><time datetime="2026-12-14">2026-12-16</time> 投稿</p>
+        <p>※本記事は、拙稿 &ldquo;A Simple Sequent Calculus for Weak Full Grounding&rdquo;（<i>Journal of Logic, Language, and Information</i>, 2026, DOI: <a href="https://doi.org/10.1007/s10849-026-09464-0" target="_blank" rel="noopener noreferrer">10.1007/s10849-026-09464-0</a>）を、Gemini による下訳をもとに著者が翻訳・修正して HTML 化したものです。</p>
+        <p>（概要の解説記事は<a href="/ja/blog/simple-sequent/">こちら</a>）</p>
+        <div class="toc">
+            <h3>目次</h3>
+            <ol>
+                <li><a href="#sec-introduction">はじめに</a></li>
+                <li><a href="#sec-weak-full-grounding">弱く完全な根拠づけ</a></li>
+                <li><a href="#sec-a-simple-sequent-calculus">弱く完全な根拠づけのためのシンプルなシークエント計算</a></li>
+                <li><a href="#sec-duality">分析的含有との否定双対性と健全性</a></li>
+                <li><a href="#sec-adequacy">完全性</a></li>
+                <li><a href="#sec-conclusion">おわりに</a></li>
+                <li><a href="#references">文献</a></li>
+            </ol>
+        </div>
+    </aside>
+
+    <main class="col-right">
+        <article>
+            <h1 id="article-title">【論文】弱く完全な根拠づけのためのシンプルなシークエント計算</h1>
+
+            <section class="abstract">
+                <h2>要旨</h2>
+                <p>
+                    本稿は、非因果的な説明関係である根拠づけ（grounding）の論理を研究するものである。この分野の研究は現在盛んに行われているものの、いまだ発展の初期段階にある。本稿の貢献は、弱く完全な根拠づけのための新しいシークエント計算 $\mathcal{G}_\mathbf{LWG}$ を提示することにある。$\mathcal{G}_\mathbf{LWG}$ は、Adam Lovett によって提案された既存の公理系 $\mathbf{LWG}$ をシークエント計算の形式で定式化し直したものであるが、左右の規則が釣り合っており（balanced）、$\mathbf{LWG}$ に含まれていたアドホックな規則を回避している。本稿で示される重要な事実の一つは、シークエント $\Gamma \Rightarrow \Delta$ が $\mathcal{G}_\mathbf{LWG}$ で導出可能ならば、$\Gamma$ に正（あるいは負）に現れる任意の命題変数が $\Delta$ にも正（あるいは負）に現れるということである。このことは、根拠づけと変数含有（variable inclusion）との間の深い結びつきを浮き彫りにする。特にこの性質は、Rohan French による分析的含有（analytic containment）のためのシークエント計算 $\mathcal{G}_\mathbf{AC}$ との類似性を示唆している。実際、本稿では $\mathcal{G}_\mathbf{LWG}$ が $\mathcal{G}_\mathbf{AC}$ の否定双対（negation dual）であることを証明する。最後に、$\mathcal{G}_\mathbf{LWG}$ と $\mathbf{LWG}$ の同等性を証明して本稿を締めくくる。
+                </p>
+                <p>
+                    キーワード：Grounding, Sequent Calculus, Analytic Containment, Variable Inclusion, Subject Matter
+                </p>
+            </section>
+
+            <h2 id="sec-introduction">1. はじめに</h2>
+
+            <p>
+                ある事実が成り立つとき、そこには因果的な理由だけでなく、<strong>非因果的で構成的な</strong>（non-causal, constitutive）理由も存在する。例えば、私のコンピュータが異常な動作をしているとすれば、それは昨日落としたから（因果的理由）かもしれないが、同時に内部の機構にエラーが生じているから（構成的理由）でもある。ミクロレベルの機構は、なぜマクロレベルの異常な動作が生じるのかについての構成的な理由を与える。言い換えれば、ミクロレベルの事実は、マクロレベルの事実がなぜ成り立つのかを構成的に<strong>説明する</strong>（explain）。この種の構成的説明は<strong>形而上学的根拠づけ</strong>（metaphysical grounding）として知られ、現代形而上学において広く研究されている (Audi 2012; Bennett 2011; Fine 2001; Rosen 2010; Schaffer 2009)。多くの哲学的問題やテーゼを根拠づけの言葉で定式化できるという点で、これは哲学者にとって極めて有用な概念である。例えば、心身問題は心的事実を何が根拠づけるのかという問いとして捉え直すことができる。同様に、社会科学の哲学における存在論的個人主義は、社会的事実が個人に関する事実によって根拠づけられるというテーゼとして理解できる。したがって、根拠づけとは何か、そしてそれがどのような振る舞いをするのかを理解することは、哲学的に重要な課題である。
+            </p>
+            <p>
+                さらに、根拠づけは論理学の観点からも興味深い。私の考えでは、最も際立った特徴は、根拠づけに対して「連言除去」が成り立たないことである。
+            </p>
+            <ul>
+                <li>$A \land B$ という事実は、$A$ という事実を根拠づけ<strong>ない</strong>。</li>
+            </ul>
+            <p>
+                例えば、雨が降っていて風が吹いているという事実は、なぜ雨が降っているのかの理由を与えない。その連言的事実は、雨が降っていることの<strong>証拠</strong>（evidence）にはなるものの、なぜ雨が降っているのかの<strong>説明</strong>（explanation）にはならない。むしろ、雨が降っているという事実の方が、なぜ雨が降っていて風が吹いているのかを（部分的に）説明する。説明の向きが逆なのである。根拠づけはこの他にも多くの論理的特徴を備えており、それゆえ現在その論理に関する研究が盛んに行われている。例えば、Fine (2012b) や Litland (2016, 2017, 2018a, 2018b) は根拠づけの「純粋論理（pure logic）」、すなわち根拠づけの構造的特徴を研究している。Correia (2010, 2017)、deRosset and Fine (2023)、Fine (2012a)、Kr&auml;mer (2018, 2021)、Lovett (2020)、および Schnieder (2011) は、根拠づけの「不純論理（impure logic）」&mdash;&mdash;真理関数的な結合子や量化子を含む論理演算子と根拠づけとのつながり&mdash;&mdash;を扱っている。また、Poggiolesi (2015, 2018, 2020, 2025)、Hill and Poggiolesi (2025)、Genco (2024, 2025) は、「直接かつ完全な（immediate and complete）」根拠づけの概念を追求している。いずれにせよ、根拠づけの論理が持つ数々の魅力的な側面が明らかになりつつある。
+            </p>
+            <p>
+                根拠づけの論理には、大きく分けて二つのアプローチがある。第一のアプローチは、根拠づけが成り立つ際の「条件（conditions）」を重視し、根拠づけを「根拠づけるもの」「根拠づけられるもの」「条件」の三項構造として形式化するものである。近年、このアプローチにおける証明論は目覚ましい発展を遂げている (Poggiolesi 2015, 2018, 2025; Hill and Poggiolesi 2025; Genco 2024, 2025)。これらの研究は完全かつ直接な根拠づけの精緻な説明を与える一方で、根拠づけるものと根拠づけられるものだけでなく条件をも取り扱うために、複雑な仕組みを必要とすることが多い。対照的に、Correia (2010) や Fine (2012a) の仕事に続くもう一つのアプローチは、根拠づけるものと根拠づけられるものからなる、よりシンプルな二項構造としての根拠づけ概念に焦点を当てる。このアプローチは重要であるにもかかわらず、現在のところ洗練された証明論を欠いている。例えば、Lovett (2020) によって提案された既存の公理系 $\mathbf{LWG}$ は、第2節で論じるようにやや非対称であり、アドホックな規則に依存している。本稿は、根拠づけのためのシンプルで釣り合いのとれたシークエント計算 $\mathcal{G}_\mathbf{LWG}$ を提示することで、この空白を埋めるものである。
+            </p>
+            <p>
+                さらに、第3.3節および第4節で見るように、私たちの体系 $\mathcal{G}_\mathbf{LWG}$ についてはいくつかの示唆に富むメタ定理が成り立つ。なかでも、<strong>変数含有</strong>（variable inclusion、あるいは<strong>主題含有</strong> subject-matter inclusion）と根拠づけの関係に関する次の事実は注目に値する。
+            </p>
+            <ul>
+                <li><a href="#lem-subject-matter-inclusion">補題 3.1</a>：$\Gamma \Rightarrow \Delta$ が $\mathcal{G}_\mathbf{LWG}$ で導出可能ならば、$\Gamma$ に正（あるいは負）に現れる任意の変数は、$\Delta$ にもそれぞれ正（あるいは負）に現れる。</li>
+            </ul>
+            <p>
+                与えられた論理式に現れる変数の集合はその論理式の主題（subject matter）と同一視できるため (Yablo 2014; Randriamahazaka 2022)、この事実は、根拠づけが主題の理論に基づいて理解できることを意味する。さらに、この補題は、根拠づけの論理と<strong>分析的含有</strong>（analytic containment）の論理との間の類似性を示唆している (Angell 1989; Correia 2004; Fine 2016; Ferguson 2016; French 2017)。このつながりは、<a href="#lem-duality">補題 4.4</a> において否定双対性（negation duality）の概念 (Da R&eacute; et al. 2020) を用いてより精密に特徴づけられる。いずれにせよ、分析的含有とのこうした結びつきは、私たちのシークエント計算 $\mathcal{G}_\mathbf{LWG}$ のおかげで明るみに出たものである。
+            </p>
+            <p>
+                本稿の構成は以下の通りである。まず<a href="#sec-weak-full-grounding">第2節</a>では、根拠づけの論理の代表的な体系として Lovett の公理系 $\mathbf{LWG}$ を取り上げ、同時に $\mathbf{LWG}$ に対するいくつかの不満点を整理する。続いて<a href="#sec-a-simple-sequent-calculus">第3節</a>では、これらの不満点を解消するシークエント計算 $\mathcal{G}_\mathbf{LWG}$ を導入する。これが本稿の主要な貢献である。次に<a href="#sec-duality">第4節</a>では、私たちの計算体系 $\mathcal{G}_\mathbf{LWG}$ が、French (2017) による分析的含有のシークエント計算 $\mathcal{G}_\mathbf{AC}$ の否定双対であることを示す。最後に<a href="#sec-adequacy">第5節</a>で、$\mathcal{G}_\mathbf{LWG}$ が $\mathbf{LWG}$ と同等であることを証明する。
+            </p>
+
+            <h2 id="sec-weak-full-grounding">2. 弱く完全な根拠づけ</h2>
+
+            <p>
+                はじめに、本稿で用いる言語と表記法をまとめておく。
+            </p>
+            <dl>
+                <dt><strong>定義 2.1</strong></dt>
+                <dd>
+                    <strong>命題変数</strong>（propositional variables）の集合 $Var$ を固定する。<strong>論理式</strong>（formulas）の集合 $Fml$ は次のように定義される：
+                    <div class="formula-container">
+                    $$
+                    A ::= p \mid A \land A \mid A \lor A \mid \lnot A
+                    $$
+                    </div>
+                    ただし $p \in Var$ である。また、命題変数そのもの、または命題変数に否定記号が1つだけ前置された論理式を<strong>リテラル</strong>（literal）と呼ぶ。リテラルの集合は $Lit := Var \cup \{ \lnot p \mid p \in Var \}$ と定義される。
+                </dd>
+            </dl>
+            <p>
+                <strong>表記法</strong>：小文字のローマ字 $p, q, \ldots$ で命題変数を、大文字のローマ字 $A, B, \ldots$ で任意の論理式を表す。また、大文字のギリシア文字 $\Gamma, \Delta, \ldots$ で論理式の有限多重集合（multiset）を表す。
+            </p>
+            <p>
+                本稿では、Fine (2012a, pp. 50&ndash;53) が<strong>弱く完全な</strong>（weak full）根拠づけと呼ぶものに焦点を当てる [1]。直観的には、弱く完全な根拠づけとは「説明的役割（explanatory roles）」の間の包摂関係である (Fine 2012a, p. 52)。すなわち、$A$ が $C$ を弱く完全に根拠づけるのは、$C$ の説明的役割が $A$ の説明的役割に含まれているとき、かつそのときに限る。別の言い方をすれば、$C$ によって説明されることがらはすべて $A$ によっても説明されるとき、$A$ は $C$ を弱く完全に根拠づける。例えば、私の家にサボテンがあるという事実は、私の家にサボテンまたはアイビーがあるという事実を弱く完全に根拠づける。というのも、後者の事実が説明すること（例えば、私の家には何らかの植物があるという事実）はすべて、前者の事実によって説明されるからである。（簡潔さのため、本稿の以下では弱く完全な根拠づけを単に「根拠づけ」と呼ぶことが多い。）
+            </p>
+            <div class="inline-note">
+                <p><strong>[1]</strong> Fine (2012a, pp. 50&ndash;53) では、弱く完全な根拠づけ、弱く部分的な根拠づけ、厳密で完全な根拠づけ、厳密で部分的な根拠づけの4種類の根拠づけが区別されている。</p>
+            </div>
+
+            <p>
+                この特徴づけは、前件が複数の場合や後件が複数の場合にも自然に拡張できる [2]。まず、多対一（many-one）の場合には、$C$ によって説明されることがらがすべて $A_1, \ldots, A_n$ によって<strong>連言的に</strong>（conjunctively）説明されるとき、$A_1, \ldots, A_n$ は $C$ を弱く完全に根拠づける。次に、一対多（one-many）の場合には、$C_1, \ldots, C_m$ によって<strong>選言的に</strong>（disjunctively）説明されることがらがすべて $A$ によっても説明されるとき、$A$ は $C_1, \ldots, C_m$ を弱く完全に根拠づける。したがって、これらを組み合わせた多対多（many-many）の場合には、$C_1, \ldots, C_m$ によって選言的に説明されることがらがすべて $A_1, \ldots, A_n$ によって連言的に説明されるとき、$A_1, \ldots, A_n$ は $C_1, \ldots, C_m$ を弱く完全に根拠づける。
+            </p>
+            <div class="inline-note">
+                <p><strong>[2]</strong> ただし、Litland (2016) は多対多根拠づけについて異なる特徴づけを提示している。違いが生じるのは、根拠づけられる側が複数ある場合である。Litland は、$C_1, \ldots, C_m$ によって選言的にではなく<strong>連言的に</strong>説明されることがらがすべて $A$ によっても説明されるときに、$A$ が $C_1, \ldots, C_m$ を弱く完全に根拠づけると考える（この点は同論文の Definition 4, p. 541 に明確に表れている）。この相違のさらなる検討は別の機会に譲る。</p>
+            </div>
+
+            <p>
+                根拠づけの論理の研究においては、弱く完全な根拠づけは通常、多対一の関係として捉えられ [3]、多対一の文オペレーター $\leq$ によって形式化される。すなわち、$\Gamma$ が $C$ を弱く完全に根拠づけることは $\Gamma \leq C$ と表される。本稿では $\Gamma \leq C$ を<strong>根拠づけ論理式</strong>（grounding-formula）、略して <strong>g-論理式</strong>（g-formula）と呼ぶ。なお、g-論理式は「第一次（first-degree）」のものに限られ、$\Gamma \leq (\Delta \leq C)$ のような反復された根拠づけは枠組みに含めない。
+            </p>
+            <div class="inline-note">
+                <p><strong>[3]</strong> 一方で、一対多や多対多の根拠づけはこれまであまり研究されていない。数少ない例外として、多対多根拠づけに明示的に焦点を当てた研究に Litland (2016) がある。</p>
+            </div>
+
+            <p>
+                ここで、もう一つの形式化のアプローチ、すなわち<strong>条件</strong>（conditions）を重視するアプローチについて簡単に触れておきたい (Genco 2024, 2025; Hill and Poggiolesi 2025; Poggiolesi 2015, 2018, 2020, 2025)。この形式化スタイルでは、根拠づけを根拠づけるもの、根拠づけられるもの、および<strong>条件</strong>からなる三項構造として扱う。対照的に、上記の形式化は根拠づけるものと根拠づけられるもののみからなる、よりシンプルな二項構造に基づいている。これら二つのアプローチを比較検討することは興味深い課題であるが、本稿の射程を超える。本稿では、条件を含まない二項構造として根拠づけを形式化する、よりシンプルなアプローチに集中する [4]。
+            </p>
+            <div class="inline-note">
+                <p><strong>[4]</strong> この点を明示するよう助言してくださった匿名の査読者に感謝する。</p>
+            </div>
+
+            <p>
+                根拠づけのための公理系はすでにいくつも提案されており、どの g-論理式が導出可能であるかという点で互いに異なっている [5]。本稿では、Lovett (2020) によって提示された非常に「粒度の粗い（coarse-grained）」体系 $\mathbf{LWG}$ [6] に注目する [7]。体系 $\mathbf{LWG}$ を図1に示す。
+            </p>
+            <div class="inline-note">
+                <p><strong>[5]</strong> 概説としては Correia (2025) を参照。</p>
+                <p><strong>[6]</strong> 多くの論理式を同等とみなす論理を「粒度が粗い」と言う。例えば、$\mathbf{LWG}$ は $A$、$A \land A$、$A \lor A$、$\lnot\lnot A$ を区別しない。対照的に、Correia (2017) や Kr&auml;mer (2018, 2021) によって提案された「粒度の細かい（fine-grained）」体系ではこれらが区別される。</p>
+                <p><strong>[7]</strong> Correia (2010) も体系 $\mathbf{G}$ を提案しており、これは $\mathbf{LWG}$ と同等である（Lovett 2020, sect. 10 参照）。しかし、$\mathbf{G}$ には弱く完全な根拠づけだけでなく、他の3種類の根拠づけ（弱く部分的、厳密で完全、厳密で部分的）の規則も含まれている。そのため、簡潔さを優先して本稿では $\mathbf{G}$ ではなく $\mathbf{LWG}$ を採用する。</p>
+            </div>
+
+            <figure class="system-figure" id="fig-LWG">
+                <table class="system-table">
+                    <tbody>
+                        <tr class="section-head"><th colspan="4">Axioms</th></tr>
+                        <tr>
+                            <td class="rule-name">(Identity)</td>
+                            <td class="rule-body">$A \leq A$</td>
+                            <td class="rule-name"></td>
+                            <td class="rule-body"></td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lor$I1)</td>
+                            <td class="rule-body">$A \leq A \lor B$</td>
+                            <td class="rule-name">($\lor$I2)</td>
+                            <td class="rule-body">$B \leq A \lor B$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\land$I)</td>
+                            <td class="rule-body">$A, B \leq A \land B$</td>
+                            <td class="rule-name"></td>
+                            <td class="rule-body"></td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\land$I1)</td>
+                            <td class="rule-body">$\lnot A \leq \lnot(A \land B)$</td>
+                            <td class="rule-name">($\lnot\land$I2)</td>
+                            <td class="rule-body">$\lnot B \leq \lnot(A \land B)$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\lor$I)</td>
+                            <td class="rule-body">$\lnot A, \lnot B \leq \lnot(A \lor B)$</td>
+                            <td class="rule-name"></td>
+                            <td class="rule-body"></td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\lnot$I1)</td>
+                            <td class="rule-body">$A \leq \lnot\lnot A$</td>
+                            <td class="rule-name">($\lnot\lnot$I2)</td>
+                            <td class="rule-body">$\lnot\lnot A \leq A$</td>
+                        </tr>
+
+                        <tr class="section-head"><th colspan="4">Rules</th></tr>
+                        <tr>
+                            <td class="rule-name">($\land$-Agglomeration)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A, B \leq C}{\Gamma, A \land B \leq C}$</td>
+                            <td class="rule-name">($\lor$-Agglomeration)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A \leq C \quad \Delta, B \leq C}{\Gamma, \Delta, A \lor B \leq C}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\land$-Agglomeration)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, \lnot A \leq C \quad \Delta, \lnot B \leq C}{\Gamma, \Delta, \lnot(A \land B) \leq C}$</td>
+                            <td class="rule-name">($\lnot\lor$-Agglomeration)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, \lnot A, \lnot B \leq C}{\Gamma, \lnot(A \lor B) \leq C}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot$-Introduction$^*$)</td>
+                            <td class="rule-body" colspan="3">$\dfrac{A \leq B \quad B \leq A}{\lnot B \leq \lnot A}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">(Cut)</td>
+                            <td class="rule-body" colspan="3">$\dfrac{\Gamma_0 \leq A_0 \quad \cdots \quad \Gamma_n \leq A_n \quad A_0, \ldots, A_n \leq C}{\Gamma_0, \ldots, \Gamma_n \leq C}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">(Mingle)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A \leq C}{\Gamma, A, A \leq C}$</td>
+                            <td class="rule-name">(Contraction)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A, A \leq C}{\Gamma, A \leq C}$</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <figcaption>図1：Lovett の $\mathbf{LWG}$</figcaption>
+            </figure>
+
+            <p>
+                なお、Lovett による元の $\mathbf{LWG}$ の提示に対してはわずかな変更を加えている。第一に、Lovett は ($\lnot$-Introduction$^*$) を
+            </p>
+            <div class="formula-container">
+            $$
+            (\lnot\text{-Introduction}) \quad \dfrac{A \approx B}{\lnot A \approx \lnot B}
+            $$
+            </div>
+            <p>
+                として提示している。ここで $A \approx B$ は相互根拠づけ（mutual grounding）として定義され、$A \leq B$ と $B \leq A$ が両方とも導出可能であるとき、かつそのときに限り $A \approx B$ が導出可能となる。したがって、この $\approx$ の定義のもとで ($\lnot$-Introduction) と ($\lnot$-Introduction$^*$) が同等であることは明らかである。第二に、Lovett の言語は多重集合ではなく集合に基づいているため、元の提示には (Mingle) と (Contraction) が含まれていない（例えば Lovett は $A, B, B \leq C$ と $A, A, B \leq C$ を同一視する）。対照的に、私たちの言語は集合ではなく多重集合に基づいている。そのため、少なくとも本稿の文脈においては、(Mingle) と (Contraction) を追加しても実質的な違いは生じない。
+            </p>
+            <p>
+                体系 $\mathbf{LWG}$ は明快ではあるものの、いくつかの奇妙な点がある。まず、左導入規則（4つの Agglomeration 規則）は一通り揃っているのに、右導入規則がまったく存在せず、著しく非対称である。もう一つの懸念は、扱いにくい規則 ($\lnot$-Introduction$^*$) の存在である。この規則は一見すると対偶に似ているが、追加の前提 $B \leq A$ を要求する。さらなる正当化がなければ、これはアドホックに見える。Lovett (2020, p. 26) は、ライプニッツの法則（相互に根拠づけ合う二つの論理式は g-論理式の内部で代入可能であるという原理）の許容可能性（admissibility）を示すためにこの規則が必要であることをもって擁護している。しかし、ライプニッツの法則の許容可能性を無理やり成り立たせるためだけに導入されているという点こそが、まさにこの規則をアドホックなものにしていると私は考える。したがって、より釣り合いがとれ、原理に基づいた体系を構築することが望ましい。次節では、そのような体系として弱く完全な根拠づけのためのシークエント計算を導入する。
+            </p>
+
+            <h2 id="sec-a-simple-sequent-calculus">3. 弱く完全な根拠づけのためのシンプルなシークエント計算</h2>
+
+            <p>
+                <strong>シークエント</strong>（sequent）とは、論理式の多重集合 $\Gamma$ と $\Delta$ のペア $\langle \Gamma, \Delta \rangle$ である。標準的な記法に倣い、シークエントを $\Gamma \Rightarrow \Delta$ と書く。本稿の大部分では、シークエントを根拠づけを表すものとして解釈する [8]。与えられたシークエント
+            </p>
+            <div class="formula-container">
+            $$
+            \Gamma \Rightarrow \Delta \tag{1}
+            $$
+            </div>
+            <p>
+                の意図された意味は、次の g-論理式と同じである：
+            </p>
+            <div class="formula-container">
+            $$
+            \Gamma \leq \bigvee\Delta \tag{2}
+            $$
+            </div>
+            <p>
+                すなわち、シークエント $\Gamma \Rightarrow \Delta$ は、「$\Gamma$ は $\bigvee\Delta$ を弱く完全に根拠づける」、あるいは「$\Gamma$ のすべての要素が一緒になって $\Delta$ の少なくとも一つの要素を弱く完全に根拠づける」と解釈される。あるいは同値な言い換えとして、前節で論じたように「$\Delta$ によって選言的に説明されることがらはすべて $\Gamma$ によっても連言的に説明される」と解釈することもできる。
+            </p>
+            <div class="inline-note">
+                <p><strong>[8]</strong> ただし、分析的含有の計算体系を論じる際（特に<a href="#sec-duality">第4節</a>）には、シークエントを<strong>分析的含有</strong>を表すものとして解釈することもある。</p>
+            </div>
+
+            <h3 id="subsec-subject-matter">3.1. 主題（Subject-matter）</h3>
+
+            <p>
+                弱く完全な根拠づけのためのシークエント計算を構築するために、<strong>主題</strong>（subject matter）の概念を用いる。本小節ではこの概念を簡単に導入する。
+            </p>
+            <p>
+                文の主題とは、その文が<strong>何についてのものか</strong>（what the sentence is <em>about</em>）である。主題の本性については哲学者たちの間で議論が続いており、さまざまな見解が競合していてまだ明確な合意はないものの [9]、その形式的な振る舞いについては意見の対立が少ない。特に、命題論理の言語においては、主題に対して比較的単純明快な形式的アプローチをとることができる。大まかに言えば、論理式 $A$ の主題は、$A$ に「現れる」リテラルの集合と同一視できる。これは直観にもよく合う。例えば、$p \land \lnot q$ の主題は $p$ と $\lnot q$ によって完全に決定されると考えるのはごく自然である。この考えを精密化するために、正の出現（positive occurrence）と負の出現（negative occurrence）の概念を定義する（例えば French 2017, Definition 3.1 を参照）：
+            </p>
+            <div class="inline-note">
+                <p><strong>[9]</strong> 対立する哲学的見解については Hawke (2018) を参照。</p>
+            </div>
+
+            <dl>
+                <dt><strong>定義 3.1</strong></dt>
+                <dd>
+                    与えられた論理式における命題変数 $p$ の<strong>正の出現</strong>と<strong>負の出現</strong>は、次のように再帰的に定義される：
+                    <ul>
+                        <li>$p$ は $p$ に正に現れる。</li>
+                        <li>$p$ が $A$ に正（負）に現れるならば、$p$ は $\lnot A$ に負（正）に現れる。</li>
+                        <li>$\circ \in \{ \land, \lor \}$ について、$p$ が $A$ または $B$ に正（負）に現れるならば、$p$ は $A \circ B$ に正（負）に現れる。</li>
+                    </ul>
+                </dd>
+            </dl>
+
+            <p>
+                次に、論理式 $A$ の主題 $\sigma(A)$ を次のように定義する [10]：
+            </p>
+            <div class="inline-note">
+                <p><strong>[10]</strong> 主題のこの同一性条件は「エンジェル条件（Angell Condition）」として知られている (Randriamahazaka 2022)。本質的に同じ条件が Ferguson (2016) や French (2017) でも採用されている。これに対する別の、より粒度の粗い条件&mdash;&mdash;「パリー条件（Parry Condition）」として知られる&mdash;&mdash;では、文の主題を単にその文に現れる命題変数の集合と同一視する。</p>
+            </div>
+
+            <dl>
+                <dt><strong>定義 3.2（主題）</strong></dt>
+                <dd>
+                    任意の論理式 $A$ に対して、写像 $\sigma : Fml \to \mathfrak{P}(Lit)$ を次のように定義する：
+                    <div class="formula-container">
+                    $$
+                    \sigma(A) := \{ p \mid p \text{ は } A \text{ に正に現れる} \} \cup \{ \lnot p \mid p \text{ は } A \text{ に負に現れる} \}. \tag{3}
+                    $$
+                    </div>
+                    $\sigma(A)$ を $A$ の<strong>主題</strong>（subject matter）と呼ぶ。
+                </dd>
+            </dl>
+            <p>
+                $\sigma$ は単一の論理式にリテラルの集合を割り当てるものであるが、$\sigma(\Gamma) := \bigcup_{A \in \Gamma}\sigma(A)$ と定めることで、これを論理式の多重集合にも拡張する。
+            </p>
+
+            <h3 id="subsec-glwg">3.2. シークエント計算 $\mathcal{G}_\mathbf{LWG}$</h3>
+
+            <p>
+                主題の概念を用いて、弱く完全な根拠づけのためのシークエント計算 $\mathcal{G}_\mathbf{LWG}$ を図2のように構成する。
+            </p>
+
+            <figure class="system-figure" id="fig-sequent-calculus-for-grounding">
+                <table class="system-table">
+                    <tbody>
+                        <tr class="section-head"><th colspan="4">Initial Sequents</th></tr>
+                        <tr>
+                            <td class="rule-name">(Initial$^+$)</td>
+                            <td class="rule-body" colspan="3">$\Gamma, p \Rightarrow p, \Delta \quad \text{where } \sigma(\Gamma, p) \subseteq \sigma(p, \Delta)$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">(Initial$^-$)</td>
+                            <td class="rule-body" colspan="3">$\Gamma, \lnot p \Rightarrow \lnot p, \Delta \quad \text{where } \sigma(\Gamma, \lnot p) \subseteq \sigma(\lnot p, \Delta)$</td>
+                        </tr>
+
+                        <tr class="section-head"><th colspan="4">Logical Rules</th></tr>
+                        <tr>
+                            <td class="rule-name">($\land$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A, B \Rightarrow \Delta}{\Gamma, A \land B \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\land$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, \Delta \quad \Gamma \Rightarrow B, \Delta}{\Gamma \Rightarrow A \land B, \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lor$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A \Rightarrow \Delta \quad \Gamma, B \Rightarrow \Delta}{\Gamma, A \lor B \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lor$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, B, \Delta}{\Gamma \Rightarrow A \lor B, \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\land$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, \lnot A \Rightarrow \Delta \quad \Gamma, \lnot B \Rightarrow \Delta}{\Gamma, \lnot(A \land B) \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lnot\land$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow \lnot A, \lnot B, \Delta}{\Gamma \Rightarrow \lnot(A \land B), \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\lor$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, \lnot A, \lnot B \Rightarrow \Delta}{\Gamma, \lnot(A \lor B) \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lnot\lor$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow \lnot A, \Delta \quad \Gamma \Rightarrow \lnot B, \Delta}{\Gamma \Rightarrow \lnot(A \lor B), \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\lnot$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A \Rightarrow \Delta}{\Gamma, \lnot\lnot A \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lnot\lnot$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, \Delta}{\Gamma \Rightarrow \lnot\lnot A, \Delta}$</td>
+                        </tr>
+
+                        <tr class="section-head"><th colspan="4">Structural Rules</th></tr>
+                        <tr>
+                            <td class="rule-name">(Contraction L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A, A \Rightarrow \Delta}{\Gamma, A \Rightarrow \Delta}$</td>
+                            <td class="rule-name">(Contraction R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, A, \Delta}{\Gamma \Rightarrow A, \Delta}$</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <figcaption>図2：シークエント計算 $\mathcal{G}_\mathbf{LWG}$</figcaption>
+            </figure>
+
+            <p>
+                $\mathcal{G}_\mathbf{LWG}$ のすべての始式（initial sequents）と規則は、根拠づけ理論的に解釈したときにきわめて自然に響く [11]。例えば、($\land$L) は、$\Gamma, A, B$ が $\Delta$ を弱く完全に根拠づけるならば、$\Gamma, A \land B$ もまた $\Delta$ を弱く完全に根拠づけることを示している。弱く完全な根拠づけが、根拠づけられる側の説明的役割が根拠づける側の説明的役割に含まれているという関係であることを考えれば、これは非常にもっともらしい。$\Delta$ の説明的役割が $\Gamma, A, B$ の説明的役割に含まれているならば、それは $\Gamma, A \land B$ の説明的役割にも含まれていなければならないからである。他のすべての規則や始式についても同様の考察が当てはまる。
+            </p>
+            <div class="inline-note">
+                <p><strong>[11]</strong> $\mathcal{G}_\mathbf{LWG}$ を、Poggiolesi (2025) や Hill and Poggiolesi (2025) によって開発されたシークエント形式の体系と比較することは興味深い。特に、上に示した ($\text{Initial}^+$) および ($\text{Initial}^-$) と、Hill and Poggiolesi (2025) が提示した体系における始式との間には類似性が見られる。この点を指摘してくださった匿名の査読者に感謝する。</p>
+            </div>
+
+            <p>
+                このシークエント計算 $\mathcal{G}_\mathbf{LWG}$ の特徴の一つは、その始式にある。始式においては、前件と後件が一つのリテラルを共有しているだけでなく、<strong>前件の主題が後件の主題に含まれていなければならない</strong>。$\mathcal{G}_\mathbf{LWG}$ のもう一つの際立った特徴は、$\mathbf{FDE}$ との類似性である。実際、($\text{Initial}^+$) と ($\text{Initial}^-$) を
+            </p>
+            <div class="formula-container">
+            $$
+            \begin{array}{rl}
+                (\text{Initial}^+_\mathbf{FDE}) & \Gamma, p \Rightarrow p, \Delta \\
+                (\text{Initial}^-_\mathbf{FDE}) & \Gamma, \lnot p \Rightarrow \lnot p, \Delta 
+            \end{array}
+            $$
+            </div>
+            <p>
+                に置き換えて得られる体系は、本質的に Pynko (1995) による $\mathbf{FDE}$ の計算体系 $\mathcal{G}_\mathbf{B}$ と同じものである。さらに、$\mathcal{G}_\mathbf{LWG}$ のより重要な特徴として、French (2017) による分析的含有のためのシークエント計算 $\mathcal{G}_\mathbf{AC}$ との「双対性（duality）」が挙げられる。「双対性」の正確な意味は次節で論じるが、$\mathcal{G}_\mathbf{AC}$ は始式を除いて $\mathcal{G}_\mathbf{LWG}$ とまったく同じ体系であり、その始式は次のようになっている：
+            </p>
+            <div class="formula-container">
+            $$
+            \begin{array}{rl}
+                (\text{Initial}^+_\mathbf{AC}) & \Gamma, p \Rightarrow p, \Delta \quad \text{where } \sigma(p, \Delta) \subseteq \sigma(\Gamma, p) \\
+                (\text{Initial}^-_\mathbf{AC}) & \Gamma, \lnot p \Rightarrow \lnot p, \Delta \quad \text{where } \sigma(\lnot p, \Delta) \subseteq \sigma(\Gamma, \lnot p) 
+            \end{array}
+            $$
+            </div>
+            <p>
+                唯一の違いは、主題の含有関係の向きにある。
+            </p>
+            <p>
+                $\mathcal{G}_\mathbf{LWG}$ は、前節で指摘した不自然な点を回避している。第一に、それには<strong>偏りがない</strong>（not lopsided）。実際、$\mathcal{G}_\mathbf{LWG}$ の各左（右）導入規則には、対称的な右（左）導入規則が対として存在し、体系全体の釣り合いがとれている。第二に、それは<strong>アドホックではない</strong>（not ad-hoc）。ライプニッツの法則を妥当にするためにアドホックな規則
+            </p>
+            <div class="formula-container">
+            $$
+            (\lnot\text{-Introduction}^*) \quad \dfrac{A \leq B \quad B \leq A}{\lnot B \leq \lnot A}
+            $$
+            </div>
+            <p>
+                を含んでいた $\mathbf{LWG}$ とは異なり、$\mathcal{G}_\mathbf{LWG}$ にはそのような規則は含まれていない。その代わりに、$\mathcal{G}_\mathbf{LWG}$ は ($\lnot$-Introduction$^*$) に相当する規則を許容可能（admissible）にするだけの十分な強さを備えている。この規則の許容可能性は、第3.3節で<a href="#lem-restricted-contraposition">補題 3.4</a> を証明すれば、その系として直ちに導かれる。
+            </p>
+
+            <h3 id="subsec-lemmas">3.3. いくつかの補題</h3>
+
+            <p>
+                なお、以下の結果の多くは、French (2017) の結果を適切に双対化したものである。
+            </p>
+            <p>
+                ここまででシークエント計算 $\mathcal{G}_\mathbf{LWG}$ を導入した。<a href="#sec-duality">第4節</a>および<a href="#sec-adequacy">第5節</a>では、$\mathcal{G}_\mathbf{LWG}$ が $\mathbf{LWG}$ に対して健全かつ完全であることを示す。ただしその前に、いくつかの予備的な補題を確立しておくのが有益である。
+            </p>
+            <p>
+                健全性の証明のためには、($\lnot$-Introduction$^*$) に相当する規則が少なくとも $\mathcal{G}_\mathbf{LWG}$ において許容可能であることを示す必要がある。これは以下で証明する<a href="#lem-restricted-contraposition">補題 3.4</a> の系として得られる。この補題を確立するために、次の三つの補題が必要となる。なお、<a href="#lem-subject-matter-inclusion">補題 3.1</a> と<a href="#lem-admissibility-of-weakening">補題 3.3</a> は、それぞれ French (2017) の Corollary 3.4 と Theorem 3.6 を適切に双対化したものである。
+            </p>
+
+            <dl>
+                <dt id="lem-subject-matter-inclusion"><strong>補題 3.1</strong></dt>
+                <dd>
+                    $\Gamma \Rightarrow \Delta$ が $\mathcal{G}_\mathbf{LWG}$ で導出可能ならば、$\sigma(\Gamma) \subseteq \sigma(\Delta)$ である。
+                    <p>
+                        <strong>証明：</strong>始式については、補題が成り立つことは明らかである。各規則については、前提が補題を満たすならば結論も補題を満たすことを確認すれば十分である。
+                    </p>
+                    <p>
+                        ($\land$) と ($\lor$)：一前提規則である ($\land$L) と ($\lor$R) については、$\sigma(A, B) = \sigma(A \land B) = \sigma(A \lor B)$ であるため、前提が補題を満たせば結論も補題を満たすことが容易にわかる。二前提規則については、代表的なケースとして ($\land$R) をとる。$\sigma(\Gamma) \subseteq \sigma(A, \Delta)$ かつ $\sigma(\Gamma) \subseteq \sigma(B, \Delta)$ と仮定する。すると、望み通り $\sigma(\Gamma) \subseteq \sigma(A, \Delta) \cup \sigma(B, \Delta) = \sigma(A, B, \Delta) = \sigma(A \land B, \Delta)$ が成り立つことは明らかである。
+                    </p>
+                    <p>
+                        ($\lnot\land$) と ($\lnot\lor$)：上記のケースと同様である。
+                    </p>
+                    <p>
+                        ($\lnot\lnot$)：$\sigma(A) = \sigma(\lnot\lnot A)$ であることに注意する。したがって、($\lnot\lnot$L) と ($\lnot\lnot$R) のいずれについても、前提が補題を満たせば結論も補題を満たすことは明らかである。
+                    </p>
+                    <p>
+                        (Contraction)：$\sigma(A) = \sigma(A, A)$ であることに注意する。したがって、(Contraction L) と (Contraction R) のいずれについても、前提が補題を満たせば結論も補題を満たすことは明らかである。$\blacksquare$
+                    </p>
+                </dd>
+            </dl>
+
+            <dl>
+                <dt><strong>定義 3.3</strong></dt>
+                <dd>
+                    任意の論理式 $A$ に対して、$A$ の<strong>ド・モルガン複雑度</strong>（De Morgan complexity）$dmc(A)$ を次のように定義する：
+                    <ul>
+                        <li>$dmc(p) = 0$</li>
+                        <li>$dmc(\lnot p) = 0$</li>
+                        <li>$dmc(A \land B) = dmc(A \lor B) = dmc(A) + dmc(B) + 1$</li>
+                        <li>$dmc(\lnot(A \land B)) = dmc(\lnot(A \lor B)) = dmc(A) + dmc(B) + 1$</li>
+                        <li>$dmc(\lnot\lnot A) = dmc(A) + 1$</li>
+                    </ul>
+                </dd>
+            </dl>
+
+            <dl>
+                <dt id="lem-identity"><strong>補題 3.2</strong></dt>
+                <dd>
+                    任意の論理式 $A$ に対して、次のシークエントは $\mathcal{G}_\mathbf{LWG}$ で導出可能である：
+                    <div class="formula-container">
+                    $$
+                    (\text{Identity}) \quad \Gamma, A \Rightarrow A, \Delta \quad \text{where } \sigma(\Gamma, A) \subseteq \sigma(A, \Delta)
+                    $$
+                    </div>
+                    <p>
+                        <strong>証明：</strong>$A$ のド・モルガン複雑度に関する帰納法による。
+                    </p>
+                    <p>
+                        Basis：$dmc(A) = 0$ のとき、すなわち $A$ がリテラルであるとき、$\Gamma, A \Rightarrow A, \Delta$ は ($\text{Initial}^+$) または ($\text{Initial}^-$) の実例であり、したがって導出可能である。
+                    </p>
+                    <p>
+                        Induction Step：$dmc(A) \leq n$ を満たす任意の論理式 $A$ について補題が成り立つと仮定する。$\sigma(\Gamma, A) \subseteq \sigma(A, \Delta)$ を満たす任意の多重集合 $\Gamma, \Delta$ をとる。$dmc(A) = n + 1$ かつ $A = B \land C$ の場合、帰納法の仮定より、$\Gamma, C, B \Rightarrow B, B \land C, \Delta$ および $\Gamma, B, C \Rightarrow C, B \land C, \Delta$ は導出可能である。ここで、仮定により $\sigma(\Gamma, A) \subseteq \sigma(A, \Delta)$ であり、かつ $\sigma(A) = \sigma(B \land C) = \sigma(B) \cup \sigma(C)$ であるから、付帯条件 $\sigma(\Gamma, C, B) \subseteq \sigma(B, B \land C, \Delta)$ と $\sigma(\Gamma, B, C) \subseteq \sigma(C, B \land C, \Delta)$ は満たされている。すると、目的のシークエントは次のように導出できる：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma, C, B \Rightarrow B, B \land C, \Delta} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma, B, C \Rightarrow C, B \land C, \Delta}
+                    }{
+                        \dfrac{
+                            \dfrac{\Gamma, B, C \Rightarrow B \land C, B \land C, \Delta}{\Gamma, B \land C \Rightarrow B \land C, B \land C, \Delta} \, (\land\text{L})
+                        }{
+                            \Gamma, B \land C \Rightarrow B \land C, \Delta
+                        } \, (\text{Contraction R})
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>
+                        他の場合も同様である。$\blacksquare$
+                    </p>
+                </dd>
+            </dl>
+
+            <dl>
+                <dt id="lem-admissibility-of-weakening"><strong>補題 3.3</strong></dt>
+                <dd>
+                    次の二つの規則は $\mathcal{G}_\mathbf{LWG}$ において許容可能である：
+                    <div class="formula-container">
+                    $$
+                    (\text{Weakening L})^\dagger \quad \dfrac{\Gamma \Rightarrow \Delta}{\Gamma, A \Rightarrow \Delta} \qquad\qquad (\text{Weakening R}) \quad \dfrac{\Gamma \Rightarrow \Delta}{\Gamma \Rightarrow A, \Delta}
+                    $$
+                    </div>
+                    ただし ($\dagger$) は $\sigma(A) \subseteq \sigma(\Delta)$ を条件とする。特に、(Weakening R) は<strong>高さ保存的に</strong>（height-preserving）許容可能である。
+                    <p>
+                        <strong>証明：</strong>(Weakening R) については、導出の深さ（depth）に関する帰納法で示す。
+                    </p>
+                    <p>
+                        Basis：$\Gamma \Rightarrow \Delta$ が始式である場合、$\sigma(\Gamma) \subseteq \sigma(\Delta)$ であり、$\Gamma$ と $\Delta$ はあるリテラルを共有している。$\sigma(\Gamma) \subseteq \sigma(\Delta) \subseteq \sigma(A, \Delta)$ であるから、$\Gamma \Rightarrow A, \Delta$ もまた始式である。
+                    </p>
+                    <p>
+                        Induction Step：$\Gamma \Rightarrow \Delta$ が深さ $n + 1$ の導出 $\mathcal{D}$ によって得られると仮定する。最後に適用された規則が ($\land$R) である場合、導出は次の形をしている：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma \Rightarrow B, \Delta^\prime} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma \Rightarrow C, \Delta^\prime}
+                    }{
+                        \Gamma \Rightarrow B \land C, \Delta^\prime
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>
+                        ここで $\Delta = B \land C, \Delta^\prime$ である。$\mathcal{D}_0$ と $\mathcal{D}_1$ の深さは $\leq n$ であるから、帰納法の仮定より、$\Gamma \Rightarrow A, B, \Delta^\prime$ と $\Gamma \Rightarrow A, C, \Delta^\prime$ はともに深さ $\leq n$ で導出可能である。($\land$R) を適用すれば、目的のシークエント $\Gamma \Rightarrow A, B \land C, \Delta^\prime$ が深さ $\leq n+1$ で導出可能となる。他の場合も同様である。
+                    </p>
+                    <p>
+                        (Weakening L) についても、再び導出の深さに関する帰納法を用いる。
+                    </p>
+                    <p>
+                        Basis：$\Gamma \Rightarrow \Delta$ が始式である場合、$\sigma(\Gamma) \subseteq \sigma(\Delta)$ であり、$\Gamma$ と $\Delta$ はあるリテラルを共有している。条件より $\sigma(A) \subseteq \sigma(\Delta)$ であるから、$\sigma(\Gamma, A) \subseteq \sigma(\Delta)$ が成り立つ。したがって、$\Gamma, A \Rightarrow \Delta$ も始式である。
+                    </p>
+                    <p>
+                        Induction Step：$\Gamma \Rightarrow \Delta$ が深さ $n + 1$ で導出されると仮定する。最後に適用された規則が ($\land$R) の場合：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma \Rightarrow B, \Delta^\prime} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma \Rightarrow C, \Delta^\prime}
+                    }{
+                        \Gamma \Rightarrow B \land C, \Delta^\prime
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>
+                        ここで $\Delta = B \land C, \Delta^\prime$ である。(Weakening R) の高さ保存的許容可能性により、$\Gamma \Rightarrow B, \Delta^\prime, \Delta$ と $\Gamma \Rightarrow C, \Delta^\prime, \Delta$ は深さ $\leq n$ で導出可能である。帰納法の仮定より、$\Gamma, A \Rightarrow B, \Delta^\prime, \Delta$ と $\Gamma, A \Rightarrow C, \Delta^\prime, \Delta$ もともに導出可能となる。($\land$R) を用いると $\Gamma, A \Rightarrow B \land C, \Delta^\prime, \Delta$ が得られる。$B \land C, \Delta^\prime = \Delta$ であるから、(Contraction R) を繰り返し適用することで目的のシークエント $\Gamma, A \Rightarrow B \land C, \Delta^\prime$ が得られる。他の場合も同様である。$\blacksquare$
+                    </p>
+                </dd>
+            </dl>
+
+            <dl>
+                <dt><strong>注意 1</strong></dt>
+                <dd>
+                    上述の制限付き左弱化規則は $\mathcal{G}_\mathbf{LWG}$ において許容可能であるが、標準的な無制限の左弱化規則は許容可能<strong>ではない</strong>点に留意すべきである。このことは<a href="#lem-subject-matter-inclusion">補題 3.1</a> から従う。これを確かめるために、背理法により無制限の左弱化規則が $\mathcal{G}_\mathbf{LWG}$ で許容可能だと仮定しよう。$p \Rightarrow p$ は ($\text{Initial}^+$) の実例であるから導出可能であり、無制限の規則を用いれば $q, p \Rightarrow p$ を導出できることになる。しかし、$\sigma(q, p) \not\subseteq \sigma(p)$ であるため、<a href="#lem-subject-matter-inclusion">補題 3.1</a> より $q, p \Rightarrow p$ は $\mathcal{G}_\mathbf{LWG}$ で導出可能<strong>ではない</strong>ことになり、矛盾が生じる。したがって、無制限の左弱化規則は $\mathcal{G}_\mathbf{LWG}$ において許容可能ではない [12]。
+                </dd>
+            </dl>
+            <div class="inline-note">
+                <p><strong>[12]</strong> この点を明示するよう助言してくださった匿名の査読者に感謝する。</p>
+            </div>
+
+            <p>
+                任意の多重集合 $\Gamma$ に対して、$\lnot\Gamma := \{ \lnot A \mid A \in \Gamma \}$ と定める。(Identity) の導出可能性と (Weakening L) の許容可能性により、次の規則の許容可能性が確立される。これは、<a href="#sec-weak-full-grounding">第2節</a>で論じたアドホックな規則 ($\lnot$-Introduction$^*$) の一般化にあたる。
+            </p>
+
+            <dl>
+                <dt id="lem-restricted-contraposition"><strong>補題 3.4</strong></dt>
+                <dd>
+                    次の規則は $\mathcal{G}_\mathbf{LWG}$ において許容可能である：
+                    <div class="formula-container">
+                    $$
+                    (\text{Restricted Contraposition})^\ddagger \quad \dfrac{\Gamma_0, A \Rightarrow B, \Delta_0 \quad \Gamma_1, B \Rightarrow A, \Delta_1}{\lnot\Delta_0, \lnot B \Rightarrow \lnot A, \lnot\Gamma_0}
+                    $$
+                    </div>
+                    ただし ($\ddagger$) は $\sigma(B, \Delta_0) \subseteq \sigma(\Gamma_1, B)$ かつ $\sigma(A, \Delta_1) \subseteq \sigma(\Gamma_0, A)$ を条件とする。
+                    <p>
+                        <strong>証明：</strong>$\Gamma_0, A \Rightarrow B, \Delta_0$ の導出の深さ $n$ に関する帰納法により、次を証明する：「付帯条件 ($\ddagger$) が満たされているもとで、$\Gamma_0, A \Rightarrow B, \Delta_0$ が深さ $n$ の導出をもち、かつ $\Gamma_1, B \Rightarrow A, \Delta_1$ が導出可能であるならば、$\lnot \Delta_0, \lnot B \Rightarrow \lnot A, \lnot \Gamma_0$ は導出可能である。」証明に入る前に、
+                    </p>
+                    <div class="formula-container" id="eq-side-condition">
+                    $$
+                    \sigma(\Gamma_0, A) = \sigma(B, \Delta_0) = \sigma(\Gamma_1, B) = \sigma(A, \Delta_1) \tag{4}
+                    $$
+                    </div>
+                    <p>
+                        が成り立つことに注意する。これは、付帯条件 ($\ddagger$) と、<a href="#lem-subject-matter-inclusion">補題 3.1</a> および $\Gamma_0, A \Rightarrow B, \Delta_0$ と $\Gamma_1, B \Rightarrow A, \Delta_1$ の導出可能性から帰結する $\sigma(\Gamma_0, A) \subseteq \sigma(B, \Delta_0)$ および $\sigma(\Gamma_1, B) \subseteq \sigma(A, \Delta_1)$ から従う。
+                    </p>
+                    <p>
+                        Basis：$\Gamma_0, A \Rightarrow B, \Delta_0$ が始式である場合、あるリテラル $p^*$ が $\Gamma_0, A$ と $B, \Delta_0$ に共有されている。すると、その否定 $\lnot p^*$ もまた $\lnot\Delta_0, \lnot B$ と $\lnot A, \lnot\Gamma_0$ に共有される。<a href="#eq-side-condition">(4)</a> より $\sigma(\Delta_0, B) \subseteq \sigma(A, \Gamma_0)$ であり、これは $\sigma(\lnot\Delta_0, \lnot B) \subseteq \sigma(\lnot A, \lnot\Gamma_0)$ を含意する。したがって、$\lnot\Delta_0, \lnot B \Rightarrow \lnot A, \lnot\Gamma_0$ は (Identity) の実例であり、<a href="#lem-identity">補題 3.2</a> により導出可能である。
+                    </p>
+                    <p>
+                        Induction Step：帰納法の仮定として、「($\ddagger$) が満たされているとき、$\Gamma_0, A \Rightarrow B, \Delta_0$ が深さ $n$ の導出をもち、かつ $\Gamma_1, B \Rightarrow A, \Delta_1$ が導出可能ならば、$\lnot \Delta_0, \lnot B \Rightarrow \lnot A, \lnot \Gamma_0$ は導出可能である」と仮定する。いま、次の三つを仮定しよう：
+                    </p>
+                    <ul>
+                        <li>(a) $\Gamma_0, A \Rightarrow B, \Delta_0$ は深さ $n + 1$ の導出 $\mathcal{D}$ をもつ；</li>
+                        <li>(b) $\Gamma_1, B \Rightarrow A, \Delta_1$ は導出可能である；</li>
+                        <li>(c) $\sigma(B, \Delta_0) \subseteq \sigma(\Gamma_1, B)$ かつ $\sigma(A, \Delta_1) \subseteq \sigma(\Gamma_0, A)$。</li>
+                    </ul>
+                    <p>
+                        $\mathcal{D}$ で最後に適用された規則が ($\land$R) である場合を考える。二つの小ケースに分かれる。
+                    </p>
+                    <p>
+                        (i) $B$ が ($\land$R) の主論理式（principal formula）ではない場合。このとき、導出 $\mathcal{D}$ は次の形をしている：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_{0}}{\Gamma_0, A \Rightarrow B, \Delta_0^\prime, C} \quad
+                        \dfrac{\mathcal{D}_{1}}{\Gamma_0, A \Rightarrow B, \Delta_0^\prime, D}
+                    }{
+                        \Gamma_0, A \Rightarrow B, \Delta_0^\prime, C \land D
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>
+                        ここで $\Delta_0^\prime, C \land D = \Delta_0$ である。$\mathcal{D}_{0}$ と $\mathcal{D}_{1}$ の深さは $\leq n$ であるから、(Weakening R) の高さ保存的許容可能性により、これらを深さ $\leq n$ の次の導出 $\mathcal{D}^\prime_{0}$ と $\mathcal{D}^\prime_{1}$ に変換できる：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{\mathcal{D}^\prime_{0}}{\Gamma_0, A \Rightarrow B, \Delta_0^\prime, C, C \land D} \qquad\qquad \dfrac{\mathcal{D}^\prime_{1}}{\Gamma_0, A \Rightarrow B, \Delta_0^\prime, D, C \land D}
+                    $$
+                    </div>
+                    <p>
+                        (b) より $\Gamma_1, B \Rightarrow A, \Delta_1$ は導出可能である。また (c) より、$\sigma(B, \Delta_0^\prime, C, C \land D) = \sigma(B, \Delta_0^\prime, D, C \land D) = \sigma(B, \Delta_0^\prime, C \land D) = \sigma(B, \Delta_0) = \sigma(\Gamma_0, A)$ であるから付帯条件 ($\ddagger$) も満たされている。よって、帰納法の仮定により $\mathcal{D}^\prime_{0}$ と $\mathcal{D}^\prime_{1}$ を次のように変換できる：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{\mathcal{D}^{\prime\prime}_{0}}{\lnot(C \land D), \lnot C, \lnot\Delta^\prime_0, \lnot B \Rightarrow \lnot A, \lnot\Gamma_0} \qquad \dfrac{\mathcal{D}^{\prime\prime}_{1}}{\lnot(C \land D), \lnot D, \lnot\Delta^\prime_0, \lnot B \Rightarrow \lnot A, \lnot\Gamma_0}
+                    $$
+                    </div>
+                    <p>
+                        ここに ($\lnot\land$L) と (Contraction L) を適用し、$\lnot(C \land D), \lnot\Delta_0^\prime = \lnot\Delta_0$ であることに注意すれば、目的のシークエント $\lnot (C \land D), \lnot\Delta^\prime_0, \lnot B \Rightarrow \lnot A, \lnot\Gamma_0$ が得られる。
+                    </p>
+                    <p>
+                        (ii) $B$ が ($\land$R) の主論理式である場合。この場合、$\mathcal{D}$ は次の形をしている：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_{0}}{\Gamma_0, A \Rightarrow C, \Delta_0} \quad
+                        \dfrac{\mathcal{D}_{1}}{\Gamma_0, A \Rightarrow D, \Delta_0}
+                    }{
+                        \Gamma_0, A \Rightarrow C \land D, \Delta_0
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>
+                        ここで $C \land D = B$ である。(b) より $\Gamma_1, C \land D \Rightarrow A, \Delta_1$ は導出可能である。したがって、<a href="#lem-subject-matter-inclusion">補題 3.1</a> より $\sigma(C \land D) \subseteq \sigma(\Gamma_1, C \land D) \subseteq \sigma(A, \Delta_1)$ が成り立つ。$\sigma(C) \cup \sigma(D) = \sigma(C \land D)$ であるから、$\sigma(C) \cup \sigma(D) \subseteq \sigma(A, \Delta_1)$ が従う。よって (Weakening L) の付帯条件 ($\dagger$) が満たされるため、(Weakening L) の許容可能性により $\Gamma_1, C \land D, C \Rightarrow A, \Delta_1$ と $\Gamma_1, C \land D, D \Rightarrow A, \Delta_1$ がともに導出可能となる。(c) より付帯条件 ($\ddagger$) が満たされていることも確かめられる。したがって、帰納法の仮定により $\mathcal{D}_{0}$ と $\mathcal{D}_{1}$ を次のように変換できる：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{\mathcal{D}^\prime_{0}}{\lnot\Delta_0, \lnot C \Rightarrow \lnot A, \lnot\Gamma_0} \qquad\qquad \dfrac{\mathcal{D}^\prime_{1}}{\lnot\Delta_0, \lnot D \Rightarrow \lnot A, \lnot\Gamma_0}
+                    $$
+                    </div>
+                    <p>
+                        ここに ($\lnot\land$L) を適用すれば、目的のシークエント $\lnot\Delta_0, \lnot (C \land D) \Rightarrow \lnot A, \lnot\Gamma_0$ が得られる。$\blacksquare$
+                    </p>
+                </dd>
+            </dl>
+
+            <p>
+                この補題の系として、($\lnot$-Introduction$^*$) に相当する規則は (Restricted Contraposition) の特殊ケースであるため、やはり $\mathcal{G}_\mathbf{LWG}$ において許容可能である。
+            </p>
+            <p>
+                さらに、次の二つの補題が健全性と完全性の証明において役立つ。
+            </p>
+
+            <dl>
+                <dt id="lem-context-independent"><strong>補題 3.5</strong></dt>
+                <dd>
+                    $\mathcal{G}_\mathbf{LWG}$ の任意の二前提規則について、その文脈独立版（context-independent version）が許容可能である。例えば、($\land$R) の文脈独立版は次の通りである：
+                    <div class="formula-container">
+                    $$
+                    \dfrac{\Gamma_0 \Rightarrow A, \Delta_0 \quad \Gamma_1 \Rightarrow B, \Delta_1}{\Gamma_0, \Gamma_1 \Rightarrow A \land B, \Delta_0, \Delta_1}
+                    $$
+                    </div>
+                    本補題は、この規則が $\mathcal{G}_\mathbf{LWG}$ において許容可能であることを主張する。
+                    <p>
+                        <strong>証明：</strong>代表的なケースとして ($\land$R) を考える。他の場合にも同様の議論が当てはまる。
+                    </p>
+                    <p>
+                        $\Gamma_0 \Rightarrow A, \Delta_0$ と $\Gamma_1 \Rightarrow B, \Delta_1$ が導出可能であると仮定する。<a href="#lem-subject-matter-inclusion">補題 3.1</a> より、$\sigma(\Gamma_0) \subseteq \sigma(A, \Delta_0)$ かつ $\sigma(\Gamma_1) \subseteq \sigma(B, \Delta_1)$ である。$\Gamma_0 \Rightarrow A, \Delta_0$ に許容可能な規則 (Weakening R) を適用すると、シークエント $\Gamma_0 \Rightarrow A, A \land B, \Delta_0, \Delta_1$ が導出可能となる。さらに (Weakening L) の許容可能性により、$\Gamma_0, \Gamma_1 \Rightarrow A, A \land B, \Delta_0, \Delta_1$ も導出可能となる（$\sigma(\Gamma_1) \subseteq \sigma(B, \Delta_1) \subseteq \sigma(A, A \land B, \Delta_0, \Delta_1)$ であるため、(Weakening L) の付帯条件は満たされている）。同様にして、$\Gamma_0, \Gamma_1 \Rightarrow B, A \land B, \Delta_0, \Delta_1$ も導出可能であることが示せる。すると、目的のシークエントは次のように得られる：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma_0, \Gamma_1 \Rightarrow A, A \land B, \Delta_0, \Delta_1} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma_0, \Gamma_1 \Rightarrow B, A \land B, \Delta_0, \Delta_1}
+                    }{
+                        \dfrac{\Gamma_0, \Gamma_1 \Rightarrow A \land B, A \land B, \Delta_0, \Delta_1}{\Gamma_0, \Gamma_1 \Rightarrow A \land B, \Delta_0, \Delta_1} \, (\text{Contraction R})
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>$\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <dl>
+                <dt id="lem-double-negation-inversion"><strong>補題 3.6</strong></dt>
+                <dd>
+                    次の規則は $\mathcal{G}_\mathbf{LWG}$ において許容可能である：
+                    <div class="formula-container">
+                    $$
+                    (\lnot\lnot\text{Inversion L}) \quad \dfrac{\Gamma, \lnot\lnot A \Rightarrow \Delta}{\Gamma, A \Rightarrow \Delta} \qquad\qquad (\lnot\lnot\text{Inversion R}) \quad \dfrac{\Gamma \Rightarrow \lnot\lnot A, \Delta}{\Gamma \Rightarrow A, \Delta}
+                    $$
+                    </div>
+                    <p>
+                        <strong>証明：</strong>($\lnot\lnot$Inversion L) について、導出の深さに関する帰納法で示す。
+                    </p>
+                    <p>
+                        Basis：$\Gamma, \lnot\lnot A \Rightarrow \Delta$ が始式である場合、$\Gamma$ と $\Delta$ はあるリテラルを共有しており、かつ $\sigma(\Gamma, \lnot\lnot A) \subseteq \sigma(\Delta)$ である。$\sigma(\lnot\lnot A) = \sigma(A)$ であるから $\sigma(\Gamma, A) \subseteq \sigma(\Delta)$ が成り立ち、したがって $\Gamma, A \Rightarrow \Delta$ も始式である。
+                    </p>
+                    <p>
+                        Induction Step：$\Gamma, \lnot\lnot A \Rightarrow \Delta$ の導出の深さが $n + 1$ である場合、二つのケースがある。
+                    </p>
+                    <p>
+                        (i) $\lnot\lnot A$ が最後に適用された規則 ($\lnot\lnot$L) の主論理式である場合、導出は次のようになっている：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}}{\Gamma, A \Rightarrow \Delta}
+                    }{
+                        \Gamma, \lnot\lnot A \Rightarrow \Delta
+                    } \, (\lnot\lnot\text{L})
+                    $$
+                    </div>
+                    <p>
+                        よって、すでに $\Gamma, A \Rightarrow \Delta$ の導出 $\mathcal{D}$ が得られている。
+                    </p>
+                    <p>
+                        (ii) $\lnot\lnot A$ が最後の規則適用の主論理式ではない場合、主論理式は $\Gamma$ または $\Delta$ の中に含まれている。最後の規則が ($\lor$L) であるとすると、導出は次の形をしている：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma^\prime, B, \lnot\lnot A \Rightarrow \Delta} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma^\prime, C, \lnot\lnot A \Rightarrow \Delta}
+                    }{
+                        \Gamma^\prime, B \lor C, \lnot\lnot A \Rightarrow \Delta
+                    } \, (\lor\text{L})
+                    $$
+                    </div>
+                    <p>
+                        ここで $\Gamma^\prime, B \lor C = \Gamma$ である。$\mathcal{D}_0$ と $\mathcal{D}_1$ の深さは $\leq n$ であるから、帰納法の仮定より $\Gamma^\prime, B, A \Rightarrow \Delta$ と $\Gamma^\prime, C, A \Rightarrow \Delta$ が導出可能である。したがって ($\lor$L) により、望み通り $\Gamma^\prime, B \lor C, A \Rightarrow \Delta$ が導出される。
+                    </p>
+                    <p>
+                        対称的な議論によって ($\lnot\lnot$Inversion R) の許容可能性も確立される。$\blacksquare$
+                    </p>
+                </dd>
+            </dl>
+
+            <h2 id="sec-duality">4. 分析的含有との否定双対性と健全性</h2>
+
+            <p>
+                <a href="#sec-a-simple-sequent-calculus">第3節</a>で簡単に触れた通り、私たちの体系 $\mathcal{G}_\mathbf{LWG}$ と、French (2017) によって導入された分析的含有の体系 $\mathcal{G}_\mathbf{AC}$ との間には密接な関係がある。本節では、この関係を Da R&eacute; et al. (2020) の意味での「否定双対性（negation duality）」の観点から特徴づける。さらに、この双対性から従ういくつかの事実&mdash;&mdash;とりわけカット除去定理&mdash;&mdash;を用いて、$\mathbf{LWG}$ に対する $\mathcal{G}_\mathbf{LWG}$ の健全性を証明する。
+            </p>
+            <p>
+                繰り返しになるが、$\mathcal{G}_\mathbf{AC}$ は $\mathcal{G}_\mathbf{LWG}$ とまったく同じ論理規則および構造規則を共有しており、唯一の違いはその始式にある。第3.2節で述べたように、$\mathcal{G}_\mathbf{AC}$ は $\mathcal{G}_\mathbf{LWG}$ における ($\text{Initial}^+$) と ($\text{Initial}^-$) を ($\text{Initial}^+_\mathbf{AC}$) と ($\text{Initial}^-_\mathbf{AC}$) に置き換えることで得られる。始式における唯一の違いは主題の含有関係の向きにある。すなわち、$\mathcal{G}_\mathbf{LWG}$ では $\Gamma \Rightarrow \Delta$ が始式ならば $\sigma(\Gamma) \subseteq \sigma(\Delta)$ であるのに対し、$\mathcal{G}_\mathbf{AC}$ では $\sigma(\Delta) \subseteq \sigma(\Gamma)$ という条件が課される。この事実は、二つの体系の間に一種の「双対性」が存在することを示唆している。さらに、French (2017) で確立された次の二つの事実は、<a href="#lem-subject-matter-inclusion">補題 3.1</a> および<a href="#lem-admissibility-of-weakening">補題 3.3</a> と比較すると明らかなように、この双対性をいっそう際立たせている。
+            </p>
+
+            <dl>
+                <dt><strong>事実 4.1 (French 2017, Corollary 3.4)</strong></dt>
+                <dd>$\Gamma \Rightarrow \Delta$ が $\mathcal{G}_\mathbf{AC}$ で導出可能ならば、$\sigma(\Delta) \subseteq \sigma(\Gamma)$ である。</dd>
+                <dt><strong>事実 4.2 (French 2017, Theorem 3.6)</strong></dt>
+                <dd>
+                    次の二つの規則は $\mathcal{G}_\mathbf{AC}$ において許容可能である：
+                    <div class="formula-container">
+                    $$
+                    (\text{Weakening L}) \quad \dfrac{\Gamma \Rightarrow \Delta}{\Gamma, A \Rightarrow \Delta} \qquad\qquad (\text{Weakening R})^\natural \quad \dfrac{\Gamma \Rightarrow \Delta}{\Gamma \Rightarrow A, \Delta}
+                    $$
+                    </div>
+                    ただし ($\natural$) は $\sigma(A) \subseteq \sigma(\Gamma)$ を条件とする。
+                </dd>
+            </dl>
+
+            <p>
+                どちらの事実においても、主題の含有関係の向きが<a href="#lem-subject-matter-inclusion">補題 3.1</a> や<a href="#lem-admissibility-of-weakening">補題 3.3</a> と逆になっている点に注目されたい。さらに、<a href="#lem-identity">補題 3.2</a> と対称的な議論により、次の補題が確立される。
+            </p>
+
+            <dl>
+                <dt id="lem-identity-ac"><strong>補題 4.3</strong></dt>
+                <dd>
+                    任意の論理式 $A$ に対して、次のシークエントは $\mathcal{G}_\mathbf{AC}$ で導出可能である：
+                    <div class="formula-container">
+                    $$
+                    (\text{Identity}_\mathbf{AC}) \quad \Gamma, A \Rightarrow A, \Delta \quad \text{where } \sigma(A, \Delta) \subseteq \sigma(\Gamma, A)
+                    $$
+                    </div>
+                </dd>
+            </dl>
+
+            <p>
+                以上の点を踏まえると、$\mathcal{G}_\mathbf{LWG}$ と $\mathcal{G}_\mathbf{AC}$ が一種の「双対性」を示すことは明らかである。では、それは正確にどのような種類の双対性なのだろうか。「否定双対（negation dual）」の概念を用いて、これを形式的に特徴づけることができる。
+            </p>
+
+            <dl>
+                <dt><strong>定義 4.1 (Da R&eacute; et al. 2020, Definition 3.1)</strong></dt>
+                <dd>
+                    <strong>否定双対</strong>（negation dual）の概念は次のように定義される：
+                    <ul>
+                        <li>シークエント $\Gamma \Rightarrow \Delta$ の否定双対は $\lnot\Delta \Rightarrow \lnot\Gamma$ である。</li>
+                        <li>計算体系 $\mathcal{G}$ の否定双対とは、(i) $\mathcal{G}$ で導出可能な任意のシークエントについて、その否定双対が $\mathcal{G}^\prime$ で導出可能であり、かつ (ii) $\mathcal{G}^\prime$ で導出可能な任意のシークエントについて、その否定双対が $\mathcal{G}$ で導出可能であるような計算体系 $\mathcal{G}^\prime$ のことである。</li>
+                    </ul>
+                </dd>
+            </dl>
+
+            <p>
+                すると、$\mathcal{G}_\mathbf{LWG}$ と $\mathcal{G}_\mathbf{AC}$ の関係は、否定双対性によって次のように精密に特徴づけられる。
+            </p>
+
+            <dl>
+                <dt id="lem-duality"><strong>補題 4.4</strong></dt>
+                <dd>
+                    $\mathcal{G}_\mathbf{LWG}$ は $\mathcal{G}_\mathbf{AC}$ の否定双対である。すなわち、(i) $\Gamma \Rightarrow \Delta$ が $\mathcal{G}_\mathbf{LWG}$ で導出可能ならば、$\lnot\Delta \Rightarrow \lnot\Gamma$ は $\mathcal{G}_\mathbf{AC}$ で導出可能であり、かつ (ii) $\Gamma \Rightarrow \Delta$ が $\mathcal{G}_\mathbf{AC}$ で導出可能ならば、$\lnot\Delta \Rightarrow \lnot\Gamma$ は $\mathcal{G}_\mathbf{LWG}$ で導出可能である。
+                    <p>
+                        <strong>証明：</strong>(i) $\mathcal{G}_\mathbf{LWG}$ における導出の深さに関する帰納法で示す。
+                    </p>
+                    <p>
+                        Basis：$\Gamma \Rightarrow \Delta$ が $\mathcal{G}_\mathbf{LWG}$ の始式である場合、あるリテラル $p^*$ が $\Gamma$ と $\Delta$ に共有されており、かつ $\sigma(\Gamma) \subseteq \sigma(\Delta)$ である。したがって、その否定 $\lnot p^*$ は $\lnot\Gamma$ と $\lnot\Delta$ に共有される。また $\sigma(\lnot\Gamma) \subseteq \sigma(\lnot\Delta)$ であるから、$\lnot\Delta \Rightarrow \lnot\Gamma$ は ($\text{Identity}_\mathbf{AC}$) の実例となり、<a href="#lem-identity-ac">補題 4.3</a> により $\mathcal{G}_\mathbf{AC}$ で導出可能である。
+                    </p>
+                    <p>
+                        Induction Step：$\Gamma \Rightarrow \Delta$ が $\mathcal{G}_\mathbf{LWG}$ において深さ $n + 1$ で導出されると仮定する。最後に適用された規則が ($\land$R) の場合のみを示す。$\mathcal{G}_\mathbf{LWG}$ における導出は次の通りである：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma \Rightarrow A, \Delta} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma \Rightarrow B, \Delta}
+                    }{
+                        \Gamma \Rightarrow A \land B, \Delta
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>
+                        $\mathcal{D}_0$ と $\mathcal{D}_1$ はともに深さ $\leq n$ である。帰納法の仮定より、$\lnot\Delta, \lnot A \Rightarrow \lnot\Gamma$ と $\lnot\Delta, \lnot B \Rightarrow \lnot\Gamma$ は $\mathcal{G}_\mathbf{AC}$ で導出可能である。すると、$\mathcal{G}_\mathbf{AC}$ における目的の導出は次のように得られる：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}^\prime_0}{\lnot\Delta, \lnot A \Rightarrow \lnot\Gamma} \quad
+                        \dfrac{\mathcal{D}^\prime_1}{\lnot\Delta, \lnot B \Rightarrow \lnot\Gamma}
+                    }{
+                        \lnot\Delta, \lnot (A \land B) \Rightarrow \lnot\Gamma
+                    } \, (\lnot\land\text{L})
+                    $$
+                    </div>
+                    <p>
+                        (ii) 対称的な議論が成り立つ。$\blacksquare$
+                    </p>
+                </dd>
+            </dl>
+
+            <p>
+                この双対性補題は有用である。というのも、$\mathcal{G}_\mathbf{AC}$ についてある事実が成り立つならば、その双対的な事実が $\mathcal{G}_\mathbf{LWG}$ についても成り立つこと（およびその逆）が直ちに従うからである。重要なことに、$\mathcal{G}_\mathbf{AC}$ に対するカット除去定理は French (2017) によってすでに確立されている。
+            </p>
+
+            <dl>
+                <dt id="fact-cut-elimination-in-ac"><strong>事実 4.5 (French 2017, Theorem 3.5)</strong></dt>
+                <dd>
+                    $\mathcal{G}_\mathbf{AC}$ においてカット規則（Cut）は許容可能である：
+                    <div class="formula-container">
+                    $$
+                    (\text{Cut}) \quad \dfrac{\Gamma_0 \Rightarrow A, \Delta_0 \quad A, \Gamma_1 \Rightarrow \Delta_1}{\Gamma_0, \Gamma_1 \Rightarrow \Delta_0, \Delta_1}
+                    $$
+                    </div>
+                </dd>
+            </dl>
+
+            <p>
+                したがって、双対性補題により、$\mathcal{G}_\mathbf{LWG}$ においてもカット除去が成り立つ。
+            </p>
+
+            <dl>
+                <dt id="lem-cut-elimination-in-glwg"><strong>補題 4.6</strong></dt>
+                <dd>
+                    $\mathcal{G}_\mathbf{LWG}$ においてカット規則（Cut）は許容可能である：
+                    <div class="formula-container">
+                    $$
+                    (\text{Cut}) \quad \dfrac{\Gamma_0 \Rightarrow A, \Delta_0 \quad A, \Gamma_1 \Rightarrow \Delta_1}{\Gamma_0, \Gamma_1 \Rightarrow \Delta_0, \Delta_1}
+                    $$
+                    </div>
+                    <p>
+                        <strong>証明：</strong>$\Gamma_0 \Rightarrow A, \Delta_0$ と $A, \Gamma_1 \Rightarrow \Delta_1$ がともに $\mathcal{G}_\mathbf{LWG}$ で導出可能であると仮定する。すると双対性補題（<a href="#lem-duality">補題 4.4</a>）より、$\lnot A, \lnot\Delta_0 \Rightarrow \lnot\Gamma_0$ と $\lnot\Delta_1 \Rightarrow \lnot A, \lnot\Gamma_1$ が $\mathcal{G}_\mathbf{AC}$ で導出可能となる。$\mathcal{G}_\mathbf{AC}$ において (Cut) は許容可能であるから（<a href="#fact-cut-elimination-in-ac">事実 4.5</a>）、$\lnot\Delta_0, \lnot\Delta_1 \Rightarrow \lnot\Gamma_0, \lnot\Gamma_1$ が $\mathcal{G}_\mathbf{AC}$ で導出可能である。よって、再び双対性補題により、$\lnot\lnot\Gamma_0, \lnot\lnot\Gamma_1 \Rightarrow \lnot\lnot\Delta_0, \lnot\lnot\Delta_1$ が $\mathcal{G}_\mathbf{LWG}$ で導出可能となる。最後に、<a href="#lem-double-negation-inversion">補題 3.6</a> により $\mathcal{G}_\mathbf{LWG}$ で許容可能である ($\lnot\lnot$Inversion L) と ($\lnot\lnot$Inversion R) を繰り返し適用することで、目的の $\Gamma_0, \Gamma_1 \Rightarrow \Delta_0, \Delta_1$ を導出できる。$\blacksquare$
+                    </p>
+                </dd>
+            </dl>
+
+            <p>
+                カット除去定理のおかげで、$\mathcal{G}_\mathbf{LWG}$ の健全性を証明する準備が整った。
+            </p>
+
+            <dl>
+                <dt id="thm-soundness"><strong>定理 4.7（健全性）</strong></dt>
+                <dd>
+                    $\Gamma \leq C$ が $\mathbf{LWG}$ で導出可能ならば、$\Gamma \Rightarrow C$ は $\mathcal{G}_\mathbf{LWG}$ で導出可能である。
+                    <p>
+                        <strong>証明：</strong>$\mathbf{LWG}$ における導出の深さに関する帰納法による。
+                    </p>
+                    <p>
+                        Basis：代表的なケースを示す。
+                    </p>
+                    <p>
+                        (Identity)：任意の論理式 $A$ に対して、シークエント $A \Rightarrow A$ は (Identity) の実例であり、<a href="#lem-identity">補題 3.2</a> により $\mathcal{G}_\mathbf{LWG}$ で導出可能である。
+                    </p>
+                    <p>
+                        ($\lor$I1)：任意の論理式 $A, B$ に対して、シークエント $A \Rightarrow A, B$ は (Identity) の実例であり、<a href="#lem-identity">補題 3.2</a> により $\mathcal{G}_\mathbf{LWG}$ で導出可能である。よって次のようになる：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{A \Rightarrow A, B}{A \Rightarrow A \lor B} \, (\lor\text{R})
+                    $$
+                    </div>
+                    <p>
+                        ($\land$I)：<a href="#lem-context-independent">補題 3.5</a> より文脈独立規則が $\mathcal{G}_\mathbf{LWG}$ で許容可能であることを思い起こそう。二重線を許容可能規則の使用を表すものとして用いると、導出は次のようになる：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{A \Rightarrow A \quad B \Rightarrow B}{A, B \Rightarrow A \land B} \, \text{($\land$R) の文脈独立版}
+                    $$
+                    </div>
+                    <p>
+                        Induction Step：ここでも代表的なケースを示す。
+                    </p>
+                    <p>
+                        ($\lnot\land$-Agglomeration)：導出は次の通りである：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\lnot A, \Gamma \Rightarrow C \quad \lnot B, \Delta \Rightarrow C}{\lnot(A \land B), \Gamma, \Delta \Rightarrow C, C} \, \text{($\lnot\land$L) の文脈独立版}
+                    }{
+                        \lnot(A \land B), \Gamma, \Delta \Rightarrow C
+                    } \, (\text{Contraction R})
+                    $$
+                    </div>
+                    <p>
+                        (Cut)：<a href="#lem-cut-elimination-in-glwg">補題 4.6</a> による。
+                    </p>
+                    <p>
+                        ($\lnot$-Introduction$^*$)：<a href="#lem-restricted-contraposition">補題 3.4</a> による。$\blacksquare$
+                    </p>
+                </dd>
+            </dl>
+
+            <h2 id="sec-adequacy">5. 完全性</h2>
+
+            <p>
+                最後に、$\mathbf{LWG}$ に対する $\mathcal{G}_\mathbf{LWG}$ の完全性を証明する。ただし、私たちの体系が
+            </p>
+            <div class="formula-container">
+            $$
+            \Gamma, p \Rightarrow p, \Delta \quad \text{where } \sigma(\Gamma, p) \subseteq \sigma(p, \Delta)
+            $$
+            </div>
+            <p>
+                を始式として含んでいることから、技術的な困難が生じる。$\Gamma$ と $\Delta$ が任意であるため、$\Gamma, p \Rightarrow p, \Delta$ に相当する式が $\mathbf{LWG}$ で導出可能であることを直接示すのはやや難しい。この困難を乗り越えるために、French (2017) によって提示された特定の技巧を用いる。その技巧は次の通りである [13]：
+            </p>
+            <div class="inline-note">
+                <p><strong>[13]</strong> Rohan French 氏からの私信によれば、同論文の Lemma 3.9 と Theorem 4.2 には、$\mathcal{G}_\mathbf{AC}$ を文脈独立な多前提規則ではなく文脈共有の多前提規則を用いて定義したことに起因する誤りがあるとのことである。本稿では、それらの定義と結果の修正版を用いている。</p>
+            </div>
+
+            <dl>
+                <dt><strong>定義 5.1 (French 2017, Definition 3.8)</strong></dt>
+                <dd>
+                    体系 $\mathcal{G}^-_\mathbf{AC}$ は、$\mathcal{G}_\mathbf{AC}$ における ($\text{Initial}^+$) と ($\text{Initial}^-$) を
+                    <div class="formula-container">
+                    $$
+                    (\text{Literal Initial}_\mathbf{AC}) \quad q_0^*, \ldots, q_m^*, p_0^*, \ldots, p_n^* \Rightarrow p_0^*, \ldots, p_n^*
+                    $$
+                    </div>
+                    （ただし各 $q_i^*$ と $p_i^*$ はリテラル）に置き換え、さらに多前提規則 ($\land$R), ($\lor$L), ($\lnot\lor$R), ($\lnot\land$L) をそれぞれの文脈独立版、すなわち
+<figure class="system-figure">
+<table class="system-table" style="border: none;">
+<tbody>
+<tr>
+<td class="rule-name">($\land\text{R}^\prime$)</td>
+<td class="rule-body">$\dfrac{\Gamma_0 \Rightarrow A, \Delta_0 \quad \Gamma_1 \Rightarrow B, \Delta_1}{\Gamma_0, \Gamma_1 \Rightarrow A \land B, \Delta_0, \Delta_1}$</td>
+<td class="rule-name">($\lor\text{L}^\prime$)</td>
+<td class="rule-body">$\dfrac{\Gamma_0, A \Rightarrow \Delta_0 \quad \Gamma_1, B \Rightarrow \Delta_1}{\Gamma_0, \Gamma_1, A \lor B \Rightarrow \Delta_0, \Delta_1}$</td>
+</tr>
+<tr>
+<td class="rule-name">($\lnot\lor\text{R}^\prime$)</td>
+<td class="rule-body">$\dfrac{\Gamma_0 \Rightarrow \lnot A, \Delta_0 \quad \Gamma_1 \Rightarrow \lnot B, \Delta_1}{\Gamma_0, \Gamma_1 \Rightarrow \lnot(A \lor B), \Delta_0, \Delta_1}$</td>
+<td class="rule-name">($\lnot\land\text{L}^\prime$)</td>
+<td class="rule-body">$\dfrac{\Gamma_0, \lnot A \Rightarrow \Delta_0 \quad \Gamma_1, \lnot B \Rightarrow \Delta_1}{\Gamma_0, \Gamma_1, \lnot(A \land B) \Rightarrow \Delta_0, \Delta_1}$</td>
+</tr>
+</tbody>
+</table>
+</figure>
+                    に置き換えることで得られる。
+                </dd>
+            </dl>
+
+            <dl>
+                <dt id="fact-minus-system-ac"><strong>事実 5.1 (French 2017, Lemma 3.9)</strong></dt>
+                <dd>$\mathcal{G}_\mathbf{AC}$ で導出可能な任意のシークエントは、$\mathcal{G}^-_\mathbf{AC}$ でも導出可能である。</dd>
+            </dl>
+
+            <p>
+                ここで、$\mathcal{G}^-_\mathbf{AC}$ の双対体系を次のように定義できる：
+            </p>
+            <dl>
+                <dt><strong>定義 5.2</strong></dt>
+                <dd>
+                    体系 $\mathcal{G}^-_\mathbf{LWG}$ は、$\mathcal{G}_\mathbf{LWG}$ における ($\text{Initial}^+$) と ($\text{Initial}^-$) を
+                    <div class="formula-container">
+                    $$
+                    (\text{Literal Initial}) \quad p_0^*, \ldots, p_n^* \Rightarrow p_0^*, \ldots, p_n^*, q_0^*, \ldots, q_m^*
+                    $$
+                    </div>
+                    （ただし各 $q_i^*$ と $p_i^*$ はリテラル）に置き換え、多前提規則 ($\land$R), ($\lor$L), ($\lnot\lor$R), ($\lnot\land$L) をそれぞれの文脈独立版 ($\land$R$^\prime$), ($\lor$L$^\prime$), ($\lnot\lor$R$^\prime$), ($\lnot\land$L$^\prime$) に置き換えることで得られる。
+                </dd>
+            </dl>
+
+            <p>
+                $\mathcal{G}_\mathbf{LWG}$ の場合と同様に、規則 ($\lnot\lnot$Inversion L) と ($\lnot\lnot$Inversion R) は $\mathcal{G}^-_\mathbf{LWG}$ においても許容可能である。証明は<a href="#lem-double-negation-inversion">補題 3.6</a> と本質的に同じである。
+            </p>
+
+            <dl>
+                <dt id="lem-double-negation-inversion-minus"><strong>補題 5.2</strong></dt>
+                <dd>
+                    次の規則は $\mathcal{G}^-_\mathbf{LWG}$ においても許容可能である：
+                    <div class="formula-container">
+                    $$
+                    (\lnot\lnot\text{Inversion L}) \quad \dfrac{\Gamma, \lnot\lnot A \Rightarrow \Delta}{\Gamma, A \Rightarrow \Delta} \qquad\qquad (\lnot\lnot\text{Inversion R}) \quad \dfrac{\Gamma \Rightarrow \lnot\lnot A, \Delta}{\Gamma \Rightarrow A, \Delta}
+                    $$
+                    </div>
+                </dd>
+            </dl>
+
+            <p>
+                予想通り、$\mathcal{G}^-_\mathbf{LWG}$ は $\mathcal{G}^-_\mathbf{AC}$ の否定双対である。
+            </p>
+
+            <dl>
+                <dt id="lem-duality-minus"><strong>補題 5.3</strong></dt>
+                <dd>
+                    $\mathcal{G}^-_\mathbf{LWG}$ は $\mathcal{G}^-_\mathbf{AC}$ の否定双対である。すなわち、(i) $\Gamma \Rightarrow \Delta$ が $\mathcal{G}^-_\mathbf{LWG}$ で導出可能ならば、$\lnot\Delta \Rightarrow \lnot\Gamma$ は $\mathcal{G}^-_\mathbf{AC}$ で導出可能であり、かつ (ii) $\Gamma \Rightarrow \Delta$ が $\mathcal{G}^-_\mathbf{AC}$ で導出可能ならば、$\lnot\Delta \Rightarrow \lnot\Gamma$ は $\mathcal{G}^-_\mathbf{LWG}$ で導出可能である。
+                    <p>
+                        <strong>証明：</strong>(i) $\mathcal{G}^-_\mathbf{LWG}$ における導出の深さに関する帰納法で示す。
+                    </p>
+                    <p>
+                        Basis：$\Gamma \Rightarrow \Delta$ が (Literal Initial) の実例である場合、それは $p^*_1, \ldots, p^*_n \Rightarrow p^*_1, \ldots, p^*_n, q^*_1, \ldots, q^*_m$ という形をしている。このシークエントの否定双対は
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \lnot p^*_1, \ldots, \lnot p^*_n, \lnot q^*_1, \ldots, \lnot q^*_m \Rightarrow \lnot p^*_1, \ldots, \lnot p^*_n \tag{5}
+                    $$
+                    </div>
+                    <p>
+                        であり、これは ($\text{Literal Initial}_\mathbf{AC}$)、($\lnot\lnot$R)、および ($\lnot\lnot$L) によって $\mathcal{G}^-_\mathbf{AC}$ で導出可能である。
+                    </p>
+                    <p>
+                        Induction Step：$\Gamma \Rightarrow \Delta$ が $\mathcal{G}^-_\mathbf{LWG}$ において深さ $n+1$ で導出されると仮定する。最後に適用された規則が ($\land$R$^\prime$) の場合のみを考える。$\mathcal{G}^-_\mathbf{LWG}$ における導出は次の通りである：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma_0 \Rightarrow A, \Delta_0} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma_1 \Rightarrow B, \Delta_1}
+                    }{
+                        \Gamma_0, \Gamma_1 \Rightarrow A \land B, \Delta_0, \Delta_1
+                    } \, (\land\text{R}^\prime)
+                    $$
+                    </div>
+                    <p>
+                        $\mathcal{D}_0$ と $\mathcal{D}_1$ はともに深さ $\leq n$ であるから、帰納法の仮定より $\lnot\Delta_0, \lnot A \Rightarrow \lnot\Gamma_0$ と $\lnot\Delta_1, \lnot B \Rightarrow \lnot\Gamma_1$ が $\mathcal{G}^-_\mathbf{AC}$ で導出可能である。すると、$\mathcal{G}^-_\mathbf{AC}$ における目的の導出は次のように得られる：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}^\prime_0}{\lnot\Delta_0, \lnot A \Rightarrow \lnot\Gamma_0} \quad
+                        \dfrac{\mathcal{D}^\prime_1}{\lnot\Delta_1, \lnot B \Rightarrow \lnot\Gamma_1}
+                    }{
+                        \lnot\Delta_0, \lnot\Delta_1, \lnot (A \land B) \Rightarrow \lnot\Gamma_0, \lnot\Gamma_1
+                    } \, (\lnot\land\text{L}^\prime)
+                    $$
+                    </div>
+                    <p>
+                        (ii) 対称的な議論が成り立つ。$\blacksquare$
+                    </p>
+                </dd>
+            </dl>
+
+            <p>
+                双対性補題（<a href="#lem-duality">補題 4.4</a> および<a href="#lem-duality-minus">補題 5.3</a>）により、<a href="#fact-minus-system-ac">事実 5.1</a> の双対を確立できる：
+            </p>
+
+            <dl>
+                <dt id="lem-glwg-glwg-minus"><strong>補題 5.4</strong></dt>
+                <dd>
+                    $\mathcal{G}_\mathbf{LWG}$ で導出可能な任意のシークエントは、$\mathcal{G}^-_\mathbf{LWG}$ でも導出可能である。
+                    <p>
+                        <strong>証明：</strong>$\Gamma \Rightarrow \Delta$ が $\mathcal{G}_\mathbf{LWG}$ で導出可能であると仮定する。すると双対性補題（<a href="#lem-duality">補題 4.4</a>）より、$\lnot\Delta \Rightarrow \lnot\Gamma$ は $\mathcal{G}_\mathbf{AC}$ で導出可能である。<a href="#fact-minus-system-ac">事実 5.1</a> より、このシークエントは $\mathcal{G}^-_\mathbf{AC}$ でも導出可能である。したがって、<a href="#lem-duality-minus">補題 5.3</a> より、その否定双対 $\lnot\lnot\Gamma \Rightarrow \lnot\lnot\Delta$ が $\mathcal{G}^-_\mathbf{LWG}$ で導出可能となる。($\lnot\lnot$Inversion L) と ($\lnot\lnot$Inversion R) は $\mathcal{G}^-_\mathbf{LWG}$ で許容可能であるから（<a href="#lem-double-negation-inversion-minus">補題 5.2</a>）、望み通り $\Gamma \Rightarrow \Delta$ は $\mathcal{G}^-_\mathbf{LWG}$ で導出可能である。$\blacksquare$
+                    </p>
+                </dd>
+            </dl>
+
+            <p>
+                次に、シークエント $\Gamma \Rightarrow \Delta$ が $\mathcal{G}^-_\mathbf{LWG}$ で導出可能ならば、$\Gamma \leq \bigvee\Delta$ が $\mathbf{LWG}$ で導出可能であることを示す。$\mathcal{G}_\mathbf{LWG}$ での導出可能性は $\mathcal{G}^-_\mathbf{LWG}$ での導出可能性を含意するため（<a href="#lem-glwg-glwg-minus">補題 5.4</a>）、$\Gamma \Rightarrow \Delta$ が $\mathcal{G}_\mathbf{LWG}$ で導出可能ならば $\Gamma \leq \bigvee\Delta$ が $\mathbf{LWG}$ で導出可能であることが従う。これにより、$\mathbf{LWG}$ に対する $\mathcal{G}_\mathbf{LWG}$ の完全性が確立される。
+            </p>
+
+            <dl>
+                <dt id="lem-completeness-minus"><strong>補題 5.5</strong></dt>
+                <dd>
+                    $\Gamma \Rightarrow \Delta$ が $\mathcal{G}^-_\mathbf{LWG}$ で導出可能ならば、$\Gamma \leq \bigvee \Delta$ は $\mathbf{LWG}$ で導出可能である。
+                    <p>
+                        <strong>証明：</strong>$\mathcal{G}^-_\mathbf{LWG}$ における導出の深さに関する帰納法による。
+                    </p>
+                    <p>
+                        Basis：$\Gamma \Rightarrow \Delta$ が (Literal Initial) の実例である場合、それは次の形をしている：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    p_0^*, \ldots, p_n^* \Rightarrow p_0^*, \ldots, p_n^*, q_0^*, \ldots, q_m^*
+                    $$
+                    </div>
+                    <p>
+                        $p_0^*, \ldots, p_n^* \leq p_0^* \lor \cdots \lor p_n^* \lor q_0^* \lor \cdots \lor q_m^*$ が $\mathbf{LWG}$ で導出可能であることを示せば十分である。その前に、まず $p^*_0, \ldots, p^*_n \leq p^*_0 \lor \cdots \lor p^*_n$ が $\mathbf{LWG}$ で次のように導出可能であることを確認しておくと便利である（ここで二重線は規則の複数回適用を表す）：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \scriptsize
+                    \dfrac{
+                        \dfrac{}{p^*_0 \leq \bigvee_i p^*_i} \, (\lor\text{I1}) \quad
+                        \cdots \quad
+                        \dfrac{}{p^*_n \leq \bigvee_i p^*_i} \, (\lor\text{I2}) \quad
+                        \dfrac{
+                            \dfrac{}{\bigvee_i p^*_i \leq \bigvee_i p^*_i} \, (\text{Identity})
+                        }{
+                            \bigvee_i p^*_i, \ldots, \bigvee_i p^*_i \leq \bigvee_i p^*_i
+                        } \, (\text{Mingle})
+                    }{
+                        p^*_0, \ldots, p^*_n \leq \bigvee_i p^*_i
+                    } \, (\text{Cut})
+                    $$
+                    </div>
+                    <p>
+                        すると、$p_0^*, \ldots, p_n^* \leq p_0^* \lor \cdots \lor p_n^* \lor q_0^* \lor \cdots \lor q_m^*$ は次のように導出できる：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}}{p_0^*, \ldots, p_n^* \leq \bigvee_i p_i^*} \quad
+                        \dfrac{}{\bigvee_i p_i^* \leq \bigvee_i p_i^* \lor \bigvee_j q_j^*} \, (\lor\text{I1})
+                    }{
+                        p_0^*, \ldots, p_n^* \leq \bigvee_i p_i^* \lor \bigvee_j q_j^*
+                    } \, (\text{Cut})
+                    $$
+                    </div>
+                    <p>
+                        Induction Step：深さ $\leq n$ の導出について補題が成り立つと仮定する。代表的なケースをいくつか示す。この証明全体を通じて、簡潔さのため $\bigvee\Delta, \bigvee\Delta_0, \bigvee\Delta_1$ をそれぞれ $\delta, \delta_0, \delta_1$ と略記する。
+                    </p>
+                    <p>
+                        ($\land$L)：深さ $\leq n$ のシークエント $\Gamma, A, B \Rightarrow \Delta$ の導出があり、規則 ($\land$L) を適用して $\Gamma, A \land B \Rightarrow \Delta$ を導出したいとする。帰納法の仮定より、$\Gamma, A, B \leq \delta$ は $\mathbf{LWG}$ で導出可能である。よって ($\land$-Agglomeration) を適用すれば、望み通り $\Gamma, A \land B \leq \delta$ が得られる。
+                    </p>
+                    <p>
+                        ($\land$R$^\prime$)：深さ $\leq n$ のシークエント $\Gamma_0 \Rightarrow A, \Delta_0$ と $\Gamma_1 \Rightarrow B, \Delta_1$ の導出があり、($\land$R$^\prime$) を適用して $\Gamma_0, \Gamma_1 \Rightarrow A \land B, \Delta_0, \Delta_1$ を導出したいとする。帰納法の仮定より、$\Gamma_0 \leq A \lor \delta_0$ と $\Gamma_1 \leq B \lor \delta_1$ は $\mathbf{LWG}$ で導出可能である。まず、$\Gamma_0, \Gamma_1 \leq (A \lor \delta_0) \land (B \lor \delta_1)$ を次のように導出する：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma_0 \leq A \lor \delta_0} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma_1 \leq B \lor \delta_1} \quad
+                        \dfrac{}{A \lor \delta_0, B \lor \delta_1 \leq (A \lor \delta_0) \land (B \lor \delta_1)} \, (\land\text{I})
+                    }{
+                        \Gamma_0, \Gamma_1 \leq (A \lor \delta_0) \land (B \lor \delta_1)
+                    } \, (\text{Cut})
+                    $$
+                    </div>
+                    <p>
+                        この導出を $\mathcal{D}_2$ と呼ぶことにする。次に、Lovett (2020, p. 41) に従って $(A \lor \delta_0) \land (B \lor \delta_1) \leq (A \land B) \lor \delta_0 \lor \delta_1$ を導出する：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \scriptsize
+                    \dfrac{
+                        \dfrac{}{\delta_1 \leq (A \land B) \lor \delta_0 \lor \delta_1} \, (\lor\text{I2}) \quad
+                        \dfrac{
+                            \dfrac{}{\delta_0 \leq (A \land B) \lor \delta_0 \lor \delta_1} \, (\lor\text{I1}, \lor\text{I2}, \text{Cut}) \quad
+                            \dfrac{
+                                \dfrac{}{A, B \leq A \land B} \, (\land\text{I}) \quad
+                                \dfrac{}{A \land B \leq (A \land B) \lor \delta_0 \lor \delta_1} \, (\lor\text{I1})
+                            }{
+                                A, B \leq (A \land B) \lor \delta_0 \lor \delta_1
+                            } \, (\text{Cut})
+                        }{
+                            A \lor \delta_0, B \leq (A \land B) \lor \delta_0 \lor \delta_1
+                        } \, (\lor\text{-Agg.})
+                    }{
+                        \dfrac{A \lor \delta_0, B \lor \delta_1 \leq (A \land B) \lor \delta_0 \lor \delta_1}{(A \lor \delta_0) \land (B \lor \delta_1) \leq (A \land B) \lor \delta_0 \lor \delta_1} \, (\land\text{-Agg.})
+                    } \, (\lor\text{-Agg.})
+                    $$
+                    </div>
+                    <p>
+                        この導出を $\mathcal{D}_3$ とする。すると、$\Gamma_0, \Gamma_1 \leq (A \land B) \lor \delta_0 \lor \delta_1$ は次のように導出される：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_2}{\Gamma_0, \Gamma_1 \leq (A \lor \delta_0) \land (B \lor \delta_1)} \quad
+                        \dfrac{\mathcal{D}_3}{(A \lor \delta_0) \land (B \lor \delta_1) \leq (A \land B) \lor \delta_0 \lor \delta_1}
+                    }{
+                        \Gamma_0, \Gamma_1 \leq (A \land B) \lor \delta_0 \lor \delta_1
+                    } \, (\text{Cut})
+                    $$
+                    </div>
+                    <p>
+                        ($\lor$L$^\prime$)：深さ $\leq n$ の $\Gamma_0, A \Rightarrow \Delta_0$ と $\Gamma_1, B \Rightarrow \Delta_1$ の導出があり、($\lor$L$^\prime$) を適用して $\Gamma_0, \Gamma_1, A \lor B \Rightarrow \Delta_0, \Delta_1$ を導出したいとする。帰納法の仮定より、$\Gamma_0, A \leq \delta_0$ と $\Gamma_1, B \leq \delta_1$ は $\mathbf{LWG}$ で導出可能である。よって次のように得られる：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \scriptsize
+                    \dfrac{
+                        \dfrac{
+                            \dfrac{\mathcal{D}_0}{\Gamma_0, A \leq \delta_0} \quad
+                            \dfrac{}{\delta_0 \leq \delta_0 \lor \delta_1} \, (\lor\text{I1})
+                        }{
+                            \Gamma_0, A \leq \delta_0 \lor \delta_1
+                        } \, (\text{Cut}) \quad
+                        \dfrac{
+                            \dfrac{\mathcal{D}_1}{\Gamma_1, B \leq \delta_1} \quad
+                            \dfrac{}{\delta_1 \leq \delta_0 \lor \delta_1} \, (\lor\text{I2})
+                        }{
+                            \Gamma_1, B \leq \delta_0 \lor \delta_1
+                        } \, (\text{Cut})
+                    }{
+                        \Gamma_0, \Gamma_1, A \lor B \leq \delta_0 \lor \delta_1
+                    } \, (\lor\text{-Agglomeration})
+                    $$
+                    </div>
+                    <p>
+                        ($\lnot\lor$R$^\prime$)：深さ $\leq n$ の $\Gamma_0 \Rightarrow \lnot A, \Delta_0$ と $\Gamma_1 \Rightarrow \lnot B, \Delta_1$ の導出があり、($\lnot\lor$R$^\prime$) を適用して $\Gamma_0, \Gamma_1 \Rightarrow \lnot(A \lor B), \Delta_0, \Delta_1$ を導出したいとする。帰納法の仮定より、$\Gamma_0 \leq \lnot A \lor \delta_0$ と $\Gamma_1 \leq \lnot B \lor \delta_1$ は $\mathbf{LWG}$ で導出可能である。まず、($\land$R$^\prime$) のケースと同様にして $\Gamma_0, \Gamma_1 \leq (\lnot A \lor \delta_0) \land (\lnot B \lor \delta_1)$ を導出する。次に、やはり同ケースに従って $(\lnot A \lor \delta_0) \land (\lnot B \lor \delta_1) \leq (\lnot A \land \lnot B) \lor \delta_0 \lor \delta_1$ が $\mathbf{LWG}$ で導出可能である。よって (Cut) により $\Gamma_0, \Gamma_1 \leq (\lnot A \land \lnot B) \lor \delta_0 \lor \delta_1$ を得る。さらに、$(\lnot A \land \lnot B) \lor \delta_0 \lor \delta_1 \leq \lnot (A \lor B) \lor \delta_0 \lor \delta_1$ を次のように導出する：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \scriptsize
+                    \dfrac{
+                        \dfrac{
+                            \dfrac{
+                                \dfrac{}{\lnot A, \lnot B \leq \lnot(A \lor B)} \, (\lnot\lor\text{I})
+                            }{
+                                \lnot A \land \lnot B \leq \lnot(A \lor B)
+                            } \, (\land\text{-Agg.}) \quad
+                            \dfrac{}{\lnot(A \lor B) \leq \lnot(A \lor B) \lor \delta_0 \lor \delta_1} \, (\lor\text{I1})
+                        }{
+                            \lnot A \land \lnot B \leq \lnot(A \lor B) \lor \delta_0 \lor \delta_1
+                        } \, (\text{Cut}) \quad
+                        \dfrac{}{\delta_0 \lor \delta_1 \leq \lnot(A \lor B) \lor \delta_0 \lor \delta_1} \, (\lor\text{I2})
+                    }{
+                        (\lnot A \land \lnot B) \lor \delta_0 \lor \delta_1 \leq \lnot (A \lor B) \lor \delta_0 \lor \delta_1
+                    } \, (\lor\text{-Agg.})
+                    $$
+                    </div>
+                    <p>
+                        最後に、再び (Cut) を用いることで目的の g-論理式 $\Gamma_0, \Gamma_1 \leq \lnot(A \lor B) \lor \delta_0 \lor \delta_1$ を導出する。
+                    </p>
+                    <p>
+                        (Contraction R)：深さ $\leq n$ のシークエント $\Gamma \Rightarrow A, A, \Delta$ の導出があり、(Contraction R) を適用して $\Gamma \Rightarrow A, \Delta$ を導出したいとする。帰納法の仮定より、$\Gamma \leq A \lor A \lor \delta$ は $\mathbf{LWG}$ で導出可能である。すると $\Gamma \leq A \lor \delta$ の導出は次のようになる（さらに $\Gamma \leq A \lor A \lor \delta$ と (Cut) を組み合わせればよい）：
+                    </p>
+                    <div class="formula-container">
+                    $$
+                    \scriptsize
+                    \dfrac{
+                        \dfrac{
+                            \dfrac{
+                                \dfrac{}{A \leq A} \, (\text{Identity}) \quad \dfrac{}{A \leq A} \, (\text{Identity})
+                            }{
+                                A \lor A \leq A
+                            } \, (\lor\text{-Aggl.}) \quad
+                            \dfrac{}{A \leq A \lor \delta} \, (\lor\text{I1})
+                        }{
+                            A \lor A \leq A \lor \delta
+                        } \, (\text{Cut}) \quad
+                        \dfrac{}{\delta \leq A \lor \delta} \, (\lor\text{I2})
+                    }{
+                        A \lor A \lor \delta \leq A \lor \delta
+                    } \, (\lor\text{-Aggl.})
+                    $$
+                    </div>
+                    <p>$\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <p>
+                $\mathcal{G}_\mathbf{LWG}$ の完全性は、<a href="#lem-glwg-glwg-minus">補題 5.4</a> と<a href="#lem-completeness-minus">補題 5.5</a> から直ちに従う。
+            </p>
+
+            <dl>
+                <dt id="thm-completeness"><strong>定理 5.6（完全性）</strong></dt>
+                <dd>$\Gamma \Rightarrow \Delta$ が $\mathcal{G}_\mathbf{LWG}$ で導出可能ならば、$\Gamma \leq \bigvee \Delta$ は $\mathbf{LWG}$ で導出可能である。</dd>
+            </dl>
+
+            <h2 id="sec-conclusion">6. おわりに</h2>
+
+            <p>
+                本稿では、弱く完全な根拠づけのための新しいシークエント計算 $\mathcal{G}_\mathbf{LWG}$ を提示した。私たちの体系は、Lovett (2020) によって提案された公理系 $\mathbf{LWG}$ のいくつかの欠点を解消するものである。$\mathcal{G}_\mathbf{LWG}$ が釣り合いのとれた十分な動機づけをもつ体系であり、$\mathbf{LWG}$ における ($\lnot$-Introduction$^*$) のようなアドホックな規則を含まないことを示した。また、変数含有が根拠づけの必要条件であること（<a href="#lem-subject-matter-inclusion">補題 3.1</a>）、すなわち、シークエント $\Gamma \Rightarrow \Delta$ が $\mathcal{G}_\mathbf{LWG}$ で導出可能ならば、前件 $\Gamma$ に正（あるいは負）に現れる任意の変数が後件 $\Delta$ にも正（あるいは負）に現れることを示した。この結果は、根拠づけと変数含有との密接な関係についてのさらなる研究を促すものである。さらに、$\mathcal{G}_\mathbf{LWG}$ と、French (2017) によって開発された分析的含有のシークエント計算 $\mathcal{G}_\mathbf{AC}$ との間の否定双対性を確立した（<a href="#lem-duality">補題 4.4</a>）。この双対性は、これら二つの異なる計算体系の間のつながりに対する洞察を与える。最後に、$\mathcal{G}_\mathbf{LWG}$ と $\mathbf{LWG}$ の同等性を証明した（<a href="#thm-soundness">定理 4.7</a> および<a href="#thm-completeness">定理 5.6</a>）。これにより、私たちの計算体系が $\mathbf{LWG}$ と同じ弱く完全な根拠づけの概念を正確に捉えていることが確認された。
+            </p>
+            <p>
+                結びにあたり、私たちの双対性の結果から示唆される重要な点について簡単に触れておきたい。分析的含有は「二連式（double-barreled）」の仕方で特徴づけることができる (Ferguson 2016; Fine 2016)。すなわち、$A$ が $C$ を分析的に含有するのは、(i) $A$ が $\mathbf{FDE}$ において $C$ を含意し、かつ (ii) $A$ の主題が $C$ の主題を<strong>含む</strong>とき、かつそのときに限る。したがって、双対性補題（<a href="#lem-duality">補題 4.4</a>）を適用することで、$A$ が $C$ を弱く完全に根拠づけるのは、(i) $A$ が $\mathbf{FDE}$ において $C$ を含意し、かつ (ii) $A$ の主題が $C$ の主題に<strong>含まれる</strong>とき、かつそのときに限ることが容易に確かめられる。弱く完全な根拠づけに対するこの「二連式」の分析は、哲学的に重要な意義を持つと私は考える。この分析は、根拠づけと含意関係の関係&mdash;&mdash;根拠づけの形而上学における主要なトピックの一つ&mdash;&mdash;に光を当てる (Hireche 2023; Leuenberger 2014; Skiles 2015; Trogdon 2013)。さらに、この分析は、「$A$ は（$B$ が $C$ を根拠づけることを）根拠づける」のような<strong>メタ根拠づけ</strong>（meta-grounding）の論理と意味論を発展させる道を開く。Litland (2017, 2018a, 2018b) の研究はメタ根拠づけの論理を広範に探究し魅力的な証明論を構築しているものの、明確な哲学的意義をもつ意味論は提供していない [14]。上述の二本立ての分析において、$\mathbf{FDE}$ の含意条件を関連性含意（relevant implication）に置き換えることで、メタ根拠づけに対する自然で哲学的に興味深い意味論が得られる可能性がある。もっとも、メタ根拠づけの論理と意味論のさらなる探究は、また別の機会に譲ることとしたい。
+            </p>
+            <div class="inline-note">
+                <p><strong>[14]</strong> Litland は根拠づけに対するグラフ理論的意味論を提示しており (Litland 2017)、それをメタ根拠づけの論理にも応用できると示唆している (Litland 2018b, p. 23)。しかし、Litland 自身が認めているように、その意味論は「やや人工的（somewhat artificial）」であり、したがってその哲学的重要性はいまだ不明確である。</p>
+            </div>
+
+            <h3>謝辞</h3>
+            <p>
+                本研究は JSPS 科研費 JP25KJ1304 の助成を受けたものである。本研究の一部は東北大学で開催された LLAL@GSIS IV にて発表された。貴重なコメントや議論をいただいた Shin Matsuura 氏、Masanobu Toyooka 氏、Rohan French 氏、および二名の査読者に感謝申し上げる。
+            </p>
+
+            <h3>利益相反・データ共有に関する宣言</h3>
+            <p>
+                著者に開示すべき利益相反はない。また、本研究では新たなデータの作成や分析を行っていないため、データ共有は該当しない。
+            </p>
+
+            <hr>
+
+            <h2 id="references">文献</h2>
+            <ul>
+                <li>Angell, Richard B. (1989) &ldquo;Deducibility, Entailment and Analytic Containment,&rdquo; in Norman, J. and R. Sylvan eds., <em>Directions in Relevant Logic</em>, pp. 119&ndash;143, Dordrecht: Springer Netherlands, DOI: <a href="https://doi.org/10.1007/978-94-009-1005-8_8" target="_blank" rel="noopener noreferrer">10.1007/978-94-009-1005-8_8</a>.</li>
+                <li>Audi, Paul (2012) &ldquo;Grounding: Toward a Theory of the In-Virtue-of Relation,&rdquo; <em>Journal of Philosophy</em>, 109(12), pp. 685&ndash;711, DOI: <a href="https://doi.org/10.5840/jphil20121091232" target="_blank" rel="noopener noreferrer">10.5840/jphil20121091232</a>.</li>
+                <li>Bennett, Karen (2011) &ldquo;By Our Bootstraps,&rdquo; <em>Philosophical Perspectives</em>, 25(1), pp. 27&ndash;41, DOI: <a href="https://doi.org/10.1111/j.1520-8583.2011.00207.x" target="_blank" rel="noopener noreferrer">10.1111/j.1520-8583.2011.00207.x</a>.</li>
+                <li>Correia, Fabrice (2004) &ldquo;Semantics for Analytic Containment,&rdquo; <em>Studia Logica</em>, 77(1), pp. 87&ndash;104, DOI: <a href="https://doi.org/10.1023/b:stud.0000034187.37935.24" target="_blank" rel="noopener noreferrer">10.1023/b:stud.0000034187.37935.24</a>.</li>
+                <li>Correia, Fabrice (2010) &ldquo;Grounding and Truth-Functions,&rdquo; <em>Logique et Analyse</em>, 53(211), pp. 251&ndash;279.</li>
+                <li>Correia, Fabrice (2017) &ldquo;An Impure Logic of Representational Grounding,&rdquo; <em>Journal of Philosophical Logic</em>, 46(5), pp. 507&ndash;538, DOI: <a href="https://doi.org/10.1007/s10992-016-9409-7" target="_blank" rel="noopener noreferrer">10.1007/s10992-016-9409-7</a>.</li>
+                <li>Correia, Fabrice (2025) <em>The Logic of Grounding</em>, Elements in Philosophy and Logic, Cambridge: Cambridge University Press.</li>
+                <li>Da R&eacute;, Bruno, Federico Pailos, Damian Szmuc, and Paula Teijeiro (2020) &ldquo;Metainferential Duality,&rdquo; <em>Journal of Applied Non-Classical Logics</em>, 30(4), pp. 312&ndash;334, DOI: <a href="https://doi.org/10.1080/11663081.2020.1826156" target="_blank" rel="noopener noreferrer">10.1080/11663081.2020.1826156</a>.</li>
+                <li>deRosset, Louis and Kit Fine (2023) &ldquo;A Semantics for the Impure Logic of Ground,&rdquo; <em>Journal of Philosophical Logic</em>, 52(2), pp. 415&ndash;493, DOI: <a href="https://doi.org/10.1007/s10992-022-09676-2" target="_blank" rel="noopener noreferrer">10.1007/s10992-022-09676-2</a>.</li>
+                <li>Ferguson, Thomas Macaulay (2016) &ldquo;Faulty Belnap Computers and Subsystems of Fde,&rdquo; <em>Journal of Logic and Computation</em>, 26(5), pp. 1617&ndash;1636, DOI: <a href="https://doi.org/10.1093/logcom/exu048" target="_blank" rel="noopener noreferrer">10.1093/logcom/exu048</a>.</li>
+                <li>Fine, Kit (2001) &ldquo;The Question of Realism,&rdquo; <em>Philosophers' Imprint</em>, 1(2), pp. 1&ndash;30, URL: <a href="http://hdl.handle.net/2027/spo.3521354.0001.002" target="_blank" rel="noopener noreferrer">http://hdl.handle.net/2027/spo.3521354.0001.002</a>.</li>
+                <li>Fine, Kit (2012a) &ldquo;Guide to Ground,&rdquo; in Correia, F. and B. Schnieder eds., <em>Metaphysical Grounding: Understanding the Structure of Reality</em>, pp. 37&ndash;80, Cambridge: Cambridge University Press, DOI: <a href="https://doi.org/10.1017/CBO9781139149136.002" target="_blank" rel="noopener noreferrer">10.1017/CBO9781139149136.002</a>.</li>
+                <li>Fine, Kit (2012b) &ldquo;The Pure Logic of Ground,&rdquo; <em>Review of Symbolic Logic</em>, 5(1), pp. 1&ndash;25, DOI: <a href="https://doi.org/10.1017/s1755020311000086" target="_blank" rel="noopener noreferrer">10.1017/s1755020311000086</a>.</li>
+                <li>Fine, Kit (2016) &ldquo;Angellic Content,&rdquo; <em>Journal of Philosophical Logic</em>, 45(2), pp. 199&ndash;226, DOI: <a href="https://doi.org/10.1007/s10992-015-9371-9" target="_blank" rel="noopener noreferrer">10.1007/s10992-015-9371-9</a>.</li>
+                <li>French, Rohan (2017) &ldquo;A Simple Sequent Calculus for Angell's Logic of Analytic Containment,&rdquo; <em>Studia Logica</em>, 105(5), pp. 971&ndash;994, DOI: <a href="https://doi.org/10.1007/s11225-017-9719-y" target="_blank" rel="noopener noreferrer">10.1007/s11225-017-9719-y</a>.</li>
+                <li>Genco, Francesco A. (2024) &ldquo;Grounding Operators: Transitivity and Trees, Logicality and Balance,&rdquo; <em>Journal of Applied Non-Classical Logics</em>, 34(4), pp. 453&ndash;492, DOI: <a href="https://doi.org/10.1080/11663081.2024.2366753" target="_blank" rel="noopener noreferrer">10.1080/11663081.2024.2366753</a>.</li>
+                <li>Genco, Francesco A. (2025) &ldquo;What Stands Between Grounding Rules and Logical Rules is the Excluded Middle,&rdquo; <em>Review of Symbolic Logic</em>, 18(1), pp. 1&ndash;27, DOI: <a href="https://doi.org/10.1017/s1755020324000194" target="_blank" rel="noopener noreferrer">10.1017/s1755020324000194</a>.</li>
+                <li>Hawke, Peter (2018) &ldquo;Theories of Aboutness,&rdquo; <em>Australasian Journal of Philosophy</em>, 96(4), pp. 697&ndash;723, DOI: <a href="https://doi.org/10.1080/00048402.2017.1388826" target="_blank" rel="noopener noreferrer">10.1080/00048402.2017.1388826</a>.</li>
+                <li>Hill, Brian and Francesca Poggiolesi (2025) &ldquo;Explaining with Reasons: From Aristotle to Machine Learning Classifiers,&rdquo; <em>Review of Symbolic Logic</em>, 18(4), pp. 1068&ndash;1089, DOI: <a href="https://doi.org/10.1017/s1755020325100786" target="_blank" rel="noopener noreferrer">10.1017/s1755020325100786</a>.</li>
+                <li>Hireche, Salim (2023) &ldquo;Grounding, Necessity, and Relevance,&rdquo; <em>Philosophical Studies</em>, 181, pp. 1&ndash;22, DOI: <a href="https://doi.org/10.1007/s11098-023-01968-w" target="_blank" rel="noopener noreferrer">10.1007/s11098-023-01968-w</a>.</li>
+                <li>Kr&auml;mer, Stephan (2018) &ldquo;Towards a Theory of Ground-Theoretic Content,&rdquo; <em>Synthese</em>, 195(2), pp. 785&ndash;814, DOI: <a href="https://doi.org/10.1007/s11229-016-1242-6" target="_blank" rel="noopener noreferrer">10.1007/s11229-016-1242-6</a>.</li>
+                <li>Kr&auml;mer, Stephan (2021) &ldquo;Ground-Theoretic Equivalence,&rdquo; <em>Synthese</em>, 198(2), pp. 1643&ndash;1683, DOI: <a href="https://doi.org/10.1007/s11229-019-02154-4" target="_blank" rel="noopener noreferrer">10.1007/s11229-019-02154-4</a>.</li>
+                <li>Leuenberger, Stephan (2014) &ldquo;Grounding and Necessity,&rdquo; <em>Inquiry: An Interdisciplinary Journal of Philosophy</em>, 57(2), pp. 151&ndash;174, DOI: <a href="https://doi.org/10.1080/0020174x.2013.855654" target="_blank" rel="noopener noreferrer">10.1080/0020174x.2013.855654</a>.</li>
+                <li>Litland, Jon Erling (2016) &ldquo;Pure Logic of Many-Many Ground,&rdquo; <em>Journal of Philosophical Logic</em>, 45(5), pp. 531&ndash;577, DOI: <a href="https://doi.org/10.1007/s10992-015-9386-2" target="_blank" rel="noopener noreferrer">10.1007/s10992-015-9386-2</a>.</li>
+                <li>Litland, Jon Erling (2017) &ldquo;Grounding Grounding,&rdquo; <em>Oxford Studies in Metaphysics</em>, 10, pp. 279&ndash;316.</li>
+                <li>Litland, Jon Erling (2018a) &ldquo;Could the Grounds's Grounding the Grounded Ground the Grounded?,&rdquo; <em>Analysis</em>, 78(1), pp. 56&ndash;65, DOI: <a href="https://doi.org/10.1093/analys/anx116" target="_blank" rel="noopener noreferrer">10.1093/analys/anx116</a>.</li>
+                <li>Litland, Jon Erling (2018b) &ldquo;Pure Logic of Iterated Full Ground,&rdquo; <em>Review of Symbolic Logic</em>, 11(3), pp. 411&ndash;435, DOI: <a href="https://doi.org/10.1017/s1755020317000211" target="_blank" rel="noopener noreferrer">10.1017/s1755020317000211</a>.</li>
+                <li>Lovett, Adam (2020) &ldquo;The Logic of Ground,&rdquo; <em>Journal of Philosophical Logic</em>, 49(1), pp. 13&ndash;49, DOI: <a href="https://doi.org/10.1007/s10992-019-09511-1" target="_blank" rel="noopener noreferrer">10.1007/s10992-019-09511-1</a>.</li>
+                <li>Poggiolesi, Francesca (2015) &ldquo;On Defining the Notion of Complete and Immediate Formal Grounding,&rdquo; <em>Synthese</em>, 193(10), pp. 3147&ndash;3167, DOI: <a href="https://doi.org/10.1007/s11229-015-0923-x" target="_blank" rel="noopener noreferrer">10.1007/s11229-015-0923-x</a>.</li>
+                <li>Poggiolesi, Francesca (2018) &ldquo;On Constructing a Logic for the Notion of Complete and Immediate Formal Grounding,&rdquo; <em>Synthese</em>, 195(3), pp. 1231&ndash;1254, DOI: <a href="https://doi.org/10.1007/s11229-016-1265-z" target="_blank" rel="noopener noreferrer">10.1007/s11229-016-1265-z</a>.</li>
+                <li>Poggiolesi, Francesca (2020) &ldquo;Grounding Rules and (Hyper-)Isomorphic Formulas,&rdquo; <em>Australasian Journal of Logic</em>, 17(1), pp. 70&ndash;80, DOI: <a href="https://doi.org/10.26686/ajl.v17i1.5694" target="_blank" rel="noopener noreferrer">10.26686/ajl.v17i1.5694</a>.</li>
+                <li>Poggiolesi, Francesca (2025) &ldquo;(Conceptual) Explanations in Logic,&rdquo; <em>Journal of Logic and Computation</em>, 35(4).</li>
+                <li>Pynko, Alexej P. (1995) &ldquo;Characterizing Belnap's Logic Via de Morgan's Laws,&rdquo; <em>Mathematical Logic Quarterly</em>, 41(4), pp. 442&ndash;454, DOI: <a href="https://doi.org/10.1002/malq.19950410403" target="_blank" rel="noopener noreferrer">10.1002/malq.19950410403</a>.</li>
+                <li>Randriamahazaka, Thomas (2022) &ldquo;A Note on the Signed Occurrences of Propositional Variables,&rdquo; <em>Australasian Journal of Logic</em>, 19(1), pp. 59&ndash;72, DOI: <a href="https://doi.org/10.26686/ajl.v19i1.7432" target="_blank" rel="noopener noreferrer">10.26686/ajl.v19i1.7432</a>.</li>
+                <li>Rosen, Gideon (2010) &ldquo;Metaphysical Dependence: Grounding and Reduction,&rdquo; in Hale, B. and A. Hoffmann eds., <em>Modality: Metaphysics, Logic, and Epistemology</em>, pp. 109&ndash;135, Oxford: Oxford University Press.</li>
+                <li>Schaffer, Jonathan (2009) &ldquo;On What Grounds What,&rdquo; in Wasserman, R., D. Manley, and D. Chalmers eds., <em>Metametaphysics: New Essays on the Foundations of Ontology</em>, pp. 347&ndash;383, Oxford: Oxford University Press.</li>
+                <li>Schnieder, Benjamin (2011) &ldquo;A Logic for &lsquo;Because&rsquo;,&rdquo; <em>Review of Symbolic Logic</em>, 4(3), pp. 445&ndash;465, DOI: <a href="https://doi.org/10.1017/s1755020311000104" target="_blank" rel="noopener noreferrer">10.1017/s1755020311000104</a>.</li>
+                <li>Skiles, Alexander (2015) &ldquo;Against Grounding Necessitarianism,&rdquo; <em>Erkenntnis</em>, 80(4), pp. 717&ndash;751, DOI: <a href="https://doi.org/10.1007/s10670-014-9669-y" target="_blank" rel="noopener noreferrer">10.1007/s10670-014-9669-y</a>.</li>
+                <li>Trogdon, Kelly (2013) &ldquo;Grounding: Necessary or Contingent?,&rdquo; <em>Pacific Philosophical Quarterly</em>, 94(4), pp. 465&ndash;485, DOI: <a href="https://doi.org/10.1111/papq.2013.94.issue-4" target="_blank" rel="noopener noreferrer">10.1111/papq.2013.94.issue-4</a>.</li>
+                <li>Yablo, Stephen (2014) <em>Aboutness</em>, Princeton: Princeton University Press.</li>
+            </ul>
+        </article>
+
+        <div class="share-links" aria-label="この記事を共有">
+            <span>共有:</span>
+            <a class="js-share-x" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="js-share-bsky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+            <a class="js-share-hatena" target="_blank" rel="noopener noreferrer">はてブ</a>
+            <a href="#" class="js-copy-url">URLをコピー</a>
+        </div>
+
+        <div class="to-top">
+            <a href="#top">ページの先頭へ</a>
+            <a href="/ja/blog/">記事一覧へ</a>
+        </div>
+    </main>
+</div>
+
+<footer>
+&#x1F4E7; tsuboishogo98 at gmail dot com <br>
+<a href="https://philpeople.org/profiles/shogo-tsuboi" target="_blank" rel="noopener noreferrer">PhilPeople</a> <br>
+<a href="https://orcid.org/0009-0004-4500-2648" target="_blank" rel="noopener noreferrer">ORCID</a> <br>
+<a href="https://scholar.google.com/citations?user=lXJKEBEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> <br>
+<a href="https://researchmap.jp/shogo_tsuboi" target="_blank" rel="noopener noreferrer">researchmap</a> <br>
+<a href="https://x.com/TSUBOI_Shogo" target="_blank" rel="noopener noreferrer">X</a>
+</footer>
+
+<script>
+(() => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const url = canonical ? canonical.href : window.location.href;
+    const rawTitle = document.title.replace(/\s*\|\s*坪井祥吾$/, "");
+
+    const encUrl = encodeURIComponent(url);
+    const encText = encodeURIComponent(`${rawTitle} | 坪井祥吾`);
+
+    document.querySelectorAll(".js-share-x").forEach((el) => {
+        el.href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    });
+
+    document.querySelectorAll(".js-share-bsky").forEach((el) => {
+        el.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${rawTitle} | 坪井祥吾 ${url}`)}`;
+    });
+
+    document.querySelectorAll(".js-share-hatena").forEach((el) => {
+        el.href = `https://b.hatena.ne.jp/entry/${url.replace(/^https?:\/\//, "")}`;
+    });
+
+    document.querySelectorAll(".js-copy-url").forEach((el) => {
+        el.addEventListener("click", async (e) => {
+            e.preventDefault();
+            try {
+                await navigator.clipboard.writeText(url);
+                const prev = el.textContent;
+                el.textContent = "コピー済み";
+                setTimeout(() => { el.textContent = prev; }, 1500);
+            } catch {
+                window.prompt("URLをコピーしてください:", url);
+            }
+        });
+    });
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "116d3fa4bee14234b390d89c9c17efbb"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>

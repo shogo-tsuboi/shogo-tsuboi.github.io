@@ -370,6 +370,63 @@ mjx-container:not([display="true"]) {
     margin: 0 0.08em;
 }
 
+/* 証明体系テーブル（HTML table + MathJax 版） */
+.system-figure {
+    margin: 1.8em 0;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.system-figure table.system-table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--text-color);
+    margin: 0 auto;
+    font-size: 0.88em;
+    line-height: 1.5;
+}
+
+.system-figure table.system-table th,
+.system-figure table.system-table td {
+    border: none;
+    padding: 0.45em 0.7em;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.system-figure table.system-table tr.section-head th {
+    padding-top: 0.8em;
+    padding-bottom: 0.3em;
+    font-weight: 700;
+    text-align: left;
+    color: var(--text-color);
+}
+
+.system-figure table.system-table tr.section-head:first-child th {
+    padding-top: 0.6em;
+}
+
+.system-figure table.system-table td.rule-name {
+    text-align: right;
+    padding-right: 0.5em;
+    color: var(--muted-color);
+}
+
+.system-figure table.system-table td.rule-body {
+    text-align: left;
+    padding-left: 0.3em;
+    padding-right: 1.4em;
+}
+
+.system-figure figcaption {
+    text-align: center;
+    font-size: 0.9em;
+    color: var(--muted-color);
+    margin-top: 0.6em;
+}
+
 .share-links {
     margin-top: 2.5rem;
     display: flex;

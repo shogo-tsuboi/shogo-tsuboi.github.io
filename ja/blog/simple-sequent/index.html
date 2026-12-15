@@ -54,6 +54,7 @@
 <div class="two-column">
     <aside class="col-left">
         <p><time datetime="2026-03-04">2026-03-04</time> 投稿</p>
+        <p>（論文全体の和訳HTML版は<a href="/ja/blog/simple-sequent-ja/">こちら</a>）</p>
         <div class="toc">
             <h3>目次</h3>
             <ol>
@@ -68,13 +69,13 @@
             <h1 id="article-title">【自著紹介】根拠づけの論理の論文を書きました</h1>
 
             <p>
-                <a href="https://shogo-tsuboi.github.io/">私</a>の書いた "Simple Sequent Calculus for Weak Full Grounding" という論文が先日、<i><a href="https://link.springer.com/journal/10849" target="_blank" rel="noopener noreferrer">Journal of Logic, Language, and Information</a></i> に受理されました。著者最終稿は <a href="https://philpapers.org/rec/TSUASS" target="_blank" rel="noopener noreferrer">PhilArchive</a> にアップロードしてあります。以下では、この論文の概要を解説します。
+                私の書いた "Simple Sequent Calculus for Weak Full Grounding" という論文が先日、<i><a href="https://link.springer.com/journal/10849" target="_blank" rel="noopener noreferrer">Journal of Logic, Language, and Information</a></i> に受理されました。著者最終稿は <a href="https://philpapers.org/rec/TSUASS" target="_blank" rel="noopener noreferrer">PhilArchive</a> にアップロードしてあります。以下では、この論文の概要を解説します。
             </p>
 
             <h2 id="background">背景</h2>
 
             <p>
-                この論文は、根拠づけ (grounding) の論理にかかわるものです。AがBを根拠づけるというのは、Bがなぜ成り立つのかの理由をAが与えるということです。例えば、p&amp;qという連言は、その連言肢であるpとqに根拠づけられると言えます。というのも、p&amp;qが成り立つ理由は、pとqが両方とも成り立つことに求められるからです。
+                この論文は、根拠づけ (grounding) の論理にかかわるものです。$A$ が$B$ を根拠づけるというのは、$B$ がなぜ成り立つのかの理由を $A$ が与えるということです。例えば、$p \land q$ という連言は、その連言肢である $p$ と $q$ に根拠づけられると言えます。というのも、$p \land q$ が成り立つ理由は、$p$ と $q$ が両方とも成り立つことに求められるからです。
             </p>
 
             <p>
@@ -82,7 +83,7 @@
             </p>
 
             <ul>
-                <li>完全な根拠づけというのは、根拠づけられる命題が成り立つことにとって、根拠となる命題が成り立つので「十分」だというような関係のことです。先の「pとqがp&amp;qを根拠づける」は完全な根拠づけです。部分的な根拠づけは、「十分」ではないような関係のことです。例えば、pはp&amp;qの部分的な根拠ですが、完全な根拠ではありません。</li>
+                <li>完全な根拠づけというのは、根拠づけられる命題が成り立つことにとって、根拠となる命題が成り立つので「十分」だというような関係のことです。先の「$p$ と $q$ が $p \land q$ を根拠づける」は完全な根拠づけです。部分的な根拠づけは、「十分」ではないような関係のことです。例えば、$p$ は $p \land q$ の部分的な根拠ですが、完全な根拠ではありません。</li>
                 <li>厳密な根拠づけというのは、非反射的であるような根拠づけのことです。普通、どんな命題もそれ自身の理由となることはないと考えられますが、それと同じように、どんな命題も、それ自身の厳密な根拠ではない、と考えるわけです。これに対して弱い根拠づけというのは、そうした反射性を認めるような根拠づけのことです。</li>
             </ul>
 
@@ -91,47 +92,70 @@
             </p>
 
             <p>
-                弱く完全な根拠づけの論理体系としては色々なものがすでにありますが、今回の論文では、<a href="https://doi.org/10.1007/s10992-019-09511-1" target="_blank" rel="noopener noreferrer">Lovett 2020</a> で提示された論理体系 <b>LWG</b> というものに着目しています。
+                弱く完全な根拠づけの論理体系としては色々なものがすでにありますが、今回の論文では、<a href="https://doi.org/10.1007/s10992-019-09511-1" target="_blank" rel="noopener noreferrer">Lovett 2020</a> で提示された論理体系 $\mathbf{LWG}$ というものに着目しています。
             </p>
 
             <h2 id="main-results">メインの結果</h2>
 
             <p>
-                <b>LWG</b> が、次のような sequent スタイルの証明体系 \(\mathcal{G}_\mathbf{LWG}\) と同等であることを示しました。(Theorem 5.6)
+                $\mathbf{LWG}$ が、次のような sequent スタイルの証明体系 \(\mathcal{G}_\mathbf{LWG}\) と同等であることを示しました。(Theorem 5.6)
             </p>
 
-            <div class="formula-container">
-            $$
-            \scriptsize
-            \begin{array}{|rlrl|}
-            \hline
-            \mathbf{Initial\ Sequents} & & \\
-            (\text{Initial}^+) & \Gamma, p \Rightarrow p, \Delta \quad \text{where } \sigma(\Gamma, p) \subseteq \sigma(p, \Delta) & \\
-            (\text{Initial}^-) & \Gamma, \lnot p \Rightarrow \lnot p, \Delta \quad \text{where } \sigma(\Gamma, \lnot p) \subseteq \sigma(\lnot p, \Delta) & \\[1.5ex]
+<figure class="system-figure" id="fig-sequent-calculus-for-grounding">
+                <table class="system-table">
+                    <tbody>
+                        <tr class="section-head"><th colspan="4">Initial Sequents</th></tr>
+                        <tr>
+                            <td class="rule-name">(Initial$^+$)</td>
+                            <td class="rule-body" colspan="3">$\Gamma, p \Rightarrow p, \Delta \quad \text{where } \sigma(\Gamma, p) \subseteq \sigma(p, \Delta)$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">(Initial$^-$)</td>
+                            <td class="rule-body" colspan="3">$\Gamma, \lnot p \Rightarrow \lnot p, \Delta \quad \text{where } \sigma(\Gamma, \lnot p) \subseteq \sigma(\lnot p, \Delta)$</td>
+                        </tr>
 
-            \mathbf{Logical\ Rules} & & \\
-            (\land \text{L}) & \dfrac{\Gamma, A, B \Rightarrow \Delta}{\Gamma, A \land B \Rightarrow \Delta} & 
-            (\land \text{R}) & \dfrac{\Gamma \Rightarrow A, \Delta \quad \Gamma \Rightarrow B, \Delta}{\Gamma \Rightarrow A \land B, \Delta} \\[4ex]
+                        <tr class="section-head"><th colspan="4">Logical Rules</th></tr>
+                        <tr>
+                            <td class="rule-name">($\land$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A, B \Rightarrow \Delta}{\Gamma, A \land B \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\land$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, \Delta \quad \Gamma \Rightarrow B, \Delta}{\Gamma \Rightarrow A \land B, \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lor$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A \Rightarrow \Delta \quad \Gamma, B \Rightarrow \Delta}{\Gamma, A \lor B \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lor$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, B, \Delta}{\Gamma \Rightarrow A \lor B, \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\land$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, \lnot A \Rightarrow \Delta \quad \Gamma, \lnot B \Rightarrow \Delta}{\Gamma, \lnot(A \land B) \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lnot\land$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow \lnot A, \lnot B, \Delta}{\Gamma \Rightarrow \lnot(A \land B), \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\lor$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, \lnot A, \lnot B \Rightarrow \Delta}{\Gamma, \lnot(A \lor B) \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lnot\lor$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow \lnot A, \Delta \quad \Gamma \Rightarrow \lnot B, \Delta}{\Gamma \Rightarrow \lnot(A \lor B), \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\lnot$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A \Rightarrow \Delta}{\Gamma, \lnot\lnot A \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lnot\lnot$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, \Delta}{\Gamma \Rightarrow \lnot\lnot A, \Delta}$</td>
+                        </tr>
 
-            (\lor \text{L}) & \dfrac{\Gamma, A \Rightarrow \Delta \quad \Gamma, B \Rightarrow \Delta}{\Gamma, A \lor B \Rightarrow \Delta} & 
-            (\lor \text{R}) & \dfrac{\Gamma \Rightarrow A, B, \Delta}{\Gamma \Rightarrow A \lor B, \Delta} \\[4ex]
-
-            (\lnot\land \text{L}) & \dfrac{\Gamma, \lnot A, \lnot B \Rightarrow \Delta}{\Gamma, \lnot(A \land B) \Rightarrow \Delta} & 
-            (\lnot\land \text{R}) & \dfrac{\Gamma \Rightarrow \lnot A, \lnot B, \Delta}{\Gamma \Rightarrow \lnot(A \land B), \Delta} \\[4ex]
-
-            (\lnot\lor \text{L}) & \dfrac{\Gamma, \lnot A, \lnot B \Rightarrow \Delta}{\Gamma, \lnot(A \lor B) \Rightarrow \Delta} & 
-            (\lnot\lor \text{R}) & \dfrac{\Gamma \Rightarrow \lnot A, \Delta \quad \Gamma \Rightarrow \lnot B, \Delta}{\Gamma \Rightarrow \lnot(A \lor B), \Delta} \\[4ex]
-
-            (\lnot\lnot \text{L}) & \dfrac{\Gamma, A \Rightarrow \Delta}{\Gamma, \lnot\lnot A \Rightarrow \Delta} & 
-            (\lnot\lnot \text{R}) & \dfrac{\Gamma \Rightarrow A, \Delta}{\Gamma \Rightarrow \lnot\lnot A, \Delta} \\[2ex]
-
-            \mathbf{Structural\ Rules} & & \\
-            (\text{Contraction L}) & \dfrac{\Gamma, A, A \Rightarrow \Delta}{\Gamma, A \Rightarrow \Delta} & 
-            (\text{Contraction R}) & \dfrac{\Gamma \Rightarrow A, A, \Delta}{\Gamma \Rightarrow A, \Delta} \\[3ex]
-            \hline
-            \end{array}
-            $$
-            </div>
+                        <tr class="section-head"><th colspan="4">Structural Rules</th></tr>
+                        <tr>
+                            <td class="rule-name">(Contraction L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A, A \Rightarrow \Delta}{\Gamma, A \Rightarrow \Delta}$</td>
+                            <td class="rule-name">(Contraction R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, A, \Delta}{\Gamma \Rightarrow A, \Delta}$</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
 
             <p>
                 ただし、Initial Sequent のところに出てくる \(\sigma\) という関数は大体次のように定義されます。（より正確な定義は論文の第 3.1 節を参照してください。）
