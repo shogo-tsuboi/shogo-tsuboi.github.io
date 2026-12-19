@@ -6,7 +6,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/" />
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://shogo-tsuboi.github.io/ja/</loc>
@@ -16,27 +16,77 @@
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
+    <loc>https://shogo-tsuboi.github.io/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/" />
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
     <loc>https://shogo-tsuboi.github.io/ja/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/" />
     <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://shogo-tsuboi.github.io/blog/simple-sequent-en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/simple-sequent-en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/simple-sequent-ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/simple-sequent-en/" />
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://shogo-tsuboi.github.io/ja/blog/simple-sequent-ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/simple-sequent-en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/simple-sequent-ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/simple-sequent-en/" />
     <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://shogo-tsuboi.github.io/blog/reductive-analysis-of-grounding/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/reductive-analysis-of-grounding/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/reductive-analysis-of-grounding/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/reductive-analysis-of-grounding/" />
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://shogo-tsuboi.github.io/ja/blog/reductive-analysis-of-grounding/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/reductive-analysis-of-grounding/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/reductive-analysis-of-grounding/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/reductive-analysis-of-grounding/" />
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
+    <loc>https://shogo-tsuboi.github.io/blog/necessary-truths-truthmakers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/necessary-truths-truthmakers/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/necessary-truths-truthmakers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/necessary-truths-truthmakers/" />
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
     <loc>https://shogo-tsuboi.github.io/ja/blog/necessary-truths-truthmakers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/necessary-truths-truthmakers/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/necessary-truths-truthmakers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/necessary-truths-truthmakers/" />
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://shogo-tsuboi.github.io/blog/simple-sequent/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/simple-sequent/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/simple-sequent/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/simple-sequent/" />
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://shogo-tsuboi.github.io/ja/blog/simple-sequent/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/simple-sequent/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/simple-sequent/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/simple-sequent/" />
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://shogo-tsuboi.github.io/ja/blog/akiba-what-is-metaphysics-kagakutetsugaku/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://shogo-tsuboi.github.io/ja/blog/simple-sequent/</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>

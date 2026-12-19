@@ -324,6 +324,23 @@ th {
     color: var(--base-color);
 }
 
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1em;
+    margin-bottom: 0.7em;
+}
+
+.list-header h1 {
+    margin: 0;
+}
+
+.list-header .lang-switch {
+    margin: 0;
+    flex-shrink: 0;
+}
+
 .toc {
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
@@ -340,9 +357,18 @@ th {
     color: var(--muted-color);
 }
 
-.toc ol {
+.toc ul {
+    list-style: none;
     margin: 0;
     padding-left: 1.3em;
+}
+
+.toc li {
+    margin-bottom: 0.3em;
+}
+
+.toc li:last-child {
+    margin-bottom: 0;
 }
 
 footer {
@@ -370,7 +396,6 @@ mjx-container:not([display="true"]) {
     margin: 0 0.08em;
 }
 
-/* 証明体系テーブル（HTML table + MathJax 版） */
 .system-figure {
     margin: 1.8em 0;
     width: 100%;
@@ -436,6 +461,12 @@ mjx-container:not([display="true"]) {
     gap: 0.8rem;
     font-size: 0.9rem;
     color: var(--muted-color);
+}
+
+.comments,
+.giscus {
+    margin-top: 1rem;
+    width: 100%;
 }
 
 .share-links button {
@@ -570,8 +601,15 @@ mjx-container:not([display="true"]) {
         margin-top: 2rem;
     }
 
-    .col-right > .to-top {
+    .col-right > .comments,
+    .col-right > .giscus {
         order: 7;
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    .col-right > .to-top {
+        order: 8;
     }
 
     .col-left:has(#profile-picture) {
@@ -639,6 +677,8 @@ mjx-container:not([display="true"]) {
     nav,
     .lang-switch,
     .share-links,
+    .comments,
+    .giscus,
     .to-top {
         display: none !important;
     }

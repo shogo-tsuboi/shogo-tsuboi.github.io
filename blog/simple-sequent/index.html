@@ -1,15 +1,281 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <title>Redirecting... | 【自著紹介】根拠づけの論理の論文を書きました</title>
-    <meta http-equiv="refresh" content="0; url=https://shogo-tsuboi.github.io/ja/blog/simple-sequent/" />
-    <link rel="canonical" href="https://shogo-tsuboi.github.io/ja/blog/simple-sequent/" />
-    <script>
-        window.location.replace("https://shogo-tsuboi.github.io/ja/blog/simple-sequent/");
-    </script>
+    <meta charset="utf-8">
+
+    <title>New Paper: A Simple Sequent Calculus for Weak Full Grounding | Shogo Tsuboi</title>
+
+    <meta name="keywords" content="Paper,Grounding,Logic,Sequent Calculus">
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="canonical" href="https://shogo-tsuboi.github.io/blog/simple-sequent/" />
+    <link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/simple-sequent/" />
+    <link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/simple-sequent/" />
+    <link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/simple-sequent/" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        svg: {
+            scale: 0.95,
+            displayOverflow: 'linebreak'
+        }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-svg.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <meta property="og:title" content="New Paper: A Simple Sequent Calculus for Weak Full Grounding">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://shogo-tsuboi.github.io/blog/simple-sequent/">
+    <meta property="og:image" content="https://shogo-tsuboi.github.io/blog/simple-sequent/ogp.png">
+    <meta property="og:site_name" content="Shogo Tsuboi">
+    <meta property="og:description" content="My paper &quot;Simple Sequent Calculus for Weak Full Grounding&quot; was recently accepted for publication in the Journal of Logic, Language, and Information. The author's accepted manuscript is available on PhilArchive. Here is a brief overview of the paper.">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
+
 <body>
-    <p>移動しました: <a href="https://shogo-tsuboi.github.io/ja/blog/simple-sequent/">https://shogo-tsuboi.github.io/ja/blog/simple-sequent/</a></p>
+
+<header class="top-bar">
+    <div class="site-title" id="top"><a href="/">Shogo Tsuboi</a></div>
+    <nav aria-label="Primary">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/" aria-current="page">Blog</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="two-column">
+    <aside class="col-left">
+        <p>Posted on <time datetime="2026-03-04">2026-03-04</time></p>
+        <p>(An HTML version of the full paper is available <a href="/blog/simple-sequent-en/">here</a>.)</p>
+        <p class="lang-switch"><a href="/ja/blog/simple-sequent/">日本語</a></p>
+        <div class="toc">
+            <h3>Contents</h3>
+            <ul>
+                <li><a href="#background">Background</a></li>
+                <li><a href="#main-results">Main Results</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="col-right">
+        <article>
+            <h1 id="article-title">New Paper: A Simple Sequent Calculus for Weak Full Grounding</h1>
+
+            <p>
+                My paper &ldquo;Simple Sequent Calculus for Weak Full Grounding&rdquo; was recently accepted for publication in the <i><a href="https://link.springer.com/journal/10849" target="_blank" rel="noopener noreferrer">Journal of Logic, Language, and Information</a></i>. The author's accepted manuscript is available on <a href="https://philpapers.org/rec/TSUASS" target="_blank" rel="noopener noreferrer">PhilArchive</a>. Below is a brief overview of the paper.
+            </p>
+
+            <h2 id="background">Background</h2>
+
+            <p>
+                This paper is about the logic of grounding. To say that $A$ grounds $B$ is to say that $A$ provides a reason why $B$ obtains. For example, a conjunction $p \land q$ is grounded in its conjuncts $p$ and $q$, because the reason why $p \land q$ holds is that both $p$ and $q$ hold.
+            </p>
+
+            <p>
+                In the logic of grounding, it is standard to rely on two distinctions introduced in <a href="https://doi.org/10.1017/CBO9781139149136.002" target="_blank" rel="noopener noreferrer">Fine 2012</a> and elsewhere: the distinction between <em>full</em> and <em>partial</em> grounding, and the distinction between <em>strict</em> and <em>weak</em> grounding.
+            </p>
+
+            <ul>
+                <li>Full grounding is a relation in which the truth of the grounding proposition(s) is &ldquo;sufficient&rdquo; for the truth of the grounded proposition. The example above (&ldquo;$p$ and $q$ ground $p \land q$&rdquo;) is an instance of full grounding. Partial grounding is a relation that falls short of sufficiency; for example, $p$ is a partial ground, but not a full ground, of $p \land q$.</li>
+                <li>Strict grounding is an irreflexive notion of grounding. Just as we ordinarily think that no proposition is the reason for itself, no proposition is a strict ground of itself. Weak grounding, by contrast, allows reflexivity.</li>
+            </ul>
+
+            <p>
+                My paper focuses exclusively on the logic of <b>weak full</b> grounding.
+            </p>
+
+            <p>
+                Although various logical systems for weak full grounding already exist, this paper concentrates on the system $\mathbf{LWG}$ introduced in <a href="https://doi.org/10.1007/s10992-019-09511-1" target="_blank" rel="noopener noreferrer">Lovett 2020</a>.
+            </p>
+
+            <h2 id="main-results">Main Results</h2>
+
+            <p>
+                I show that $\mathbf{LWG}$ is equivalent to the following sequent-style proof system \(\mathcal{G}_\mathbf{LWG}\) (Theorem 5.6).
+            </p>
+
+<figure class="system-figure" id="fig-sequent-calculus-for-grounding">
+                <table class="system-table">
+                    <tbody>
+                        <tr class="section-head"><th colspan="4">Initial Sequents</th></tr>
+                        <tr>
+                            <td class="rule-name">(Initial$^+$)</td>
+                            <td class="rule-body" colspan="3">$\Gamma, p \Rightarrow p, \Delta \quad \text{where } \sigma(\Gamma, p) \subseteq \sigma(p, \Delta)$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">(Initial$^-$)</td>
+                            <td class="rule-body" colspan="3">$\Gamma, \lnot p \Rightarrow \lnot p, \Delta \quad \text{where } \sigma(\Gamma, \lnot p) \subseteq \sigma(\lnot p, \Delta)$</td>
+                        </tr>
+
+                        <tr class="section-head"><th colspan="4">Logical Rules</th></tr>
+                        <tr>
+                            <td class="rule-name">($\land$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A, B \Rightarrow \Delta}{\Gamma, A \land B \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\land$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, \Delta \quad \Gamma \Rightarrow B, \Delta}{\Gamma \Rightarrow A \land B, \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lor$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A \Rightarrow \Delta \quad \Gamma, B \Rightarrow \Delta}{\Gamma, A \lor B \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lor$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, B, \Delta}{\Gamma \Rightarrow A \lor B, \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\land$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, \lnot A \Rightarrow \Delta \quad \Gamma, \lnot B \Rightarrow \Delta}{\Gamma, \lnot(A \land B) \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lnot\land$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow \lnot A, \lnot B, \Delta}{\Gamma \Rightarrow \lnot(A \land B), \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\lor$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, \lnot A, \lnot B \Rightarrow \Delta}{\Gamma, \lnot(A \lor B) \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lnot\lor$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow \lnot A, \Delta \quad \Gamma \Rightarrow \lnot B, \Delta}{\Gamma \Rightarrow \lnot(A \lor B), \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\lnot$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A \Rightarrow \Delta}{\Gamma, \lnot\lnot A \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lnot\lnot$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, \Delta}{\Gamma \Rightarrow \lnot\lnot A, \Delta}$</td>
+                        </tr>
+
+                        <tr class="section-head"><th colspan="4">Structural Rules</th></tr>
+                        <tr>
+                            <td class="rule-name">(Contraction L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A, A \Rightarrow \Delta}{\Gamma, A \Rightarrow \Delta}$</td>
+                            <td class="rule-name">(Contraction R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, A, \Delta}{\Gamma \Rightarrow A, \Delta}$</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
+
+            <p>
+                Here, the function \(\sigma\) appearing in the Initial Sequents is roughly defined as follows (see Section 3.1 of the paper for the precise definition):
+            </p>
+
+            <div class="formula-container">
+            $$
+            \sigma(A) := \{ p \mid p \text{ occurs positively in } A \} \cup \{ \lnot p \mid p \text{ occurs negatively in } A \}.
+            $$
+            </div>
+
+            <p>
+                \(\mathcal{G}_\mathbf{LWG}\) has the following basic properties:
+            </p>
+
+            <ul>
+                <li>If a sequent \(\Gamma \Rightarrow \Delta\) is derivable in \(\mathcal{G}_\mathbf{LWG}\), then \(\sigma(\Gamma) \subseteq \sigma(\Delta)\). (Lemma 3.1)</li>
+                <li>Identity and Cut are admissible. (Lemmas 3.2 and 4.6)</li>
+                <li>Weakening is conditionally admissible. (Lemma 3.3)</li>
+            </ul>
+
+            <p>
+                Furthermore, \(\mathcal{G}_\mathbf{LWG}\) stands in the following relations to other sequent calculi:
+            </p>
+
+            <ul>
+                <li>
+                    The sequent calculus for First-Degree Entailment (a kind of relevance logic) introduced in <a href="https://doi.org/10.1002/malq.19950410403" target="_blank" rel="noopener noreferrer">Pynko 1995</a> is essentially obtained by dropping the &ldquo;where&hellip;&rdquo; side conditions from the Initial Sequents of \(\mathcal{G}_\mathbf{LWG}\). (Section 3.2)
+                </li>
+                <li>
+                    The sequent calculus for Analytic Containment (another kind of relevance logic) introduced in <a href="http://dx.doi.org/10.1007/s11225-017-9719-y" target="_blank" rel="noopener noreferrer">French 2017</a> is obtained by replacing \(\subseteq\) with \(\supseteq\) in the &ldquo;where&hellip;&rdquo; side conditions of the Initial Sequents of \(\mathcal{G}_\mathbf{LWG}\). (Section 3.2)
+                    <ul>
+                        <li>Actually, the paper came about the other way around: I started with the hunch that modifying French 2017's system in this way might yield a calculus for grounding.</li>
+                    </ul>
+                </li>
+                <li>\(\mathcal{G}_\mathbf{LWG}\) and the system of French 2017 stand in the relation of <em>negation duality</em>. (Lemma 4.4)</li>
+            </ul>
+        </article>
+
+        <div class="share-links" aria-label="Share this article">
+            <span>Share:</span>
+            <a class="js-share-x" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="js-share-bsky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+            <a href="#" class="js-copy-url">Copy URL</a>
+        </div>
+
+<section class="comments" aria-label="Comments">
+<script src="https://giscus.app/client.js"
+        data-repo="shogo-tsuboi/shogo-tsuboi.github.io"
+        data-repo-id="R_kgDOOgVu_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOOgVu_M4DNpDY"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="0"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="noborder_light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+</section>
+
+        <div class="to-top">
+            <a href="#top">Top</a>
+            <a href="/blog/">All Posts</a>
+        </div>
+    </main>
+</div>
+
+<footer>
+&#x1F4E7; tsuboishogo98 at gmail dot com <br>
+<a href="https://philpeople.org/profiles/shogo-tsuboi" target="_blank" rel="noopener noreferrer">PhilPeople</a> <br>
+<a href="https://orcid.org/0009-0004-4500-2648" target="_blank" rel="noopener noreferrer">ORCID</a> <br>
+<a href="https://scholar.google.com/citations?user=lXJKEBEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> <br>
+<a href="https://researchmap.jp/shogo_tsuboi?lang=en" target="_blank" rel="noopener noreferrer">researchmap</a> <br>
+<a href="https://x.com/TSUBOI_Shogo" target="_blank" rel="noopener noreferrer">X</a>
+</footer>
+
+<script>
+(() => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const url = canonical ? canonical.href : window.location.href;
+    const rawTitle = document.title.replace(/\s*\|\s*Shogo Tsuboi$/, "");
+
+    const encUrl = encodeURIComponent(url);
+    const encText = encodeURIComponent(`${rawTitle} | Shogo Tsuboi`);
+
+    document.querySelectorAll(".js-share-x").forEach((el) => {
+        el.href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    });
+
+    document.querySelectorAll(".js-share-bsky").forEach((el) => {
+        el.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${rawTitle} | Shogo Tsuboi ${url}`)}`;
+    });
+
+    document.querySelectorAll(".js-copy-url").forEach((el) => {
+        el.addEventListener("click", async (e) => {
+            e.preventDefault();
+            try {
+                await navigator.clipboard.writeText(url);
+                const prev = el.textContent;
+                el.textContent = "Copied";
+                setTimeout(() => { el.textContent = prev; }, 1500);
+            } catch {
+                window.prompt("Copy this URL:", url);
+            }
+        });
+    });
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "116d3fa4bee14234b390d89c9c17efbb"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
+
 </html>

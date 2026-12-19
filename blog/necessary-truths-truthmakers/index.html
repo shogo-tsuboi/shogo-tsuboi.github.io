@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <title>[Paper] Do Necessary Truths Lack Truthmakers? | Shogo Tsuboi</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="canonical" href="https://shogo-tsuboi.github.io/blog/necessary-truths-truthmakers/" />
+    <link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/necessary-truths-truthmakers/" />
+    <link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/necessary-truths-truthmakers/" />
+    <link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/necessary-truths-truthmakers/" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An English HTML translation of the author's accepted manuscript, &ldquo;Do Necessary Truths Lack Truthmakers?&rdquo; (Kagaku Tetsugaku, Vol. 58, No. 1, 2025, pp. 25–40, DOI: 10.4216/jpssj.58.1_1-25). Translated and revised by the author based on a draft translation by Gemini.">
+    <meta name="keywords" content="Paper,Truthmaker,Necessary Truths,Metaphysics,Essentialism">
+
+<script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                scale: 0.95,
+                displayOverflow: 'linebreak'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-svg.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <meta property="og:title" content="[Paper] Do Necessary Truths Lack Truthmakers?">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://shogo-tsuboi.github.io/blog/necessary-truths-truthmakers/">
+    <meta property="og:image" content="https://shogo-tsuboi.github.io/blog/necessary-truths-truthmakers/ogp.png">
+    <meta property="og:site_name" content="Shogo Tsuboi">
+    <meta property="og:description" content="An English HTML translation of the author's accepted manuscript, &ldquo;Do Necessary Truths Lack Truthmakers?&rdquo; (Kagaku Tetsugaku, Vol. 58, No. 1, 2025, pp. 25–40).">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body>
+
+<header class="top-bar">
+    <div class="site-title" id="top"><a href="/">Shogo Tsuboi</a></div>
+    <nav aria-label="Primary">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/" aria-current="page">Blog</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="two-column">
+    <aside class="col-left">
+        <p>Posted on <time datetime="2026-12-20">2026-12-20</time></p>
+        <p>&lowast; This is an English HTML translation of the author's accepted manuscript of &ldquo;必然的真理は Truthmaker を持たないのか？&rdquo; (<em>Kagaku Tetsugaku</em>, Vol. 58, No. 1, 2025, pp. 25&ndash;40, DOI: <a href="https://doi.org/10.4216/jpssj.58.1_1-25" target="_blank" rel="noopener noreferrer">10.4216/jpssj.58.1_1-25</a>), translated and revised by the author based on a draft translation by Gemini.</p>
+        <p class="lang-switch"><a href="/ja/blog/necessary-truths-truthmakers/">日本語</a></p>
+        <div class="toc">
+            <h3>Contents</h3>
+            <ul>
+                <li><a href="#sec-1">1. Introduction</a></li>
+                <li><a href="#sec-2">2. The Argument That Necessary Truths Lack Truthmakers</a></li>
+                <li><a href="#sec-3">3. Two Senses of &ldquo;Dependence&rdquo;</a></li>
+                <li><a href="#sec-4">4. Counterargument</a></li>
+                <li><a href="#sec-5">5. What Truthmakers Do Necessary Truths Have?</a></li>
+                <li><a href="#sec-6">6. Conclusion</a></li>
+                <li><a href="#references">References</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="col-right">
+        <article>
+            <h1 id="article-title">[Paper] Do Necessary Truths Lack Truthmakers?</h1>
+
+            <h2 id="abstract">Abstract</h2>
+            <p>There is a widely accepted claim that necessary truths lack truthmakers. The (implicit) argument for this claim hinges on the ideas that necessary truths hold regardless of what exists, and that truth depends on the existence of its truthmaker. By analyzing the role of dependence in truthmaking, the claim that necessary truths cannot have truthmakers is challenged. I distinguish two senses of &ldquo;dependence&rdquo; and argue that necessary truths can have a &ldquo;productive&rdquo; kind of truthmaker. Finally, I propose an account of truthmakers for a certain class of necessary truths&mdash;&mdash;metaphysical necessities&mdash;&mdash;based on essentialism.</p>
+
+            <h2 id="sec-1">1. Introduction</h2>
+            <p>For a true proposition, what makes it true is called its <em>truthmaker</em>. [1]
+            In its simplest form, the concept of a truthmaker is defined as follows:</p>
+            <ul>
+                <li><strong>(Truthmaker)</strong> An entity $e$ is a truthmaker for a proposition $\phi$ iff the truth of $\phi$ depends on the existence of $e$.</li>
+            </ul>
+            <p>(What this definition states varies depending on the meaning of the phrase &ldquo;depends on&rdquo; appearing in the definiens; this is precisely the topic of Section 3.) For example, the truthmaker for the proposition &ldquo;The Moon exists&rdquo; would be the Moon itself, since that proposition seems to be true in virtue of the existence of the celestial body that is the Moon.</p>
+            <div class="inline-note">
+                <p>[1] In this paper, I make no assumptions regarding which ontological category truthmakers belong to&mdash;&mdash;whether they are states of affairs, tropes, or qua-objects (on this point, see Akiba 2014). In what follows, I choose whichever entity sounds most natural for each example (sometimes an individual, sometimes a state of affairs), though readers may freely substitute whichever entities best fit their own metaphysics.</p>
+            </div>
+
+            <p>Truthmaker theory develops the naive idea about truth and existence described above into a metaphysical theory. As the example above suggests, truthmaker theory has a strong, if not inseparable, connection with a realist view about truth&mdash;&mdash;that <em>truth depends on being</em>. Pushing this realist thought further leads to the claim that every truth has some truthmaker. This is called <em>Maximalism</em>, which is formulated as follows (Armstrong 2004, 5):</p>
+            <ul>
+                <li><strong>(Maximalism)</strong> For any proposition $\phi$, if $\phi$ is true, then there exists a truthmaker for $\phi$.</li>
+            </ul>
+            <p>Accepting the idea of truthmaking does not require endorsing Maximalism. Nevertheless, insofar as the slogan &ldquo;truth depends on being&rdquo; lies behind truthmaker theory, it is fair to say that Maximalism is the default position. For, taken at face value, that slogan means that in general, what is true depends on what exists&mdash;&mdash;which, at first glance at least, closely resembles Maximalism.</p>
+
+            <p>However, many objections have been raised against Maximalism. Among them, the one this paper addresses is the objection that necessary truths lack truthmakers. [2]
+            We will examine the details of this objection in Section 2, but in outline it runs as follows: &ldquo;A necessary truth is a proposition that is true no matter what the situation is and no matter what exists. This means that the truth of a necessary truth does not depend on what exists. Therefore, necessary truths lack truthmakers.&rdquo;</p>
+            <div class="inline-note">
+                <p>[2] Other representative objections claim that universal truths and negative truths lack truthmakers. See Akiba (2014), Armstrong (2004), Asay (2020), and MacBride and Daly (2024).</p>
+            </div>
+
+            <p>Admittedly, this objection seems plausible at first glance. In this paper, however, I argue that this appearance is mistaken. First, in Section 2, I clarify the structure of the argument that necessary truths lack truthmakers. In Section 3, I argue that &ldquo;dependence&rdquo; has two senses. In Section 4, I offer a counterargument to the argument in question. Finally, in Section 5, I discuss what kind of truthmakers a certain class of necessary truths&mdash;&mdash;metaphysical necessities&mdash;&mdash;possess.</p>
+
+            <h2 id="sec-2">2. The Argument That Necessary Truths Lack Truthmakers</h2>
+            <p>As already noted, many metaphysicians take it as more or less self-evident that necessary truths lack truthmakers. [3] The following are typical examples of such claims. [4]</p>
+            <blockquote>
+                <p>In particular necessary truths are not usually thought to stand in need of truthmakers, since they are true come (or exist) what may. &mdash; (Simons 2005, 254)</p>
+                <p>Of course, among truths there are those called necessary truths (especially analytic truths), and it may be reckless to claim that even these have truthmakers in the world (for example, &langle;all widows are married&rangle; would be true no matter what the world contained). &mdash; (Akiba 2011, 118)</p>
+                <p>[...] because the identity of a necessary proposition entails its truth, I cannot see why any other entity must exist to make it true. &mdash; (Mellor 2002, 213)</p>
+            </blockquote>
+            <p>All of these metaphysicians derive the conclusion that necessary truths lack truthmakers from the premise that necessary truths are true no matter what exists. Simons, for instance, posits the premise that necessary truths are &ldquo;true come (or exist) what may&rdquo; and concludes that they do not need truthmakers. Similarly, Akiba relies on the premise that necessary truths (especially analytic truths) are true &ldquo;no matter what the world contained&rdquo; to argue that it may be reckless to claim they have truthmakers in the world. Although Mellor is not as explicit as the other two, if we take &ldquo;the identity of a necessary proposition&rdquo; to refer to its essential feature of being true no matter what, he can be seen as offering the same sort of argument. That is, the metaphysicians quoted above (and presumably many others) appear to derive the conclusion that necessary truths lack truthmakers from the premise that necessary truths are robust with respect to what exists:</p>
+            <ul>
+                <li><strong>(Robustness)</strong> For any entity $x$, if $\phi$ is a necessary truth, then even if $x$ had not existed, it would still have been the case that $\phi$.</li>
+            </ul>
+            <div class="inline-note">
+                <p>[3] On the other hand, a minority of philosophers argue that necessary truths do have (substantive) truthmakers (Armstrong 2004; Linsky 1994). Asay (2020) argues that necessary truths have trivial, non-substantive truthmakers.</p>
+                <p>[4] The problem of truthmakers for necessary truths is also taken up as a typical counterexample to Maximalism in MacBride and Daly (2024, Sect. 2.2), Rodriguez-Pereyra (2006, 190), Takatori (2024, 311 n. 11), and Sakon and Kajimoto (2012).</p>
+            </div>
+
+            <p>However, Robustness alone does not logically entail that necessary truths lack truthmakers. An additional premise is required. And the hidden premise that immediately suggests itself is the truthmaker slogan that &ldquo;truth depends on being.&rdquo; That is, behind the argument from Robustness to the claim that necessary truths lack truthmakers seems to lie a premise to the effect that the truth value of a proposition must depend on what exists in the world. This premise can be summarized as the following principle: [5][6]</p>
+            <ul>
+                <li><strong>(Sensitivity)</strong> If an entity $e$ is a truthmaker for a proposition $\phi$, then if $e$ had not existed, it would not have been the case that $\phi$.</li>
+            </ul>
+            <p>For example, if the Moon is a truthmaker for &ldquo;The Moon exists,&rdquo; then indeed, if the Moon had not existed, the proposition &ldquo;The Moon exists&rdquo; would have been false. The truth value of that proposition is sensitive to the presence or absence of the Moon.</p>
+            <div class="inline-note">
+                <p>[5] The Sensitivity principle is rarely singled out explicitly in the truthmaker literature. As an exception, Asay (2020, 43) comes close to endorsing it explicitly when he writes: &ldquo;But is &langle;Pandas exist&rangle; really true in virtue of Jia Jia? Had she never existed, it would probably still be true that pandas exist. The truth of &langle;Pandas exist&rangle; doesn’t appear to depend on Jia Jia in particular.&rdquo;</p>
+                <p>[6] The Sensitivity principle formulated here resembles, but differs from, the &ldquo;Truth Supervenes on Being&rdquo; thesis (Bigelow 1988; Lewis 2001). In fact, Sensitivity and that thesis lead to completely opposite conclusions. Roughly, the thesis holds that truth supervenes on being. Thus, if the condition &ldquo;were the actually true proposition $\phi$ to be false, some actually existing entity $e$ would cease to exist&rdquo; is satisfied, then $e$ is a truthmaker for $\phi$. However, if we take $\phi$ to be a necessary truth, it cannot be false, so any $e$ vacuously satisfies that condition. Consequently, everything is a truthmaker for every necessary truth&mdash;&mdash;a view that sits, in a sense, at the opposite pole from the claim that necessary truths lack truthmakers. Asay (2020) adopts this view.</p>
+            </div>
+
+            <p>Using Sensitivity, the argument concluding that necessary truths lack truthmakers can be reconstructed in outline as follows. For any necessary truth $\phi$, precisely because it is a necessary truth, $\phi$ would have been true regardless of what existed or failed to exist (Robustness). From this it follows that for any entity $e$, &ldquo;even if $e$ had not existed, $\phi$ would have been true.&rdquo; From this, in turn, it follows that it is not the case that &ldquo;if $e$ had not existed, $\phi$ would not have been true.&rdquo; (Here we use rule (#), stated shortly below.) This is precisely the negation of the consequent of Sensitivity. By contraposition on Sensitivity, we conclude that nothing is a truthmaker for $\phi$. (End of argument.)</p>
+
+            <p>Formalizing this makes the structure of the argument even clearer:</p>
+            <ol>
+                <li>$\phi$ is a necessary truth. &mdash; (Premise)</li>
+                <li>For any entity $x$, if $\phi$ is a necessary truth, then even if $x$ had not existed, $\phi$ would have been true. &mdash; (Robustness)</li>
+                <li>Even if $e$ had not existed, $\phi$ would have been true. &mdash; (From 1, 2, Modus Ponens, and Universal Elimination)</li>
+                <li>It is not the case that if $e$ had not existed, $\phi$ would not have been true. &mdash; (From 3 and rule #)</li>
+                <li>If $e$ is a truthmaker for $\phi$, then if $e$ had not existed, $\phi$ would not have been true. &mdash; (Sensitivity)</li>
+                <li>$e$ is not a truthmaker for $\phi$. &mdash; (From contraposition on 5 and 4)</li>
+                <li>Therefore, for any entity $x$, $x$ is not a truthmaker for $\phi$. &mdash; (Universal Introduction)</li>
+            </ol>
+            <p>This argument is formally valid, [7] and its conclusion has the desired form: nothing is a truthmaker for a necessary truth.</p>
+            <div class="inline-note">
+                <p>[7] To verify formal validity, let $\to, \land, \lnot$ be the standard connectives of classical logic, $\forall$ a universal quantifier ranging over the set of possible individuals, and $E$ an existence predicate applying to all and only actually existing individuals. Introduce $>$ as the binary operator for counterfactual conditionals, and $\mathbf{TM}_{x}$ as the &ldquo;truthmaking operator&rdquo; (reading $\mathbf{TM}_{e}\phi$ as &ldquo;$e$ is a truthmaker for $\phi$&rdquo;). The argument is formalized as follows:</p>
+                <ol>
+                    <li>$\Box \phi$ (Premise)</li>
+                    <li>$(\forall x) (\Box \phi \to (\lnot Ex > \phi))$ (Robustness)</li>
+                    <li>$\lnot Ee > \phi$ (From 1, 2, Modus Ponens, and $\forall$-Elimination)</li>
+                    <li>$\lnot(\lnot Ee > \lnot \phi)$ (From 3 and rule ##)</li>
+                    <li>$\mathbf{TM}_{e} \phi \to (\lnot Ee > \lnot \phi)$ (Sensitivity)</li>
+                    <li>$\lnot\mathbf{TM}_{e} \phi$ (From contraposition on 5 and 4)</li>
+                    <li>$\therefore (\forall x) \lnot\mathbf{TM}_{x} \phi$ ($\forall$-Introduction)</li>
+                </ol>
+            </div>
+
+            <p>This is my reconstruction of the argument implicitly assumed among metaphysicians as the basis for the claim that necessary truths lack truthmakers. Although it is a reconstruction, I believe the discussion so far shows that it is not far off the mark; at the very least, the claims of Simons, Akiba, and Mellor quoted above can reasonably be cast in this form.</p>
+
+            <p>The substantive assumptions in this argument are Robustness and Sensitivity. In the following sections, I will argue that Sensitivity, in particular, fails. If so, the entire argument fails, and consequently the conclusion that necessary truths lack truthmakers cannot be derived&mdash;&mdash;at least not by this form of argument.</p>
+
+            <p>Before turning to the next section, however, I would like to comment on a minor issue found in the argument: the use of the following inference rule:</p>
+            <ul>
+                <li><strong>(#)</strong> From &ldquo;if $\phi$ had been the case, $\psi$ would have been the case,&rdquo; infer &ldquo;it is not the case that if $\phi$ had been the case, $\psi$ would not have been the case.&rdquo; [8]</li>
+            </ul>
+            <p>As long as $\phi$ is not an impossible sentence, this rule is unproblematic. For example, inferring &ldquo;it is not the case that if it had rained, the ground would not have been wet&rdquo; from &ldquo;if it had rained, the ground would have been wet&rdquo; is a valid inference. However, when $\phi$ is impossible&mdash;&mdash;conditionals with impossible antecedents are called <em>counterpossibles</em> (Kocurek 2021)&mdash;&mdash;this rule runs into trouble. On the currently widely accepted Stalnaker&ndash;Lewis possible-worlds semantics, any conditional with an impossible antecedent is true regardless of its consequent (in other words, all counterpossibles are vacuously true). [9]
+            The premise of rule (#) would then always be true (being a counterpossible), while its conclusion would always be false (being the negation of a counterpossible), rendering the inference invalid.</p>
+            <div class="inline-note">
+                <p>[8] This rule is formalized as: <strong>(##)</strong> $\phi > \psi / \lnot(\phi > \lnot \psi)$.</p>
+                <p>[9] Simplified, under such semantics, &ldquo;if $\phi$ had been the case, $\psi$ would have been the case&rdquo; is true at a possible world $w$ iff $\psi$ holds at the possible world(s) most similar to $w$ where $\phi$ holds. But since $\phi$ is assumed impossible, no possible world where $\phi$ holds exists. Hence this condition is vacuously satisfied for any world $w$, making &ldquo;if $\phi$ had been the case, $\psi$ would have been the case&rdquo; true at every world.</p>
+            </div>
+
+            <p>If all counterpossibles are vacuously true, this creates a problem for the argument under consideration. Suppose the entity $e$ in the argument is a necessary existent. (Taking truthmakers for necessary truths to be necessary existents is, right or wrong, a very natural idea.) Then &ldquo;$e$ exists&rdquo; is necessarily true, and hence &ldquo;$e$ does not exist&rdquo; is impossible. Yet in the argument, rule (#) is used to derive &ldquo;it is not the case that if $e$ had not existed, $\phi$ would have been false.&rdquo; Since &ldquo;if $e$ had not existed, $\phi$ would have been false&rdquo; is then a counterpossible and vacuously true, its negation is false. Thus, if we adopt Stalnaker&ndash;Lewis semantics and $e$ is a necessary existent, the argument fails.</p>
+
+            <p>There are two ways to handle the problem of counterpossibles. One is to restrict the entity $e$ in the argument to contingent existents, revising the conclusion to: &ldquo;necessary truths lack <em>contingent</em> truthmakers.&rdquo; The other is to reject the premise that all counterpossibles are vacuously true. While this option requires giving up the standard semantics for conditionals, it leaves the conclusion unchanged. Moreover, research on non-vacuous semantics for counterpossibles has been advancing recently (Kocurek 2021, Sect. 2.2), so this approach has solid prospects. Accordingly, in this paper I assume the latter option, which yields the more general conclusion that necessary truths lack any truthmaker whatsoever, whether necessary or contingent.</p>
+
+            <p>With this, the reconstruction of the argument that necessary truths lack truthmakers&mdash;&mdash;and the provisional handling of the counterpossible issue&mdash;&mdash;is complete. In what follows, I attempt to undermine the argument by targeting Sensitivity.</p>
+
+            <h2 id="sec-3">3. Two Senses of &ldquo;Dependence&rdquo;</h2>
+            <p>The slogan of truthmaker theory is that &ldquo;truth depends on being,&rdquo; and Sensitivity is intended to restate part of what that slogan means more precisely. In this section and the next, I show that there are at least two ways to read truth &ldquo;depending on&rdquo; being, and therefore that there is another precise meaning of the slogan distinct from the one captured by Sensitivity.</p>
+
+            <p>To this end, I look to the philosophy of causation for clues about what it means for one thing to &ldquo;depend on&rdquo; another. One of the central problems in the philosophy of causation is what causal dependence is, and this problem bears a structural analogy to our current question of what it means for truth to depend on being.</p>
+
+            <p>Specifically, I draw on the view that distinguishes causation as <em>difference-making</em> from causation as <em>production</em> (Godfrey-Smith 2009; Hall 2004; Psillos 2009). Causation as difference-making is characterized as follows: event $c$ causes event $e$ in the sense of difference-making iff (i) had $c$ occurred, $e$ would have occurred, and (ii) had $c$ not occurred, $e$ would not have occurred. In other words, whether cause $c$ occurs or not <em>makes a difference</em> to whether effect $e$ occurs or not. On the other hand, causation as production is roughly characterized as follows: event $c$ causes event $e$ in the sense of production iff there is a spatiotemporally continuous chain of events leading from the occurrence of $c$ to the occurrence of $e$. In other words, $c$'s obtaining <em>produces</em> $e$'s obtaining via some causal process.</p>
+
+            <p>These two kinds of causation are held to be distinct, because there are cases that instantiate one without instantiating the other:</p>
+            <ul>
+                <li><strong>(Difference-making without production)</strong> Suppose my flowers wilt because I forgot to water them. Here, my forgetting to water them ($c$) causes the flowers to wilt ($e$). Since the flowers would not have wilted had I not forgotten to water them, this counts as causation as difference-making. Yet there is no spatiotemporally continuous process running from $c$ to $e$: the cause is forgetting to water, which is doing nothing, and nothingness does not constitute a causal process. Hence this is not causation as production. [10]</li>
+                <li><strong>(Production without difference-making)</strong> Suppose an assassin shoots and kills a target, while a second skilled assassin stands by as a backup, guaranteed to kill the target if the first fails. Here, the first assassin's firing ($c$) causes the target's death ($e$). Because there is a continuous process from $c$ to $e$ (the bullet travels, strikes the target, etc.), this is causation as production. However, even if the first assassin had failed, the backup would have stepped in and the target would still have died. Hence this is not causation as difference-making. [11]</li>
+            </ul>
+            <p>Whether causation as difference-making and causation as production are genuinely distinct kinds is a matter of debate. [12] Still, neither example above sounds particularly odd in everyday speech. I therefore assume in this paper that drawing a distinction between difference-making and production is conceptually unproblematic.</p>
+            <div class="inline-note">
+                <p>[10] This kind of causation is called <em>omission</em>.</p>
+                <p>[11] This kind of causation is called <em>preemption</em>.</p>
+                <p>[12] See, for example, Corkum (2022).</p>
+            </div>
+
+            <p>I propose applying the same distinction between difference-making and production to truth &ldquo;depending on&rdquo; being. In other words, I distinguish <em>truthmaking as difference-making</em> from <em>truthmaking as production</em>. An entity $e$ makes a proposition $\phi$ true in the sense of difference-making iff (i) had $e$ existed, $\phi$ would have been true, and (ii) had $e$ not existed, $\phi$ would have been false. On the other hand, an entity $e$ makes a proposition $\phi$ true in the sense of production iff there is some (non-causal) process leading from the existence of $e$ to the truth of $\phi$.</p>
+
+            <p>Let us clarify this distinction further. The first notion, truthmaking as difference-making, has already appeared in our discussion: condition (ii) in its characterization is simply the Sensitivity principle itself. Thus, the philosophers quoted at the beginning of the previous section were, implicitly or explicitly, construing the dependence of truth on being in difference-making terms.</p>
+
+            <p>The second notion, truthmaking as production, requires a bit more explication. In particular, it is not yet clear what &ldquo;some (non-causal) process&rdquo; means. Yet by analogy with the role of a process in causation as production, this idea turns out to be quite natural. A causal process is a chain of events from cause to effect, whose role is to enable a step-by-step explanation of how the cause produces the effect: the bullet was fired, it traveled at high speed, exerted strong force on the target's head, and so the target died. Analogously, for truthmaking as production to obtain, it suffices that there be a step-by-step explanatory relation leading from the existence of entity $e$ to the truth of proposition $\phi$. [13][14]
+            For example, the cactus in my house would be a productive truthmaker for the proposition &ldquo;There is a cactus or ivy in my house.&rdquo; The existence of the cactus makes &ldquo;There is a cactus in my house&rdquo; true, and the truth of that proposition, via the semantic rule for disjunction, grounds the truth of &ldquo;There is a cactus or ivy in my house.&rdquo; Thus there is a non-causal explanatory relation leading from the existence of the cactus to the truth of the disjunctive proposition.</p>
+            <div class="inline-note">
+                <p>[13] This idea may be substantively the same as Akiba's (2011, Sect. 3.3) view that for a proposition's truth to depend on what exists, there need only be &ldquo;a more or less direct explanation starting from the existence of some TM [= truthmaker]&rdquo; for that truth. However, whereas Akiba holds that even when such an explanation exists, that &ldquo;some TM&rdquo; is not a truthmaker for the truth in question, this paper holds that it <em>is</em> a truthmaker (in the sense of production).</p>
+                <p>[14] What, exactly, is this &ldquo;non-causal explanatory relation&rdquo;? Answering that question lies beyond the scope of this paper, though it seems best understood as <em>metaphysical grounding</em> (Fine 2012; Rosen 2010; Schaffer 2009). Just as a causal process consists of a chain of causal relations from cause to effect, the non-causal process of truthmaking consists of a chain of grounding relations from being to truth (for attempts to define truthmaking via grounding, see Correia 2014 and Kitamura 2016). In any case, what matters here is not what this explanatory relation is called, but that it is productive rather than difference-making.</p>
+            </div>
+
+            <p>To aid understanding, here is an example of truthmaking as production that is not truthmaking as difference-making:</p>
+            <ul>
+                <li><strong>(Productive but not truthmaking as difference-making)</strong> Suppose it happens to be raining today. Then the state of affairs that it is raining today is a truthmaker in the sense of production for &ldquo;Either it is raining today or it is not raining today.&rdquo; For there is a non-causal process in which the existence of that state of affairs makes &ldquo;It is raining today&rdquo; true, which in turn&mdash;&mdash;by the semantic rule for disjunction&mdash;&mdash;makes &ldquo;Either it is raining today or it is not raining today&rdquo; true. However, this is not truthmaking as difference-making: had it not been raining today, it would have been sunny or cloudy, making &ldquo;It is not raining today&rdquo; true, so &ldquo;Either it is raining today or it is not raining today&rdquo; would still have been true.</li>
+            </ul>
+            <p>(Conversely, I have not been able to construct an example of truthmaking as difference-making that is not productive. If no such example exists, that would suggest that at least in the case of truthmaking, production is more fundamental than difference-making. This is an interesting point, but since it lies outside the scope of this paper, I will not pursue it further.)</p>
+
+            <p>Crucially, truthmaking as production does <em>not necessarily</em> satisfy Sensitivity. This is already shown by the example above: the state of affairs that it is raining today is a productive truthmaker for &ldquo;Either it is raining today or it is not raining today,&rdquo; yet even if that state of affairs had not existed, the proposition would have remained true.</p>
+
+            <h2 id="sec-4">4. Counterargument</h2>
+            <p>In this section, I argue against the argument that necessary truths lack truthmakers. To do so, I show that what I introduced in the previous section as &ldquo;truthmaking as production&rdquo; deserves to be recognized as genuine truthmaking. If that is right, then since truthmaking as production does not satisfy Sensitivity, the argument relying on Sensitivity fails.</p>
+
+            <p>I offer two arguments supporting the claim that truthmaking as production is genuine truthmaking. The first is that Sensitivity conflicts with a plausible principle concerning disjunctive propositions. The second is that the function expected of truthmakers is adequately fulfilled by productive truthmakers.</p>
+
+            <h3 id="sec-4-1">4.1. Sensitivity Conflicts with a Plausible Principle About Disjunction</h3>
+            <p>Construing truthmaking as difference-making conflicts with a widely accepted principle about truthmakers for disjunctive truths:</p>
+            <ul>
+                <li><strong>(Disjunction Principle)</strong> If $e$ is a truthmaker for $\phi$, then $e$ is a truthmaker for $\phi \lor \psi$ (for any proposition $\psi$).</li>
+            </ul>
+            <p>This principle is highly plausible. [15]
+            Take &ldquo;There is a cactus in my house&rdquo; as an example, and suppose there actually is a cactus in my house. Then the truthmaker for this proposition is that cactus (as located in my house). Now consider the disjunctive proposition &ldquo;There is a cactus or ivy in my house.&rdquo; This proposition is true, and it is true because there is a cactus in my house. That is, one of its truthmakers is the same cactus as before. This example should generalize to any disjunctive proposition, strongly supporting the Disjunction Principle.</p>
+            <div class="inline-note">
+                <p>[15] A note on the plausibility of the Disjunction Principle: it is equivalent to the right-to-left direction of the following thesis:</p>
+                <ul>
+                <li><strong>(Disjunction Thesis)</strong>: $e$ is a truthmaker for $\phi \lor \psi$ iff $e$ is a truthmaker for $\phi$ or $e$ is a truthmaker for $\psi$.</li>
+                </ul>
+                <p>While the Disjunction Thesis is often regarded as problematic in the truthmaker literature (Read 2000 offers putative counterexamples), what is questioned is the left-to-right direction. The right-to-left direction&mdash;&mdash;namely, the Disjunction Principle&mdash;&mdash;is widely agreed to be clearly correct (Restall 1996, 335).</p>
+            </div>
+
+            <p>However, Sensitivity conflicts with the Disjunction Principle. Continuing with &ldquo;There is a cactus or ivy in my house,&rdquo; we have seen that one of its truthmakers is the cactus in my house. Yet even if there had been no cactus in my house, this proposition would not necessarily have been false, since it would still be true if there were ivy. Thus, this example is a counterexample to Sensitivity. Importantly, such a counterexample can be constructed for any disjunctive proposition.</p>
+
+            <p>Therefore, if truthmaking for disjunctive propositions were difference-making, it would contradict the Disjunction Principle. Since the Disjunction Principle is extremely plausible, truthmaking for disjunctive propositions cannot be difference-making. And the only alternative currently available to us is truthmaking as production.</p>
+
+            <h3 id="sec-4-2">4.2. Productive Truthmakers Fulfill the Expected Function of Truthmakers</h3>
+            <p>What the slogan &ldquo;truth depends on being&rdquo; states is that being is metaphysically <em>prior</em> to truth (Asay 2020, 2). Put differently, a proposition's being true does not simply obtain on its own, but must be <em>explained</em> by what exists (Kitamura 2014). Truthmakers are expected to play precisely this role: the truth of a proposition is explained by the existence of its truthmaker.</p>
+
+            <p>Productive truthmakers adequately fulfill this explanatory role. In the previous section, we considered the state of affairs that it is raining today as a productive (but non-difference-making) truthmaker for &ldquo;Either it is raining today or it is not raining today.&rdquo; That state of affairs explains well why the proposition is true: it makes &ldquo;It is raining today&rdquo; true, and together with the semantic rule for disjunction, that makes &ldquo;Either it is raining today or it is not raining today&rdquo; true. Thanks to this productive truthmaker, a step-by-step explanation from truthmaker to truth is made available.</p>
+
+            <p>It is also noteworthy that this is an example of a disjunctive truth. Section 4.1 argued that truthmakers in the sense of difference-making cannot serve as truthmakers for disjunctive truths, and this example shows that truthmakers in the sense of production can. The conclusion to draw is that, at least when identifying truthmakers for disjunctive truths, we must take truthmaking as production into account.</p>
+
+            <h2 id="sec-5">5. What Truthmakers Do Necessary Truths Have?</h2>
+            <p>Up to this point, I have defended a negative claim: that the argument claiming necessary truths lack truthmakers fails. In this section, I advance a positive claim regarding what kind of truthmakers necessary truths have.</p>
+
+            <p>However, the discussion in this section is doubly restricted. First, rather than necessary truths in general, I focus on a specific class of necessary truths&mdash;&mdash;those called <em>metaphysical necessities</em>. I will say nothing about what truthmakers other kinds of necessity (such as conceptual or logical necessity) might have. Second, I presuppose a specific metaphysical position&mdash;&mdash;<em>essentialism</em>. Accordingly, those who reject essentialism will not find the following argument persuasive. Due to space constraints, developing a less restricted version of the argument is left for another occasion. My aim here is to show that the idea that necessary truths have truthmakers is not at all hopeless, by arguing that essentialism entails that metaphysically necessary truths have truthmakers.</p>
+
+            <p>First, what is a metaphysically necessary truth? A typical example is &ldquo;Tama is necessarily a cat.&rdquo; This states that the individual Tama necessarily belongs to the kind <em>cat</em>. Other examples of the exact same type include &ldquo;Socrates is human&rdquo; and &ldquo;The Eiffel Tower is an artifact.&rdquo; What these examples share is that any individual (Tama, Socrates, the Eiffel Tower, &hellip;) necessarily belongs to the kind to which it actually belongs (cat, human, artifact, &hellip;).</p>
+            <p>Second, what is essentialism? It is the following thesis (Fine 1994; Kripke 1980):</p>
+            <ul>
+                <li><strong>(Essentialism)</strong> For any individual $a$, there is a set of properties $F_1, F_2, \ldots$ such that $a$ has $F_1, F_2, \ldots$ essentially; that is, without possessing any one of these properties, $a$ would no longer be $a$.</li>
+            </ul>
+            <p>According to essentialists, the cat Tama essentially possesses properties such as &ldquo;being a cat,&rdquo; &ldquo;being an animal,&rdquo; &ldquo;having been born from Mi-ke and Kuro,&rdquo; and so on. Had Tama not been a cat, Tama would no longer be Tama. [16]</p>
+            <div class="inline-note">
+                <p>[16] Essentialism is, in a sense, a very naive view; while it has many proponents, it also faces numerous criticisms. A representative criticism holds that the truth values of essentialist statements like &ldquo;Tama is necessarily a cat&rdquo; are context-dependent (Lewis 1968; 2002; Quine 1953). In this section, however, I simply set such criticisms aside.</p>
+            </div>
+
+            <p>By the argument below, assuming essentialism implies that every metaphysically necessary truth has a truthmaker. Crucially for this paper, that truthmaker must be a productive truthmaker, since as follows immediately from Sections 2&ndash;3, necessary truths cannot have truthmakers in the sense of difference-making.</p>
+
+            <p>The argument runs as follows. Take the metaphysically necessary truth &ldquo;Tama is necessarily a cat.&rdquo; I want to show that the individual Tama is a productive truthmaker for this truth. Thus, it suffices that there be some explanatory process leading from the fact that &ldquo;Tama exists&rdquo; to &ldquo;Tama is necessarily a cat.&rdquo; Suppose the cat Tama exists. By the principle &ldquo;no entity without identity,&rdquo; insofar as Tama exists, Tama is self-identical. By Essentialism, Tama possesses a set of essential properties $F_1, F_2, \ldots$, one of which is &ldquo;being a cat.&rdquo; Again by Essentialism, Tama could not have been Tama without being a cat; that is, Tama is necessarily a cat. Because there is an explanatory process leading from &ldquo;Tama exists&rdquo; to &ldquo;Tama is necessarily a cat,&rdquo; the individual Tama is a truthmaker for &ldquo;Tama is necessarily a cat.&rdquo;</p>
+
+            <p>The same type of argument applies not only to Tama but to any individual. Therefore, the following general claim holds: for any individual $a$ and any necessary property $F$ that $a$ has, the productive truthmaker for the truth that $a$ is necessarily $F$ is $a$ itself.</p>
+
+            <p>Finally, I want to close this section by addressing a potential worry about this argument. [17] The worry relates to how the truth value of &ldquo;Tama is a cat&rdquo; is determined in worlds where Tama does not exist, so let us first note that problem. [18] The problem is this: &ldquo;Since Tama is a contingent existent, there are possible worlds where Tama does not exist. In such worlds, is Tama a cat, or not a cat? What does it mean for something that does not exist to be (or not be) a cat?&rdquo;</p>
+            <div class="inline-note">
+                <p>[17] The following point is due to an anonymous referee, whom I thank for raising it.</p>
+                <p>[18] This is the so-called &ldquo;puzzle of possible non-existence.&rdquo; See Fine (2005).</p>
+            </div>
+
+            <p>A well-known solution is to convert the truth in question into the conditional &ldquo;<em>if Tama exists,</em> then Tama is a cat.&rdquo; [19]Doing so ensures that the conditional is unproblematically true in worlds where Tama exists, and (vacuously) true in worlds where Tama does not exist because its antecedent is false. At first glance, however, this solution appears to stand in tension with the main aim of this paper. It is unclear whether showing that a special kind of necessary truth&mdash;&mdash;one that must be converted into a conditional&mdash;&mdash;has a truthmaker effectively refutes the view that &ldquo;necessary truths lack truthmakers.&rdquo; The metaphysicians cited at the outset seem to claim that <em>unconditional</em> necessary truths (truths that hold in all possible worlds without any condition) lack truthmakers, not conditionalized ones. If so, showing that &ldquo;Tama is a cat&rdquo; has a truthmaker might seem insufficient as a counterargument.</p>
+            <div class="inline-note">
+                <p>[19] This solution is attributed to Kripke (1971, 137). For standard solutions (including this one) and their difficulties, see Fine (2005, Sect. 4&ndash;5). Fine also proposes his own solution (Fine 2005, Sect. 6).</p>
+            </div>
+
+            <p>This worry, however, is unfounded. A natural extension of the essentialist argument above shows that even some unconditional necessary truths have truthmakers. All we need to grant is that not only contingent existents like Tama, but also necessary existents like numbers and sets, have essential properties tied to them. Suppose, for example, that the number $2$ essentially possesses the property of being the successor of $1$. By the same reasoning as before, it follows that the necessary truth &ldquo;$2$ is necessarily the successor of $1$&rdquo; has $2$ as its truthmaker. In the exact same way, any statement attributing an essential property to a necessary existent can be said to have that entity itself as its truthmaker. Crucially, statements attributing essential properties to necessary existents&mdash;&mdash;such as &ldquo;$2$ is necessarily the successor of $1$&rdquo;&mdash;&mdash;are true in every possible world precisely because the entity exists necessarily; they are unconditional necessary truths. Moreover, truths about necessary existents like &ldquo;$2$ is necessarily the successor of $1$&rdquo; are clearly paradigm examples of unconditional necessary truths. Hence my essentialist argument in this section works perfectly well as a response to the claim that (unconditional) necessary truths lack truthmakers.</p>
+
+            <p>Thus, by naturally extending the essentialist reasoning, we can conclude that unconditional necessary truths attributing essential properties to necessary existents have truthmakers. Of course, the premise introduced in this extension&mdash;&mdash;that not only contingent existents but also necessary existents have essential properties&mdash;&mdash;may be controversial, and pursuing that debate is left for another occasion. What matters is that to accept the reasoning for Tama while rejecting it for $2$, one must deny this premise, and doing so requires providing some positive reason.</p>
+
+            <h2 id="sec-6">6. Conclusion</h2>
+            <p>In this paper, I have argued against the &ldquo;orthodox view&rdquo; that necessary truths lack truthmakers. That view rests on assuming the Sensitivity principle about truthmakers (Section 2). However, truthmaking can be distinguished into productive and difference-making varieties, and truthmaking as production does not satisfy Sensitivity (Section 3). I further argued that truthmaking as production deserves to be recognized as genuine truthmaking (Section 4). Consequently, the orthodox view, which overlooks truthmaking as production, is flawed. Finally, as a more positive claim, I showed that Essentialism implies that metaphysically necessary truths have the individuals they are about as their productive truthmakers (Section 5).</p>
+
+            <p>The arguments in this paper should have shown that the argument claiming necessary truths lack truthmakers is defective. That argument, however, was negative in character: it showed that a certain line of reasoning against necessary truths having truthmakers does not work. My only positive argument, in the final section, addressed metaphysical necessities and relied on assuming Essentialism. Whether necessary truths in general (not just metaphysical necessities) have truthmakers even without assuming Essentialism remains an open question.</p>
+
+            <h2 id="acknowledgments">Acknowledgments</h2>
+            <p>This work was supported by JSPS KAKENHI Grant Number JP25KJ1304. I am grateful to an anonymous referee and Masahiko Igashira for their helpful comments on an earlier draft of this paper.</p>
+
+            <h2 id="references">References</h2>
+            <ul>
+                <li>Akiba, Takeshi (2011) &ldquo;Why the Truthmaker Principle Should Be Restricted&rdquo; [in Japanese], <em>Kagaku Tetsugaku</em>, 44(2), pp. 115&ndash;134, DOI: <a href="https://doi.org/10.4216/jpssj.44.2_115" target="_blank" rel="noopener noreferrer">10.4216/jpssj.44.2_115</a>.</li>
+                <li>Akiba, Takeshi (2014) <em>From Truth to Being: The Metaphysics of Truthmakers</em> [in Japanese], Shunjusha.</li>
+                <li>Armstrong, David M. (2004) <em>Truth and Truthmakers</em>, New York: Cambridge University Press.</li>
+                <li>Asay, Jamin (2020) <em>A Theory of Truthmaking: Metaphysics, Ontology, and Reality</em>, New York: Cambridge University Press.</li>
+                <li>Bigelow, John (1988) <em>The Reality of Numbers: A Physicalist's Philosophy of Mathematics</em>, New York: Oxford University Press.</li>
+                <li>Corkum, Phil (2022) &ldquo;Is &lsquo;Cause&rsquo; Ambiguous?,&rdquo; <em>Philosophical Studies</em>, 179, pp. 2945&ndash;2971, DOI: <a href="https://doi.org/10.1007/s11098-022-01809-2" target="_blank" rel="noopener noreferrer">10.1007/s11098-022-01809-2</a>.</li>
+                <li>Correia, Fabrice (2014) &ldquo;From Grounding to Truth-Making: Some Thoughts,&rdquo; in Reboul, A. (ed.), <em>Mind, Values, and Metaphysics</em>, pp. 85&ndash;98, Springer, Cham, DOI: <a href="https://doi.org/10.1007/978-3-319-04199-5_6" target="_blank" rel="noopener noreferrer">10.1007/978-3-319-04199-5_6</a>.</li>
+                <li>Fine, Kit (1994) &ldquo;Essence and Modality,&rdquo; <em>Philosophical Perspectives</em>, 8, pp. 1&ndash;16, DOI: <a href="https://doi.org/10.2307/2214160" target="_blank" rel="noopener noreferrer">10.2307/2214160</a>.</li>
+                <li>Fine, Kit (2005) &ldquo;Necessity and Non-Existence,&rdquo; in Fine, K., <em>Modality and Tense: Philosophical Papers</em>, pp. 321&ndash;354, Oxford: Oxford University Press.</li>
+                <li>Fine, Kit (2012) &ldquo;Guide to Ground,&rdquo; in Correia, F. and B. Schnieder (eds.), <em>Metaphysical Grounding: Understanding the Structure of Reality</em>, pp. 37&ndash;80, Cambridge: Cambridge University Press.</li>
+                <li>Godfrey-Smith, Peter (2009) &ldquo;Causal Pluralism,&rdquo; in Beebee, H., C. Hitchcock, and P. Menzies (eds.), <em>The Oxford Handbook of Causation</em>, Oxford: Oxford University Press, DOI: <a href="https://doi.org/10.1093/oxfordhb/9780199279739.003.0017" target="_blank" rel="noopener noreferrer">10.1093/oxfordhb/9780199279739.003.0017</a>.</li>
+                <li>Hall, Ned (2004) &ldquo;Two Concepts of Causation,&rdquo; in Collins, J., N. Hall, and L. Paul (eds.), <em>Causation and Counterfactuals</em>, pp. 225&ndash;276, MA: MIT Press.</li>
+                <li>Kitamura, Naoaki (2014) &ldquo;Truthmaker Theory as a Method of Ontology&rdquo; [in Japanese], <em>Kagaku Tetsugaku</em>, 47(1), pp. 1&ndash;17, DOI: <a href="https://doi.org/10.4216/jpssj.47.1_1" target="_blank" rel="noopener noreferrer">10.4216/jpssj.47.1_1</a>.</li>
+                <li>Kitamura, Naoaki (2016) &ldquo;The Groundedness of Negative Truths,&rdquo; <em>Annals of the Japan Association for Philosophy of Science</em>, 24, pp. 1&ndash;19, DOI: <a href="https://doi.org/10.4288/jafpos.24.0_1" target="_blank" rel="noopener noreferrer">10.4288/jafpos.24.0_1</a>.</li>
+                <li>Kocurek, Alexander W. (2021) &ldquo;Counterpossibles,&rdquo; <em>Philosophy Compass</em>, 16(11), e12787, DOI: <a href="https://doi.org/10.1111/phc3.12787" target="_blank" rel="noopener noreferrer">10.1111/phc3.12787</a>.</li>
+                <li>Kripke, Saul (1971) &ldquo;Identity and Necessity,&rdquo; in Munitz, M. K. (ed.), <em>Identity and Individuation</em>, pp. 135&ndash;164, New York: New York University Press.</li>
+                <li>Kripke, Saul (1980) <em>Naming and Necessity</em>, Cambridge, MA: Harvard University Press.</li>
+                <li>Lewis, David (1968) &ldquo;Counterpart Theory and Quantified Modal Logic,&rdquo; <em>Journal of Philosophy</em>, 65(5), pp. 113&ndash;126, DOI: <a href="https://doi.org/10.2307/2024555" target="_blank" rel="noopener noreferrer">10.2307/2024555</a>.</li>
+                <li>Lewis, David (2001) &ldquo;Truthmaking and Difference-Making,&rdquo; <em>No&ucirc;s</em>, 35(4), pp. 602&ndash;615, DOI: <a href="https://doi.org/10.1111/0029-4624.00354" target="_blank" rel="noopener noreferrer">10.1111/0029-4624.00354</a>.</li>
+                <li>Lewis, David (2002) &ldquo;Things Qua Truthmakers,&rdquo; in Lillehammer, H. and G. Rodriguez-Pereyra (eds.), <em>Real Metaphysics: Essays in Honour of D. H. Mellor</em>, pp. 25&ndash;38, London: Routledge.</li>
+                <li>Linsky, Bernard (1994) &ldquo;Truth Makers for Modal Propositions,&rdquo; <em>The Monist</em>, 77(2), pp. 192&ndash;206, DOI: <a href="https://doi.org/10.5840/monist19947729" target="_blank" rel="noopener noreferrer">10.5840/monist19947729</a>.</li>
+                <li>MacBride, Fraser and Christopher Daly (2025) &ldquo;Truthmakers,&rdquo; <em>The Stanford Encyclopedia of Philosophy</em> (Summer 2025 Edition), Zalta, E. N. and U. Nodelman (eds.), URL: <a href="https://plato.stanford.edu/archives/sum2025/entries/truthmakers/" target="_blank" rel="noopener noreferrer">https://plato.stanford.edu/archives/sum2025/entries/truthmakers/</a>.</li>
+                <li>Mellor, D. Hugh (2002) &ldquo;Real Metaphysics: Replies,&rdquo; in Rodriguez-Pereyra, G. and H. Lillehammer (eds.), <em>Real Metaphysics: Essays in Honour of D. H. Mellor</em>, pp. 212&ndash;238, London: Routledge.</li>
+                <li>Psillos, Stathis (2009) &ldquo;Causal Pluralism,&rdquo; in Vanderbeeken, R. and B. D'Hooghe (eds.), <em>Worldviews, Science, and Us: Studies of Analytical Metaphysics</em>, pp. 131&ndash;151, World Scientific.</li>
+                <li>Quine, Willard V. O. (1953) &ldquo;Reference and Modality,&rdquo; in <em>From a Logical Point of View</em>, 2nd rev. ed., Cambridge, MA: Harvard University Press.</li>
+                <li>Read, Stephen (2000) &ldquo;Truthmakers and the Disjunction Thesis,&rdquo; <em>Mind</em>, 109, pp. 67&ndash;79, DOI: <a href="https://doi.org/10.1093/mind/109.433.67" target="_blank" rel="noopener noreferrer">10.1093/mind/109.433.67</a>.</li>
+                <li>Restall, Greg (1996) &ldquo;Truthmakers, Entailment and Necessity,&rdquo; <em>Australasian Journal of Philosophy</em>, 74(2), pp. 331&ndash;340, DOI: <a href="https://doi.org/10.1080/00048409612347331" target="_blank" rel="noopener noreferrer">10.1080/00048409612347331</a>.</li>
+                <li>Rodriguez-Pereyra, Gonzalo (2006) &ldquo;Truthmakers,&rdquo; <em>Philosophy Compass</em>, 1(2), pp. 186&ndash;200, DOI: <a href="https://doi.org/10.1111/j.1747-9991.2006.00018.x" target="_blank" rel="noopener noreferrer">10.1111/j.1747-9991.2006.00018.x</a>.</li>
+                <li>Rosen, Gideon (2010) &ldquo;Metaphysical Dependence: Grounding and Reduction,&rdquo; in Hale, B. and A. Hoffmann (eds.), <em>Modality: Metaphysics, Logic, and Epistemology</em>, pp. 109&ndash;135, Oxford: Oxford University Press.</li>
+                <li>Sakon, Takeshi and Naotoshi Kajimoto (2012) &ldquo;Has the Restriction of the Truthmaker Principle Been Justified?&rdquo; [in Japanese], <em>Kagaku Tetsugaku</em>, 45(2), pp. 131&ndash;134, DOI: <a href="https://doi.org/10.4216/jpssj.45.131" target="_blank" rel="noopener noreferrer">10.4216/jpssj.45.131</a>.</li>
+                <li>Schaffer, Jonathan (2009) &ldquo;On What Grounds What,&rdquo; in Chalmers, D. J., D. Manley, and R. Wasserman (eds.), <em>Metametaphysics: New Essays on the Foundations of Ontology</em>, pp. 347&ndash;383, Oxford: Oxford University Press.</li>
+                <li>Simons, Peter (2005) &ldquo;Negatives, Numbers, and Necessity: Some Worries about Armstrong's Version of Truthmaking,&rdquo; <em>Australasian Journal of Philosophy</em>, 83(2), pp. 253&ndash;261, DOI: <a href="https://doi.org/10.1080/00048400500111162" target="_blank" rel="noopener noreferrer">10.1080/00048400500111162</a>.</li>
+                <li>Takatori, Masahiro (2024) &ldquo;A Survey of Truthmaker Theory&rdquo; [in Japanese], in <em>The Frontiers of Analytic Metaphysics</em>, pp. 295&ndash;314, Shunjusha.</li>
+            </ul>
+        </article>
+
+        <div class="share-links" aria-label="Share this article">
+            <span>Share:</span>
+            <a class="js-share-x" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="js-share-bsky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+            <a href="#" class="js-copy-url">Copy URL</a>
+        </div>
+
+<section class="comments" aria-label="Comments">
+<script src="https://giscus.app/client.js"
+        data-repo="shogo-tsuboi/shogo-tsuboi.github.io"
+        data-repo-id="R_kgDOOgVu_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOOgVu_M4DNpDY"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="0"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="noborder_light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+</section>
+
+        <div class="to-top">
+            <a href="#top">Top</a>
+            <a href="/blog/">All Posts</a>
+        </div>
+    </main>
+</div>
+
+<footer>
+&#x1F4E7; tsuboishogo98 at gmail dot com <br>
+<a href="https://philpeople.org/profiles/shogo-tsuboi" target="_blank" rel="noopener noreferrer">PhilPeople</a> <br>
+<a href="https://orcid.org/0009-0004-4500-2648" target="_blank" rel="noopener noreferrer">ORCID</a> <br>
+<a href="https://scholar.google.com/citations?user=lXJKEBEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> <br>
+<a href="https://researchmap.jp/shogo_tsuboi?lang=en" target="_blank" rel="noopener noreferrer">researchmap</a> <br>
+<a href="https://x.com/TSUBOI_Shogo" target="_blank" rel="noopener noreferrer">X</a>
+</footer>
+
+<script>
+(() => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const url = canonical ? canonical.href : window.location.href;
+    const rawTitle = document.title.replace(/\s*\|\s*Shogo Tsuboi$/, "");
+
+    const encUrl = encodeURIComponent(url);
+    const encText = encodeURIComponent(`${rawTitle} | Shogo Tsuboi`);
+
+    document.querySelectorAll(".js-share-x").forEach((el) => {
+        el.href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    });
+
+    document.querySelectorAll(".js-share-bsky").forEach((el) => {
+        el.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${rawTitle} | Shogo Tsuboi ${url}`)}`;
+    });
+
+    document.querySelectorAll(".js-copy-url").forEach((el) => {
+        el.addEventListener("click", async (e) => {
+            e.preventDefault();
+            try {
+                await navigator.clipboard.writeText(url);
+                const prev = el.textContent;
+                el.textContent = "Copied";
+                setTimeout(() => { el.textContent = prev; }, 1500);
+            } catch {
+                window.prompt("Copy this URL:", url);
+            }
+        });
+    });
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "116d3fa4bee14234b390d89c9c17efbb"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>
