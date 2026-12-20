@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <title>[Paper] Toward a Reductive Analysis of Grounding | Shogo Tsuboi</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="canonical" href="https://shogo-tsuboi.github.io/blog/reductive-analysis-of-grounding/" />
+    <link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/reductive-analysis-of-grounding/" />
+    <link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/reductive-analysis-of-grounding/" />
+    <link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/reductive-analysis-of-grounding/" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An English HTML translation of the author's accepted manuscript, &ldquo;Toward a Reductive Analysis of Grounding&rdquo; (Contemporary and Applied Philosophy, Vol. 16, 2025, pp. 389–418). Translated and revised by the author based on a draft translation by Gemini.">
+    <meta name="keywords" content="Paper,Grounding,Subject-matter,FDE,Metaphysics">
+
+<script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                scale: 0.95,
+                displayOverflow: 'linebreak'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-svg.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <meta property="og:title" content="[Paper] Toward a Reductive Analysis of Grounding">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://shogo-tsuboi.github.io/blog/reductive-analysis-of-grounding/">
+    <meta property="og:image" content="https://shogo-tsuboi.github.io/blog/reductive-analysis-of-grounding/ogp.png">
+    <meta property="og:site_name" content="Shogo Tsuboi">
+    <meta property="og:description" content="An English HTML translation of &ldquo;Toward a Reductive Analysis of Grounding&rdquo; (Contemporary and Applied Philosophy, Vol. 16, 2025, pp. 389–418).">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body>
+
+<header class="top-bar">
+    <div class="site-title" id="top"><a href="/">Shogo Tsuboi</a></div>
+    <nav aria-label="Primary">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/" aria-current="page">Blog</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="two-column">
+    <aside class="col-left">
+        <p>Posted on <time datetime="2026-12-20">2026-12-20</time></p>
+        <p>&lowast; This is an English HTML translation of the author's accepted manuscript of &ldquo;グラウンディングの還元的分析に向けて&rdquo; (<em>Contemporary and Applied Philosophy</em>, Vol. 16, 2025, pp. 389&ndash;418, DOI: <a href="https://doi.org/10.14989/298138" target="_blank" rel="noopener noreferrer">10.14989/298138</a>), translated and revised by the author based on a draft translation by Gemini.</p>
+        <p class="lang-switch"><a href="/ja/blog/reductive-analysis-of-grounding/">日本語</a></p>
+        <div class="toc">
+            <h3>Contents</h3>
+            <ul>
+                <li><a href="#sec-intro">1. Introduction</a></li>
+                <li><a href="#sec-formalization">2. Formalization</a></li>
+                <li><a href="#sec-classical">3. Classical Entailment</a></li>
+                <li><a href="#sec-subject-matter">4. Subject Matter</a></li>
+                <li><a href="#sec-fde">5. FDE</a></li>
+                <li><a href="#sec-replies">6. Anticipated Objections</a></li>
+                <li><a href="#sec-conclusion">7. Conclusion</a></li>
+                <li><a href="#references">References</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="col-right">
+        <article>
+            <h1 id="article-title">[Paper] Toward a Reductive Analysis of Grounding</h1>
+
+            <section class="abstract" id="abstract">
+                <h2>Abstract</h2>
+                <p>A fact obtains in virtue of another fact. For example, the proposition &lsquo;snow is white&rsquo; is true in virtue of the fact that snow is white. Such an &lsquo;in-virtue-of&rsquo; relation appears across a broad range of domains&mdash;&mdash;spanning metaphysics, philosophy of mind, mathematics, and logic. In recent years, this relation has been studied under the label of grounding. Much of the existing literature focuses on grounding's connections with other concepts (e.g., necessity, essence, causation) or on its application in various fields (e.g., philosophy of mind, social ontology). By contrast, more fundamental questions&mdash;&mdash;such as &lsquo;What is grounding?&rsquo; or &lsquo;Can grounding be reductively defined, and if so, in terms of what?&rsquo;&mdash;&mdash;have largely remained underexplored. The prevailing view is that grounding is a primitive notion, irreducible to more basic concepts. However, this stance is typically asserted rather than argued for in detail.</p>
+                <p>This paper challenges the orthodoxy by proposing a reductive analysis of grounding. According to my hypothesis, grounding can be reduced to two components: (i) entailment in $\mathbf{FDE}$, and (ii) containment of subject matters. More precisely, $A_1,\ldots,A_n$ weakly fully ground $C$ if and only if $A_1,\ldots,A_n$ entail $C$ in $\mathbf{FDE}$ and the subject matter of $C$ is contained in the subject matters of $A_1,\ldots,A_n$. This yields the slogan: Grounding just is $\mathbf{FDE}$ entailment plus subject matter containment. The aim of the paper is not to definitively establish this as the correct analysis, but to offer it as a serious contender&mdash;&mdash;one that resolves several problems facing simpler accounts. After formalizing three problems, the Problem of Direction, the Problem of Relevance, and the Problem of Full Grounding, the paper argues that this two-part analysis successfully addresses them.</p>
+                <p><strong>Keywords:</strong> Grounding, Subject-matter, $\mathbf{FDE}$</p>
+            </section>
+
+            <h2 id="sec-intro">1. Introduction</h2>
+            <p>Many facts obtain in virtue of other facts. For example, the proposition that snow is white is true because snow is white. That is, the fact that the proposition that snow is white is true obtains in virtue of the fact that snow is white. Moreover, this kind of &ldquo;in-virtue-of&rdquo; relation is asymmetric. That is, while the aforementioned proposition is true in virtue of snow's being white, the converse&mdash;&mdash;that snow is white in virtue of the proposition that snow is white being true&mdash;&mdash;does not hold. Similar relations are found universally. The following are examples: [1]</p>
+            <ul>
+                <li>The proposition that snow is white is true in virtue of snow's being white.</li>
+                <li>You are sad because your brain is in such-and-such a state.</li>
+                <li>That action of mine was wrong, because it was performed with the intention of harming the other person.</li>
+                <li>The singleton set $\{\varnothing\}$ exists in virtue of $\varnothing$'s existing.</li>
+                <li>$A \lor B$ is true because $A$ is true.</li>
+            </ul>
+            <div class="inline-note">
+                <p><strong>[1]</strong> Note, however, that for each example there are philosophical positions that take that example to be false. What matters here is that even those who hold such positions can understand these examples.</p>
+            </div>
+
+            <p>This kind of dependence relation has been named <strong>grounding</strong> and is actively studied. [2] However, much of that research discusses grounding's connections with other concepts (necessity, essence, causation, etc.) or its applications to other fields (philosophy of mind, social ontology, etc.). By contrast, more fundamental questions&mdash;&mdash;such as &ldquo;What is grounding?&rdquo; and &ldquo;Can the concept of grounding be reductively defined, and if so, in terms of what?&rdquo;&mdash;&mdash;are not discussed as enthusiastically. [3] Rather, in grounding research, the standard way of thinking is to leave grounding as a primitive concept irreducible to other concepts (Schaffer 2009; Rosen 2010; Audi 2012). Under this view, the question &ldquo;What is grounding?&rdquo; is taken to be answered indirectly, by clarifying the connections between grounding and other concepts.</p>
+            <div class="inline-note">
+                <p><strong>[2]</strong> For introductory literature, see Correia and Schnieder (2012), Trogdon (2013), Clark and Liggins (2012), and Bliss and Trogdon (2021).</p>
+                <p><strong>[3]</strong> As exceptions, Correia (2013) attempts to reduce grounding to &ldquo;essence,&rdquo; and McDaniel (2019) to &ldquo;minimal necessitation.&rdquo;</p>
+            </div>
+
+            <p>However, philosophers who take this standard view have not presented decisive grounds for claiming that grounding is irreducible to anything else. In many cases, it is merely asserted that grounding cannot be analyzed in terms of other more basic concepts. [4] Of course, grounding may truly be irreducible. Yet it might not be. Whether grounding is reducible is the kind of question that is settled only after examining as many candidate reductive analyses as possible&mdash;&mdash;if there is a best candidate, that is a positive answer to the question, and if every candidate is inadequate, that is a negative answer&mdash;&mdash;and it is by no means something that should be dismissed by mere assertion.</p>
+            <div class="inline-note">
+                <p><strong>[4]</strong> See, e.g., Rosen (2010, 113) and Audi (2012, 686). Schaffer (2009, 364), after dismissing the proposal to analyze grounding by counterfactual dependence in a few lines of argument, states that &ldquo;grounding should be taken as primitive.&rdquo;</p>
+            </div>
+
+            <p>In this paper, I therefore present one candidate for a reductive analysis of grounding. It is that grounding can be reduced to two components: (i) entailment in $\mathbf{FDE}$, and (ii) containment of subject matters. ($\mathbf{FDE}$ is a kind of non-classical logic.) More precisely, it is as follows. [5] (Technical terms such as &ldquo;weak full grounding,&rdquo; &ldquo;$\mathbf{FDE}$,&rdquo; and &ldquo;subject matter&rdquo; will be discussed below.)</p>
+            <ul>
+                <li>$A_1,\ldots,A_n$ weakly fully ground $C$ iff (i) $A_1,\ldots,A_n$ entail $C$ in the sense of $\mathbf{FDE}$, and (ii) the subject matter of $A_1,\ldots,A_n$ is contained in the subject matter of $C$.</li>
+            </ul>
+            <p>Stated in a form more like a slogan:</p>
+            <ul>
+                <li>Grounding = $\mathbf{FDE}$ entailment + subject matter containment</li>
+            </ul>
+            <p>What I do in this paper is strictly to present one candidate for a reductive analysis&mdash;&mdash;in other words, hypothesis construction. As stated above, a full justification of the proposed hypothesis requires comparison with other rival hypotheses, which due to space constraints I leave for another paper.</p>
+            <div class="inline-note">
+                <p><strong>[5]</strong> This is what is called hypothesis (H3) in <a href="#sec-fde">Section 5</a>.</p>
+            </div>
+
+            <p>The structure of this paper is as follows. First, in <a href="#sec-formalization">Section 2</a>, I formalize grounding statements. Next, in <a href="#sec-classical">Section 3</a>, I examine the most naive analysis of grounding, (H1), and see that the &ldquo;Problem of Direction&rdquo; and the &ldquo;Problem of Relevance&rdquo; arise for it. In <a href="#sec-subject-matter">Section 4</a>, I confirm that the analysis (H2), which incorporates subject matter containment, solves these two problems. However, in the same section, it is pointed out that the &ldquo;Problem of Incomplete Grounding&rdquo; now arises for (H2). In <a href="#sec-fde">Section 5</a>, I show that the analysis (H3), which introduces entailment in $\mathbf{FDE}$, solves not only the Problem of Direction and the Problem of Relevance, but also the Problem of Incomplete Grounding. Finally, in <a href="#sec-replies">Section 6</a>, after responding to anticipated objections to my argument, I conclude that (H3), which can handle all three problems, is the best hypothesis in this paper.</p>
+
+            <h2 id="sec-formalization">2. Formalization</h2>
+            <p>First, I summarize the notation and language. In this paper, we fix a set of propositional variables $Prop$. <strong>Sentences</strong> follow the rules below:</p>
+            <ul>
+                <li>$p \in Prop$ is a sentence.</li>
+                <li>If $A$ is a sentence, then so is $\lnot A$.</li>
+                <li>If $A$ and $B$ are sentences, then so are $A \land B$ and $A \lor B$.</li>
+                <li>Nothing other than the above is a sentence.</li>
+            </ul>
+            <p>Lowercase Roman letters $p, q, \ldots$ represent propositional variables, and uppercase Roman letters $A, B, \ldots$ represent sentences. A <strong>sequent</strong> is a pair $\langle \{A_1,\ldots, A_n\}, C \rangle$ consisting of a finite set of sentences $\{A_1,\ldots, A_n\}$ and a sentence $C$. Following standard notation, I write a sequent as $\{A_1,\ldots, A_n\} \Rightarrow C$. As is also usual, I omit braces as appropriate and write $\{A_1,\ldots, A_n\} \Rightarrow C$ as $A_1,\ldots, A_n \Rightarrow C$. [6]</p>
+            <div class="inline-note">
+                <p><strong>[6]</strong> Note, however, that in order to make the discussion more familiar, I use terms such as &ldquo;sentence&rdquo; and &ldquo;sequent&rdquo; somewhat loosely in this paper. For example, ordinary language expressions such as &ldquo;$2$ is even&rdquo; and &ldquo;snow is white,&rdquo; which cannot be expressed in the formal language above, will also be called &ldquo;sentences.&rdquo; Similarly, expressions such as &ldquo;$2$ is even $\Rightarrow$ snow is white&rdquo; are also permitted to be called &ldquo;sequents.&rdquo; Of course, if we were to make the formalization thorough, it would be desirable to adopt the formal language of first-order predicate logic rather than propositional logic so that expressions like &ldquo;snow is white&rdquo; could also be formalized, but this paper stays within an argument based on the language of propositional logic. This is because trying to argue on the basis of first-order predicate logic increases the number of things to consider (we would have to think not only about connectives like $\land, \lor, \lnot$, but also about predicate symbols and quantifiers), and the argument becomes correspondingly complicated. Rather, I prioritize making the important points about the reductive analysis of grounding easier to see by staying within the relatively simple language of propositional logic. Accordingly, please note that when expressions such as &ldquo;snow is white $\Rightarrow$ snow is white and $2$ is even&rdquo; appear in the discussion below, they are merely proxies for sequents based on the formal language, such as $p \Rightarrow p \land q$.</p>
+            </div>
+
+            <p>So much for notation and language. Next, I want to formalize statements expressing the obtaining of a grounding relation (statements such as &ldquo;such-and-such grounds such-and-such&rdquo;). To prepare for this, it is useful to make the following two distinctions. First, <strong>weak</strong> grounding and <strong>strict</strong> grounding are distinguished (Fine 2012a, 51&ndash;53). Strict grounding corresponds to irreflexive, or &ldquo;non-circular,&rdquo; explanation. For example, snow's being white strictly grounds the proposition that snow is white being true. In this example, the antecedent should feel as though it explains the consequent well. However, snow's being white does not strictly ground snow's being white. In this case, because the antecedent and consequent are the same, it will feel like a circular explanation (and therefore inappropriate as an explanation). It can be said that what is expressed by phrases such as &ldquo;$A$ in virtue of $B$&rdquo; and &ldquo;$A$ because $B$&rdquo; is strict grounding.</p>
+
+            <p>On the other hand, weak grounding is a reflexive relation. Weak grounding is characterized as an inclusion relation between &ldquo;explanatory roles&rdquo; (Fine 2012a, 52). That is, if $A$ weakly grounds $B$, then everything that can be explained without excess or deficiency by the consequent $B$ can also be explained without excess or deficiency by the antecedent $A$. [7] For example, snow's being white weakly grounds the proposition that snow is white being true (everything that can be explained by the proposition that snow is white being true can also ultimately be explained by snow's being white). Also, naturally, because every fact has the same explanatory role as itself, weak grounding satisfies reflexivity. For example, snow's being white weakly grounds snow's being white. Furthermore, strict grounding is a special case of weak grounding. For if $B$ obtains in virtue of $A$'s obtaining ($A$ strictly grounds $B$), then in principle everything that can be explained without excess or deficiency by $B$ should also be explainable without excess or deficiency by $A$ ($A$ weakly grounds $B$).</p>
+            <div class="inline-note">
+                <p><strong>[7]</strong> Here, an explanation &ldquo;without excess or deficiency&rdquo; is an explanation that gives a sufficient reason for the explanandum's obtaining while containing no other superfluous information. For example, $p$ explains $p \lor q$ without excess or deficiency. This is because the explanans $p$ is a sufficient reason why the explanandum $p \lor q$ obtains, and states nothing else extraneous. On the other hand, $p \land r$ does not explain $p \lor q$ without excess or deficiency. This is because, in explaining $p \lor q$, the superfluous information $r$ is included. Also, $p$ does not count as an explanation without excess or deficiency of $p \land q$. This is because, as a reason why $p \land q$ obtains, $p$ alone is insufficient ($q$ is also needed).</p>
+            </div>
+
+            <p>Second, orthogonal to this distinction, <strong>full</strong> grounding and <strong>partial</strong> grounding are distinguished (Fine 2012a, 50). Full grounding corresponds to complete or sufficient explanation. Also, full grounding permits multiple facts to appear in the antecedent. For example, the two facts that this ball is red and that this ball is small fully ground the single fact that this ball is red and small. This is because the two facts in the antecedent are sufficient to explain the fact in the consequent. No further explanans would be needed to explain the consequent fact that this ball is red and small.</p>
+
+            <p>On the other hand, partial grounding is something that is insufficient, but becomes a sufficient explanation&mdash;&mdash;that is, full grounding&mdash;&mdash;when suitably supplemented. In this paper, the antecedent of partial grounding is restricted to a single fact. [8] For example, the fact that this ball is red partially grounds the fact that this ball is red and small. In this case, if the antecedent is further supplemented with the fact that this ball is small, it becomes a full, sufficient explanation.</p>
+            <div class="inline-note">
+                <p><strong>[8]</strong> There are also views that permit multiple facts to appear in the antecedent of partial grounding (Litland 2016). In any case, in this paper, whether the antecedent of partial grounding is singular or plural does not matter at all.</p>
+            </div>
+
+            <p>From the above, we distinguish four kinds of grounding: weak full grounding, weak partial grounding, strict full grounding, and strict partial grounding. Among these, the concept of strict full grounding is important in that various philosophical problems can be captured as the question of what strictly fully grounds what (Correia and Schnieder 2012; Rosen 2010; Schaffer 2009). For example, the epistemological question &ldquo;What is knowledge?&rdquo; can be formulated as &ldquo;What strictly fully grounds an agent's knowing that $A$?&rdquo; (The answer to this would be something like: $A$'s being true, the agent's having the belief that $A$, and $A$'s being justified strictly fully ground the agent's knowing that $A$.) Many other philosophical questions can also be formulated by means of the concept of strict full grounding. In this respect, strict full grounding is useful as a kind of &ldquo;common language&rdquo; when conducting philosophical inquiry.</p>
+
+            <p>However, in what follows, we focus exclusively on weak full grounding. As just stated, strict full grounding is the more useful concept, yet there is a reason for focusing on weak full grounding nonetheless. It is that strict full grounding (and the other two kinds of grounding) can be defined in terms of weak full grounding in the following systematic way (Fine 2012a, 72):</p>
+            <ul>
+                <li>$A$ <strong>weakly partially</strong> grounds $C$ iff there exist some facts $A_1,\ldots,A_n$ such that $A, A_1,\ldots,A_n$ weakly fully ground $C$.</li>
+                <li>$A_1,\ldots,A_n$ <strong>strictly fully</strong> ground $C$ iff $A_1,\ldots,A_n$ weakly fully ground $C$, and for no $A_i$ ($i \in \{1,\ldots,n\}$) does $C$ weakly partially ground $A_i$.</li>
+                <li>$A$ <strong>strictly partially</strong> grounds $C$ iff $A$ weakly partially grounds $C$, and $C$ does not weakly partially ground $A$.</li>
+            </ul>
+            <p>Accordingly, if we obtain a reductive analysis of weak full grounding, we automatically obtain a reductive analysis of strict full grounding (and the other two kinds of grounding). For this reason, below I basically focus only on weak full grounding.</p>
+
+            <p>At last, we are ready to formalize statements expressing weak full grounding. As already stated, full grounding allows multiple antecedents. On the other hand, the consequent is restricted to a single sentence. Therefore, we formalize &ldquo;$A_1,\ldots,A_n$ weakly fully ground $C$&rdquo; as the sequent</p>
+            <div class="formula-container">
+            $$
+            A_1,\ldots,A_n \Rightarrow C \tag{1}
+            $$
+            </div>
+            <p>[9]. Thus, for example, &ldquo;this ball's being red and this ball's being small weakly fully ground this ball's being red and small&rdquo; is represented by</p>
+            <div class="formula-container">
+            $$
+            \text{this ball is red}, \text{this ball is small} \Rightarrow \text{this ball is red and small} \tag{2}
+            $$
+            </div>
+            <div class="inline-note">
+                <p><strong>[9]</strong> Since Fine (2012a, 2012b), in research on the logic of grounding it has been mainstream to formalize weak full grounding with $\leq$. In this paper, however, to make the connection with classical entailment and $\mathbf{FDE}$ entailment easier to see, I use $\Rightarrow$, which is often used as a symbol for entailment.</p>
+            </div>
+
+            <p>However, an arbitrary sequent $A_1,\ldots,A_n \Rightarrow C$ is sometimes an instance of weak full grounding and sometimes not. It is convenient to have a notation to distinguish this. Therefore, by</p>
+            <div class="formula-container">
+            $$
+            \vdash_\mathbf{g} A_1,\ldots, A_n \Rightarrow C \tag{3}
+            $$
+            </div>
+            <p>I represent that $A_1,\ldots,A_n \Rightarrow C$ is an instance of weak full grounding, i.e., that $A_1,\ldots,A_n$ weakly fully ground $C$.</p>
+
+            <p>What we aim for is to find a condition <code>......</code> that fills the following schema:</p>
+            <ul>
+                <li>$\vdash_\mathbf{g} A_1,\ldots,A_n \Rightarrow C$ iff ......</li>
+            </ul>
+
+            <h2 id="sec-classical">3. Classical Entailment</h2>
+            <p>As a first hypothesis, I want to consider the following analysis:</p>
+            <blockquote>
+                <p><strong>(H1)</strong> &emsp; $\vdash_\mathbf{g} A_1,\ldots,A_n \Rightarrow C$ iff $A_1,\ldots,A_n$ entail $C$ in the classical sense.</p>
+            </blockquote>
+            <p>&ldquo;Entailment in the classical sense&rdquo; means that if all antecedents are true under a classical valuation&mdash;&mdash;a bivalent valuation that assigns either truth or falsity to every sentence&mdash;&mdash;then the consequent is also true.</p>
+
+            <p>To say at the outset, this analysis is obviously false. In the context of grounding research, there would seem to be virtually no one who accepts this analysis as correct. Still, seeing which points of this analysis work well and which points go wrong gives us an overview of the problem.</p>
+
+            <p>First, let us confirm the aspect that works well. It is the left-to-right direction of the analysis&mdash;&mdash;that the obtaining of classical entailment is a necessary condition for the obtaining of weak full grounding. It is fair to say that the truth of this direction is relatively widely accepted among grounding researchers. [10] For example, regarding (the weak full grounding version of) the example given at the beginning of this paper,</p>
+            <div class="formula-container" id="eq-snow-true">
+            $$
+            \vdash_\mathbf{g} \text{snow is white} \Rightarrow \text{the proposition that snow is white is true} \tag{4}
+            $$
+            </div>
+            <p>snow's being white should classically entail that the proposition that snow is white is true. For any classical valuation that assigns truth to the sentence &ldquo;snow is white&rdquo; seems to have no choice but to assign truth to the sentence &ldquo;the proposition that snow is white is true&rdquo; as well. For the other examples too, classical entailment holds. These observations confirm the correctness of the left-to-right direction of the (H1) analysis.</p>
+            <div class="inline-note">
+                <p><strong>[10]</strong> The view that the obtaining of classical entailment is a necessary condition for the obtaining of weak full grounding is roughly equivalent to the position called <em>necessitarianism</em>. However, its denial, <em>contingentism</em>, although a minority view, is not without supporters. See McDaniel (2019).</p>
+            </div>
+
+            <p>However, the reverse direction&mdash;&mdash;that the obtaining of classical entailment is a sufficient condition for the obtaining of weak full grounding&mdash;&mdash;is not correct. For example, consider the converse of the previous example, that the proposition that snow is white being true entails that snow is white. This entailment holds. For any classical valuation that makes the sentence &ldquo;the proposition that snow is white is true&rdquo; true has no choice but to assign truth to the sentence &ldquo;snow is white&rdquo; as well. Yet the corresponding weak full grounding, namely</p>
+            <div class="formula-container" id="eq-snow-false">
+            $$
+            \text{the proposition that snow is white is true} \Rightarrow \text{snow is white} \tag{5}
+            $$
+            </div>
+            <p>should be considered not to hold. For it does not seem that everything that can be explained without excess or deficiency by the consequent can also be explained without excess or deficiency by the antecedent. In particular, the antecedent&mdash;&mdash;that the proposition that snow is white is true&mdash;&mdash;is explained by the consequent&mdash;&mdash;that snow is white&mdash;&mdash;but cannot be explained by the antecedent itself without falling into vicious self-explanation. [11] Rather, quite the opposite, one should say that everything that can be explained without excess or deficiency by the antecedent can also be explained without excess or deficiency by the consequent.</p>
+            <div class="inline-note">
+                <p><strong>[11]</strong> Here I assume that self-explanation such as &ldquo;the proposition that snow is white is true because the proposition that snow is white is true&rdquo; is not genuine explanation.</p>
+            </div>
+
+            <p>One can also construct an example with a very similar structure using only logical vocabulary. For example, $p \land q$ classically entails $p$. However, it does not seem that $p \land q$ weakly fully grounds $p$. That is,</p>
+            <div class="formula-container" id="eq-conjunction-false">
+            $$
+            p \land q \Rightarrow p \tag{6}
+            $$
+            </div>
+            <p>is probably not an instance of weak full grounding. For it does not seem that the explanatory role of the consequent ($p$) is subsumed by the explanatory role of the antecedent ($p \land q$)&mdash;&mdash;in other words, that what can be explained without excess or deficiency by $p$ can also be explained without excess or deficiency by $p \land q$. For example, why $p \lor r$ holds can be explained without excess or deficiency by the consequent $p$, but cannot be by the antecedent $p \land q$. The &ldquo;$q$&rdquo; part is superfluous for explanation. On the other hand,</p>
+            <div class="formula-container" id="eq-conjunction-true">
+            $$
+            \vdash_\mathbf{g} p, q \Rightarrow p \land q \tag{7}
+            $$
+            </div>
+            <p>does hold. The explanatory role of $p \land q$ is subsumed by $p$ and $q$.</p>
+
+            <p>Both of the above examples concern the directionality of grounding. Intuitively, in both examples, a principle seems to be at work that what is &ldquo;simpler&rdquo; is not (weakly fully) grounded by what is more &ldquo;complex.&rdquo; That is, for a grounding relation to obtain, a directionality from &ldquo;what is simple to what is complex&rdquo; [12] may be required. On the other hand, entailment is indifferent to such directionality. The above problem is summarized as follows:</p>
+            <blockquote>
+                <p><strong>(Problem of Direction)</strong> If $\vdash_\mathbf{g} A_1,\ldots, A_n \Rightarrow C$, then there must be a certain directionality going from $A_1,\ldots, A_n$ to $C$&mdash;&mdash;a directionality from &ldquo;simple&rdquo; $A_1, \ldots, A_n$ to $C$ that is at least as &ldquo;complex.&rdquo; In particular, a correct analysis of weak full grounding must not recognize <a href="#eq-snow-false">(5)</a> and <a href="#eq-conjunction-false">(6)</a> as instances of weak full grounding.</p>
+            </blockquote>
+            <div class="inline-note">
+                <p><strong>[12]</strong> Here there is an ambiguity regarding what it means for sentence $A$ to be &ldquo;simpler&rdquo; (or more &ldquo;complex&rdquo;) than sentence $B$. For example, if we regard &ldquo;complexity&rdquo; here as mere syntactic complexity, then $A \land A$ and $\lnot\lnot A$ are syntactically more complex than $A$, and therefore, by the criterion of &ldquo;from what is simple to what is complex,&rdquo; $A \land A \Rightarrow A$ and $\lnot\lnot A \Rightarrow A$ should not be recognized as instances of weak full grounding. However, one can also understand &ldquo;complexity&rdquo; differently. For example, one can think that sentences such as $A \land A$ and $\lnot\lnot A$ refer to the exact same entity (proposition or fact) as $A$, and in that sense the &ldquo;complexity&rdquo; of $A \land A$, $\lnot\lnot A$, and $A$ is on the same level. Under such a view, it would be justified to regard $A \land A \Rightarrow A$ and $\lnot\lnot A \Rightarrow A$ as instances of weak full grounding (this point is discussed in detail in Correia 2020). Therefore, for a reductive analysis of weak full grounding, it is necessary to set a more rigorous criterion for what it means for sentence $A$ to be simpler (or more complex) than sentence $B$. And the condition of &ldquo;subject matter containment&rdquo; given in <a href="#sec-subject-matter">Section 4</a> provides precisely such a rigorous criterion. Anticipating the discussion in <a href="#sec-subject-matter">Section 4</a>, according to that criterion, the &ldquo;simplicity&rdquo; of $A \land A$, $\lnot\lnot A$, and $A$ is all equal&mdash;&mdash;using the notation introduced in <a href="#sec-subject-matter">Section 4</a>, $\sigma(A \land A) = \sigma(\lnot\lnot A) = \sigma(A)$. And therefore, $A \land A \Rightarrow A$ and $\lnot\lnot A \Rightarrow A$ are instances of weak full grounding. I thank an anonymous referee for giving me the opportunity to clarify these points.</p>
+            </div>
+
+            <p>There is another kind of counterexample. A mathematical truth such as &ldquo;$2$ is even&rdquo; can be considered to be true under every classical valuation. Then any fact&mdash;&mdash;for example, that Tama has a long tail&mdash;&mdash;classically entails (in a vacuous way) that $2$ is even. However, obviously,</p>
+            <div class="formula-container" id="eq-tama-addition">
+            $$
+            \text{Tama has a long tail} \Rightarrow 2 \text{ is even} \tag{8}
+            $$
+            </div>
+            <p>is not an instance of weak full grounding. This is because the explanatory role of the consequent is not subsumed by the explanatory role of the antecedent. What the consequent can explain are facts about natural numbers, and what the antecedent can explain are facts about Tama. There is no relevance between these two facts&mdash;&mdash;that is, from the perspective of what the sentences are about, the sentence &ldquo;Tama has a long tail&rdquo; and the sentence &ldquo;$2$ is even&rdquo; seem to have nothing in common. As a paired example, the inconsistent claim that a round square cupola exists is false under every classical valuation. Then any fact is (vacuously) classically entailed by a round square cupola existing. Yet obviously,</p>
+            <div class="formula-container" id="eq-square-tama">
+            $$
+            \text{a round square cupola exists} \Rightarrow \text{Tama has a long tail} \tag{9}
+            $$
+            </div>
+            <p>is not an instance of weak full grounding. Again, this is because there is no relevance between the antecedent and the consequent.</p>
+
+            <p>Again, we can construct logical counterparts of this kind of case. Logical truths like $p \lor \lnot p$ are true under every classical valuation, so they are classically entailed by any proposition $q$. However,</p>
+            <div class="formula-container" id="eq-LEM">
+            $$
+            q \Rightarrow p \lor \lnot p \tag{10}
+            $$
+            </div>
+            <p>is not an instance of weak full grounding. This is because there is no relevance between $q$ and $p \lor \lnot p$. Similarly, logical contradictions like $p \land \lnot p$ are false under every classical valuation, so they classically entail any proposition $q$. Yet</p>
+            <div class="formula-container" id="eq-LNC">
+            $$
+            p \land \lnot p \Rightarrow q \tag{11}
+            $$
+            </div>
+            <p>is not an instance of weak full grounding. Again, relevance is the problem.</p>
+
+            <p>All of the above kinds of counterexamples concern the relevance between what grounds and what is grounded. In every case, a principle seems to be at work that when what grounds and what is grounded are completely unrelated, (weak full) grounding does not hold. However, classical entailment is indifferent to such relevance. The above problem is summarized as follows:</p>
+            <blockquote>
+                <p><strong>(Problem of Relevance)</strong> If $\vdash_\mathbf{g} A_1,\ldots, A_n \Rightarrow C$, then there must be relevance between $A_1,\ldots, A_n$ and $C$. In particular, a correct analysis of weak full grounding must not recognize <a href="#eq-tama-addition">(8)</a>, <a href="#eq-square-tama">(9)</a>, <a href="#eq-LEM">(10)</a>, or <a href="#eq-LNC">(11)</a> as instances of weak full grounding.</p>
+            </blockquote>
+
+            <p>From the above, the (H1) analysis does not work. However, two suggestions emerge from the considerations so far. One concerns the fact that for a grounding relation to obtain, the obtaining of classical entailment is necessary but not sufficient. From this, it is naturally suggested that adding another condition to classical entailment might become sufficient for a grounding relation to obtain. That is, we aim for an analysis of the following form:</p>
+            <ul>
+                <li>$\vdash_\mathbf{g} A_1,\ldots,A_n \Rightarrow C$ iff (i) $A_1,\ldots,A_n$ entail $C$ in the classical sense, and (ii) ......</li>
+            </ul>
+            <p>We need only identify what the new condition (ii) is, in addition to the classical entailment condition (i).</p>
+
+            <p>The other suggestion is that this condition (ii) should be a condition capable of solving two problems: the Problem of Direction and the Problem of Relevance. In the next section, as a clue to such a solution, I focus on what is called <strong>subject matter</strong>.</p>
+
+            <h2 id="sec-subject-matter">4. Subject Matter</h2>
+            <p>As a second hypothesis, in this section I examine the following analysis:</p>
+            <blockquote>
+                <p><strong>(H2)</strong> &emsp; $\vdash_\mathbf{g} A_1,\ldots,A_n \Rightarrow C$ iff (i) $A_1,\ldots,A_n$ entail $C$ in the classical sense, and (ii) the subject matter of $A_1,\ldots,A_n$ is contained in the subject matter of $C$.</p>
+            </blockquote>
+            <p>As we will see later, this analysis also still contains an error. In any case, to examine the merits of this analysis, we need to clarify what &ldquo;subject matter&rdquo; and the &ldquo;containment&rdquo; relation between &ldquo;subject matters&rdquo; are like.</p>
+
+            <h3 id="subsec-theory-of-sm">4.1. Theory of Subject Matter</h3>
+            <p>In general, sentences and propositions are about something. Each sentence or proposition has its own subject matter or topic. For example, the sentence &ldquo;snow is white&rdquo; is about snow. The sentence &ldquo;you are sad&rdquo; has you as its subject matter. The topic of the sentence &ldquo;that action of mine was wrong&rdquo; is me. Such phenomena are actively studied under terms such as <strong>aboutness</strong>, <strong>subject-matter</strong>, and <strong>topic</strong>. [13]</p>
+            <div class="inline-note">
+                <p><strong>[13]</strong> Yablo (2014), Fine (2017b), Hawke (2018), Berto (2022), Hawke et al. (2024), etc.</p>
+            </div>
+
+            <p>Formally, a subject matter is something assigned to an arbitrary sentence. In this paper, I write the subject matter of sentence $A$ as $\sigma(A)$. There are various opinions as to what kind of entity a subject matter is, [14] and this paper does not aim to settle that. As a provisional understanding, this paper regards whatever $A$ is intuitively about, when a sentence $A$ is given, as the subject matter of $A$. As to what kind of thing it is ontologically, this paper is almost neutral. [15] On the other hand, fortunately, there is a convergence of opinion on what formal properties subject matters should have. [16] In the remainder of this subsection, I introduce what those formal properties are. The arguments of this paper depend only on the formal properties of subject matters introduced below.</p>
+            <div class="inline-note">
+                <p><strong>[14]</strong> See Hawke (2018).</p>
+                <p><strong>[15]</strong> Not <em>completely</em> neutral, however. This is because in this paper I ultimately analyze the grounding relation reductively by means of subject matter (and $\mathbf{FDE}$ entailment), and under a certain position, this analysis is incompatible with a certain view about subject matter. That &ldquo;certain position&rdquo; is the position that analyzes truthmakers by means of grounding as follows:<br>
+                <strong>($\flat$)</strong> $a$ makes $A$ true iff $a$'s existing strictly fully grounds $A$'s being true.<br>
+                (As this kind of position, despite differences in detailed formulation, one can cite Cameron 2018, Correia 2014b, Griffith 2014, etc.) And the &ldquo;certain view about subject matter&rdquo; is the view that:<br>
+                <strong>($\natural$)</strong> $a$ is the subject matter of $A$ iff $a$ is the mereological sum of all things that make $A$ true (Fine 2016, 2017b).<br>
+                Position ($\flat$) reduces truthmakers to grounding, and view ($\natural$) reduces subject matter to truthmakers. Combining these with my position, which analyzes grounding by means of subject matter, falls into circularity (grounding is analyzed by subject matter, subject matter is analyzed by truthmakers, and truthmakers are analyzed by grounding). Thus, if position ($\flat$) is correct, the analysis of grounding I propose is incompatible with view ($\natural$) about subject matter. I thank an anonymous referee for making me aware of this point.</p>
+                <p><strong>[16]</strong> The formal properties that subject matters have are summarized, for example, in Berto (2022, ch. 2.2).</p>
+            </div>
+
+            <p>Below, I briefly state four main formal features of subject matters. The first is that a mereological ordering relation $\leq$ is defined between subject matters. Intuitively, this order $\leq$ can be understood as a part-whole or <strong>containment</strong> relation between subject matters. That is, $\sigma(A) \leq \sigma(B)$ represents that the subject matter of $A$ is contained in the subject matter of $B$. For example, titanium is a kind of metal. Given this, a statement about titanium can also be said to be a statement about metal. That is, the subject matter of the former kind of statement is contained in the subject matter of the latter kind of statement. Using the notation above, we can write:</p>
+            <div class="formula-container">
+            $$
+            \sigma(\text{titanium is sturdy}) \leq \sigma(\text{metal is sturdy}) \tag{12}
+            $$
+            </div>
+
+            <p>It is natural to assume that the containment relation between subject matters satisfies (i) reflexivity, (ii) antisymmetry, and (iii) transitivity. (i) $a \leq a$, i.e., every proposition's subject matter contains itself. (ii) If $a \leq b$ and $b \leq a$, then $a = b$, i.e., if two propositions' subject matters mutually contain each other, then they are identical. (iii) If $a \leq b$ and $b \leq c$, then $a \leq c$, i.e., if one subject matter is contained in another, and that subject matter is contained in yet another, then the first subject matter is contained in the third. On the other hand, it is not guaranteed that a containment relation holds between any two arbitrary subject matters. For example, one should say that no containment relation holds between the subject matter of the statement that Tama has a long tail and the subject matter of the statement that $2$ is even. (In summary, the containment relation is a partial order, not a total order.) In addition, with respect to the containment relation $\leq$ on subject matters, I assume that any set of subject matters $X$ has a least upper bound $a$. That is, for any set of subject matters $X$, there exists an $a$ satisfying the two conditions: (1) for any $x \in X$, $x \leq a$, and (2) if there exists some $y$ such that for any $x \in X$, $x \leq y$, then $a \leq y$. (In summary, letting $S$ be the set of all subject matters, $\langle S, \leq \rangle$ forms an upper semilattice.)</p>
+
+            <p>The second important point is that a kind of mereological sum operation can be defined between subject matters. For example, the subject matter of the statement &ldquo;titanium is sturdy, and iron is also sturdy&rdquo; is titanium and iron. This subject matter can be regarded as the mereological sum of the subject matter of &ldquo;titanium is sturdy&rdquo; (titanium) and the subject matter of &ldquo;iron is sturdy&rdquo; (iron). I represent this operation with $+$. [17] $+$ satisfies (i) idempotence, (ii) commutativity, and (iii) associativity. That is, (i) $a + a = a$, (ii) $a + b = b + a$, and (iii) $(a + b) + c = a + (b + c)$. Furthermore, $\leq$ and $+$ interact as follows:</p>
+            <ul>
+                <li>$a \leq a + b$</li>
+                <li>$b \leq a + b$</li>
+                <li>If $a \leq c$ and $b \leq c$, then $a + b \leq c$.</li>
+            </ul>
+            <div class="inline-note">
+                <p><strong>[17]</strong> Formally, the mereological sum of subject matters can be defined from the containment relation between subject matters. That is, the sum $a + b$ of subject matters $a$ and $b$ can be defined as the least upper bound of $a$ and $b$ with respect to $\leq$. Conversely, taking $+$ as a primitive concept, $\leq$ can also be defined as $a \leq b := a + b = b$. For example, Berto (2022) takes this approach.</p>
+            </div>
+
+            <p>The third important point is that the sum operation $+$ has a close relation to truth functions. Indeed, as the example just given shows, it is natural to think of the subject matter of a conjunction as the sum of the subject matters of its conjuncts. That is, the subject matter of $A \land B$ is taken to be the sum of the subject matter of $A$ and the subject matter of $B$. Furthermore, the same consideration seems to apply to disjunction. That is, the subject matter of a disjunction is the sum of the subject matters of its disjuncts. For example, it makes sense to take the subject matter of the sentence &ldquo;titanium is sturdy, or iron is sturdy&rdquo; to be titanium and iron, just as in the case of conjunction. That is, the following principle holds (Berto 2022, 32):</p>
+            <ul>
+                <li>Junction Transparency: $\sigma(A \land B) = \sigma(A \lor B) = \sigma(A) + \sigma(B)$</li>
+            </ul>
+            <p>Furthermore, listing multiple sentences in the antecedent of a sequent can be understood intuitively as connecting them with conjunction. Thus, extending $\sigma$ (which is a mapping from a single sentence to its subject matter) to allow it to assign a subject matter to finite sets of sentences as well, I define $\sigma(A_1,\ldots,A_n) := \sigma(A_1) + \cdots + \sigma(A_n)$.</p>
+
+            <p>The truth-functional operation of negation is neutral with respect to subject matter. For example, the claim &ldquo;Tama has a long tail&rdquo; and the claim &ldquo;Tama does not have a long tail&rdquo; are both equally about Tama. The two differ in that one says something positive about Tama and the other says something negative, not in their subject matter. That is, the subject matter of a statement of the form $\lnot A$ is completely identical to the subject matter of a statement of the form $A$. Summarized in the form of a principle, it is as follows (Berto 2022, 32):</p>
+            <ul>
+                <li>Negation Transparency: $\sigma(\lnot A) = \sigma(A)$</li>
+            </ul>
+            <p>From Junction Transparency and Negation Transparency, it also follows that the subject matter of a sentence is determined from the subject matters of the propositional variables that compose it.</p>
+
+            <p>The fourth important point concerns the subject matter of propositional variables $p, q, \ldots$. In this paper, the assignment of subject matters to propositional variables is assumed to satisfy the following condition:</p>
+            <ul>
+                <li>Independence of Subject Matters for Propositional Variables: For any propositional variables $p, q$, $\sigma(p) \not\leq \sigma(q)$ and $\sigma(q) \not\leq \sigma(p)$.</li>
+            </ul>
+            <p>In short, this condition states that for any two propositional variables $p, q$, their subject matters $\sigma(p)$ and $\sigma(q)$ are mutually independent&mdash;&mdash;that is, neither is a part of the other. [18] In this paper, I impose only this condition on the subject matters of propositional variables. As long as this condition is satisfied, any subject matter may be assigned to any propositional variable.</p>
+            <div class="inline-note">
+                <p><strong>[18]</strong> A widely accepted identity criterion for subject matters holds that the subject matters of two given sentences are identical if and only if the sets of propositional variables appearing in those sentences are identical. Under this criterion, for example, the subject matters of $p \land q$ and $q \lor p$ are identical, whereas the subject matters of $p \land q$ and $p \lor r$ are different. This identity criterion is called Parry's Condition in Randriamahazaka (2022), after its proponent Parry (1989). The condition of &ldquo;Independence of Subject Matters for Propositional Variables&rdquo; above follows from this Parry's Condition. Proof: I show only that $\sigma(p) \not\leq \sigma(q)$ for any propositional variables $p, q$; the same argument applies to the other part, $\sigma(q) \not\leq \sigma(p)$. Since $\{q\} \neq \{p, q\}$, by Parry's Condition, $\sigma(q) \neq \sigma(p \land q)$. By Junction Transparency, $\sigma(q) \neq \sigma(p) + \sigma(q)$. By a basic property of semilattices (see also Note 17), $\sigma(p) \not\leq \sigma(q)$. (Q.E.D.)</p>
+            </div>
+
+            <h3 id="subsec-solving-direction-relevance">4.2. Solution to the Problem of Direction and the Problem of Relevance</h3>
+            <p>So much for the formal features of subject matters. Given these features, the analysis (H2) stated at the beginning of this section should appear relatively promising. For, as we will see below, (H2) can solve both the Problem of Direction and the Problem of Relevance at once.</p>
+
+            <p>First, it is clear that the Problem of Relevance is solved by (H2). The logical examples of the Problem of Relevance were that the following sequents, although instances of classical entailment, are not instances of weak full grounding:</p>
+            <div class="formula-container">
+            $$
+            \begin{align}
+            q \Rightarrow p \lor \lnot p \tag{10} \\
+            p \land \lnot p \Rightarrow q \tag{11}
+            \end{align}
+            $$
+            </div>
+            <p>For both, (H2) can make the right prediction. For the first, since $\sigma(p \lor \lnot p) = \sigma(p) + \sigma(\lnot p) = \sigma(p) + \sigma(p) = \sigma(p)$, by Independence of Subject Matters for Propositional Variables, $\sigma(q) \not\leq \sigma(p \lor \lnot p)$. Similarly, for the second, since $\sigma(p \land \lnot p) = \sigma(p)$, again by Independence of Subject Matters for Propositional Variables, $\sigma(p \land \lnot p) \not\leq \sigma(q)$. Therefore, in (H2), the weak full grounding relation does not hold in either case.</p>
+
+            <p>The above formal argument should also accord with our intuitions. This becomes clear when we consider the following non-logical examples. Corresponding to <a href="#eq-LEM">(10)</a> was:</p>
+            <div class="formula-container">
+            $$
+            \text{Tama has a long tail} \Rightarrow 2 \text{ is even} \tag{8}
+            $$
+            </div>
+            <p>According to (H2), the fact that this is not an instance of weak full grounding is explained in the same way as <a href="#eq-LEM">(10)</a>, as follows. First, it is natural to think that the subject matter of the antecedent, $\sigma(\text{Tama has a long tail})$, is computed from elements such as Tama and tail. On the other hand, it is natural to think that the subject matter of the consequent, $\sigma(2 \text{ is even})$, is computed from elements such as $2$ and evenness. And the components of the two seem to share nothing. Therefore, the subject matter of the antecedent is not contained in the subject matter of the consequent.</p>
+
+            <p>Similarly,</p>
+            <div class="formula-container">
+            $$
+            \text{a round square cupola exists} \Rightarrow \text{Tama has a long tail} \tag{9}
+            $$
+            </div>
+            <p>is explained as not being an instance of weak full grounding in the same way as <a href="#eq-LNC">(11)</a>. The subject matter of the antecedent would be something concerning roundness, squareness, and cupolas. The subject matter of the consequent would be something concerning Tama and tail. Then there seem to be no common elements between the two subject matters, and therefore the subject matter containment relation does not hold.</p>
+
+            <p>Next, the Problem of Direction is also solved by (H2). The logical example of the Problem of Direction was that the sequent</p>
+            <div class="formula-container">
+            $$
+            p \land q \Rightarrow p \tag{6}
+            $$
+            </div>
+            <p>does not necessarily become an instance of weak full grounding. This is naturally explained by (H2) as follows. The subject matter of the antecedent, $\sigma(p \land q)$, is $\sigma(p \land q) = \sigma(p) + \sigma(q)$, which of course is not smaller than the subject matter of the consequent, $\sigma(p)$. That is, the subject matter of the antecedent is not contained in the subject matter of the consequent, and therefore, in (H2), we can rightly say that the antecedent does not weakly fully ground the consequent.</p>
+
+            <p>Again, the same explanation applies to the corresponding non-logical case. Corresponding to <a href="#eq-conjunction-false">(6)</a> was:</p>
+            <div class="formula-container">
+            $$
+            \text{the proposition that snow is white is true} \Rightarrow \text{snow is white} \tag{5}
+            $$
+            </div>
+            <p>The subject matter of the antecedent, $\sigma(\text{the proposition that snow is white is true})$, would contain something concerning proposition and truth in addition to snow and whiteness. On the other hand, the subject matter of the consequent, $\sigma(\text{snow is white})$, should contain only something concerning snow and whiteness. Therefore, it is natural to think that $\sigma(\text{the proposition that snow is white is true}) \leq \sigma(\text{snow is white})$ does not hold. Thus, in (H2), <a href="#eq-snow-false">(5)</a> can be appropriately judged not to be an instance of weak full grounding.</p>
+
+            <h3 id="sec-incomplete">4.3. The Problem of Incomplete Grounding</h3>
+            <p>In the ways shown above, (H2) can solve both the Problem of Direction and the Problem of Relevance in a very natural and intuitive way. In this respect, (H2) is a major step forward from (H1).</p>
+
+            <p>However, as an analysis of grounding, a problem still remains for (H2). For example, consider the following sequent:</p>
+            <div class="formula-container" id="eq-IVLEM">
+            $$
+            \text{Tama has a long tail} \Rightarrow \text{Tama has a long tail and } 2 \text{ is even} \tag{13}
+            $$
+            </div>
+            <p>Can this be called an instance of weak full grounding? Obviously not. For it is unthinkable that everything that can be explained without excess or deficiency by the consequent &ldquo;Tama has a long tail and $2$ is even&rdquo; can also be explained without excess or deficiency by the antecedent &ldquo;Tama has a long tail.&rdquo; In particular, what is explained by $2$'s being even (something about natural numbers) cannot be explained solely by knowledge about Tama. Rather, even if this is partial grounding, it does not seem to be full grounding. Correctly, it should be:</p>
+            <div class="formula-container">
+            $$
+            \vdash_\mathbf{g} \text{Tama has a long tail}, 2 \text{ is even} \Rightarrow \text{Tama has a long tail and } 2 \text{ is even} \tag{14}
+            $$
+            </div>
+
+            <p>An example of the exact same kind using only logical vocabulary can also be constructed:</p>
+            <div class="formula-container" id="eq-VLEM">
+            $$
+            q \Rightarrow q \land (p \lor \lnot p) \tag{15}
+            $$
+            </div>
+            <p>Again, even if this is partial grounding, it does not seem to be full grounding. Correctly, it should be:</p>
+            <div class="formula-container">
+            $$
+            \vdash_\mathbf{g} q, p \lor \lnot p \Rightarrow q \land (p \lor \lnot p) \tag{16}
+            $$
+            </div>
+
+            <p>However, contrary to our intuition, (H2) predicts that <a href="#eq-IVLEM">(13)</a> and <a href="#eq-VLEM">(15)</a> are instances of weak full grounding. For <a href="#eq-IVLEM">(13)</a>, first, under classical valuations, it is natural to always assign truth to mathematical truths like &ldquo;$2$ is even.&rdquo; Then, under any valuation where &ldquo;Tama has a long tail&rdquo; is true, &ldquo;Tama has a long tail and $2$ is even&rdquo; is also true. That is, the antecedent of <a href="#eq-IVLEM">(13)</a> entails the consequent in the classical sense. And according to Junction Transparency, $\sigma(\text{Tama has a long tail and } 2 \text{ is even}) = \sigma(\text{Tama has a long tail}) + \sigma(2 \text{ is even})$, so $\sigma(\text{Tama has a long tail}) \leq \sigma(\text{Tama has a long tail and } 2 \text{ is even})$. That is, the subject matter of the antecedent is contained in the subject matter of the consequent. Therefore, since conditions (i) and (ii) are satisfied, according to (H2), <a href="#eq-IVLEM">(13)</a> becomes an instance of weak full grounding.</p>
+
+            <p>For <a href="#eq-VLEM">(15)</a> as well, almost the same argument applies, as follows. First, since $p \lor \lnot p$ is always true under classical valuations, if $q$ is true then $q \land (p \lor \lnot p)$ is also true. Next, since $\sigma(q \land (p \lor \lnot p)) = \sigma(q) + \sigma(p \lor \lnot p)$, we have $\sigma(q) \leq \sigma(q \land (p \lor \lnot p))$. Therefore, according to (H2), <a href="#eq-VLEM">(15)</a> becomes an instance of weak full grounding.</p>
+
+            <p>Furthermore, as an example paired with <a href="#eq-IVLEM">(13)</a>, consider the following sequent:</p>
+            <div class="formula-container" id="eq-IVLNC">
+            $$
+            \text{a round square cupola exists} \Rightarrow \text{a round square cupola exists and Tama has a long tail} \tag{17}
+            $$
+            </div>
+            <p>This too should not be called an instance of weak full grounding. For again, it seems to be merely partial grounding rather than full grounding. Correctly, it should be:</p>
+            <div class="formula-container">
+            $$
+            \vdash_\mathbf{g} \text{a round square cupola exists}, \text{Tama has a long tail} \Rightarrow \text{a round square cupola exists and Tama has a long tail} \tag{18}
+            $$
+            </div>
+
+            <p>As before, an example of the exact same kind using only logical vocabulary can also be constructed:</p>
+            <div class="formula-container" id="eq-VLNC">
+            $$
+            p \land \lnot p \Rightarrow (p \land \lnot p) \land q \tag{19}
+            $$
+            </div>
+            <p>Again, this seems to be merely partial grounding rather than full grounding. Correctly, it should be:</p>
+            <div class="formula-container">
+            $$
+            \vdash_\mathbf{g} p \land \lnot p, q \Rightarrow (p \land \lnot p) \land q \tag{20}
+            $$
+            </div>
+
+            <p>However, (H2) again predicts <a href="#eq-IVLNC">(17)</a> and <a href="#eq-VLNC">(19)</a> as instances of weak full grounding. For <a href="#eq-IVLNC">(17)</a>, first, under classical valuations, it is natural to always assign falsity to inconsistent sentences like &ldquo;a round square cupola exists.&rdquo; Thus, there is no valuation that makes &ldquo;a round square cupola exists&rdquo; true, so the antecedent of <a href="#eq-IVLNC">(17)</a> vacuously entails the consequent in the classical sense. And according to Junction Transparency, $\sigma(\text{a round square cupola exists and Tama has a long tail}) = \sigma(\text{a round square cupola exists}) + \sigma(\text{Tama has a long tail})$, so $\sigma(\text{a round square cupola exists}) \leq \sigma(\text{a round square cupola exists and Tama has a long tail})$. That is, the subject matter of the antecedent of <a href="#eq-IVLNC">(17)</a> is contained in the subject matter of the consequent. Therefore, since conditions (i) and (ii) are satisfied, according to (H2), <a href="#eq-IVLNC">(17)</a> becomes an instance of weak full grounding.</p>
+
+            <p>For <a href="#eq-VLNC">(19)</a> as well, almost the same argument applies, as follows. First, since $p \land \lnot p$ cannot be true under classical valuations, classical entailment holds vacuously. Next, since $\sigma((p \land \lnot p) \land q) = \sigma(p \land \lnot p) + \sigma(q)$, we have $\sigma(p \land \lnot p) \leq \sigma((p \land \lnot p) \land q)$. Therefore, following (H2), <a href="#eq-VLNC">(19)</a> becomes an instance of weak full grounding.</p>
+
+            <p>In all of the problematic cases above, the problem is that the antecedent is insufficient to be a full ground. Furthermore, this stems from necessary truths or contradictions being included in the antecedent or consequent. When a contradiction is included in the antecedent or a necessary truth in the consequent, classical entailment holds vacuously overall, and it is also easy to adjust the content of the antecedent or consequent so that subject matter containment holds; as a result, (H2) ends up regarding sequents that should not count as full grounding as instances of full grounding. This problem is summarized as follows:</p>
+            <blockquote>
+                <p><strong>(Problem of Incomplete Grounding)</strong> If $\vdash_\mathbf{g} A_1,\ldots,A_n \Rightarrow C$, then even if $A_1,\ldots,A_n, C$ contain necessary truths or contradictions, everything that can be explained without excess or deficiency by $C$ must also be explainable by $A_1,\ldots,A_n$. In particular, a correct analysis of weak full grounding must not recognize any of <a href="#eq-IVLEM">(13)</a>, <a href="#eq-VLEM">(15)</a>, <a href="#eq-IVLNC">(17)</a>, or <a href="#eq-VLNC">(19)</a> as instances of weak full grounding.</p>
+            </blockquote>
+
+            <p>Because (H2) consists of two conditions, (i) classical entailment and (ii) subject matter containment, the cause of the Problem of Incomplete Grounding lies in either one of these two conditions, or in a missing third condition. Accordingly, to deal with this problem, there are three approaches:</p>
+            <ol type="i">
+                <li>
+                    If we revise classical entailment, roughly speaking, we can proceed as follows. The Problem of Incomplete Grounding arose because entailment held vacuously. Therefore, we should use in its place a logic weaker than classical logic that does not permit such vacuous entailments to hold. Furthermore, the Problem of Incomplete Grounding is caused in particular by the existence of sentences that are true under every valuation (&ldquo;$2$ is even&rdquo; and $p \lor \lnot p$) and sentences that are false under every valuation (&ldquo;a round square cupola exists&rdquo; and $p \land \lnot p$). And the existence of such sentences is brought about by the two assumptions:
+                    <ul>
+                        <li>Exhaustivity: every sentence is either true or false.</li>
+                        <li>Exclusivity: no sentence is both true and false.</li>
+                    </ul>
+                    Therefore, the replacement logic should be a logic that differs from classical logic only in not making these assumptions. One such logic is $\mathbf{FDE}$ (First-Degree Entailment). [19]
+                </li>
+                <li>
+                    If we revise subject matter containment, roughly speaking, we can proceed as follows. The Problem of Incomplete Grounding stemmed from the fact that even though a given sequent (e.g., $q \Rightarrow q \land (p \lor \lnot p)$) is merely partial grounding, the subject matter containment relation still holds ($\sigma(q) \leq \sigma(q \land (p \lor \lnot p))$). More fundamentally, this happens because subject matter containment is merely a part-whole relation. That is, the overly loose constraint that the subject matter of the grounding side need only be smaller than (or the same size as) the subject matter of the grounded side is the root problem. Therefore, we should revise subject matter containment to a more fine-grained relation.
+                </li>
+                <li>
+                    One can also consider the approach of adding a new third condition. Or, as a more radical revision, there is the approach of scrapping the entailment and subject matter containment conditions altogether and giving a completely new analysis.
+                </li>
+            </ol>
+            <div class="inline-note">
+                <p><strong>[19]</strong> For an overview of $\mathbf{FDE}$, see Priest (2008), Omori and Wansing (2017), Onishi (2021), etc.</p>
+            </div>
+
+            <p>To state the conclusion first, I think the first option&mdash;&mdash;using a weaker logic in place of classical logic&mdash;&mdash;is the most desirable. This is because the second option&mdash;&mdash;revising subject matter containment to a more fine-grained relation&mdash;&mdash;although certainly a natural idea, cannot hold under certain premises we should accept, and the third option&mdash;&mdash;adding a new condition or replacing the analysis with a completely new one&mdash;&mdash;turns out to be unlikely upon closer examination of the Problem of Incomplete Grounding. In the next section, I examine and defend the first option in <a href="#subsec-fde">Section 5.1</a> and <a href="#subsec-solving-the-imcomplete-grounding">Section 5.2</a>, and then argue in detail in <a href="#subsec-revising-sm-containment">Section 5.3</a> and <a href="#subsec-third-condition">Section 5.4</a> that the second and third options have little prospect.</p>
+
+            <h2 id="sec-fde">5. $\mathbf{FDE}$</h2>
+            <p>The third hypothesis is the following:</p>
+            <blockquote>
+                <p><strong>(H3)</strong> &emsp; $\vdash_\mathbf{g} A_1,\ldots,A_n \Rightarrow C$ iff (i) $A_1,\ldots,A_n$ entail $C$ in the sense of $\mathbf{FDE}$, and (ii) $\sigma(A_1,\ldots,A_n) \leq \sigma(C)$.</p>
+            </blockquote>
+            <p>I put this forward as the best analysis at the present stage. (H3) is obtained by replacing classical logic in the (H2) analysis with $\mathbf{FDE}$. By doing so, the Problem of Incomplete Grounding seen at the end of the previous section is solved. However, to confirm that (H3) is a good analysis, we must naturally first explain what kind of logic $\mathbf{FDE}$ is.</p>
+
+            <h3 id="subsec-fde">5.1. Overview of $\mathbf{FDE}$</h3>
+            <p>In $\mathbf{FDE}$, unlike classical logic, there are four ways truth values can be assigned. In classical logic, the value assigned to a sentence is only one of truth or falsity, and one of the two is always assigned (exclusivity and exhaustivity). On the other hand, in $\mathbf{FDE}$, these assumptions are dropped. That is, the possibility that both truth and falsity are assigned and the possibility that neither truth nor falsity is assigned newly arise. To implement this, we can regard a truth-value assignment not as a function from sentences to truth values, but as a <em>relation</em> between sentences and truth values. [20] Namely, letting $\mathbf{1}$ be truth, $\mathbf{0}$ be falsity, and $\rho$ be the truth-value assignment relation, $A\rho\mathbf{1}$ represents that $A$ is true, and $A\rho\mathbf{0}$ represents that $A$ is false. Because $\rho$ is a relation rather than a function, it is permitted to relate multiple truth values to $A$, or to relate no truth value to $A$ at all. Accordingly, there are four ways truth values can be assigned: (a) only $\mathbf{1}$ is assigned (true only), (b) only $\mathbf{0}$ is assigned (false only), (c) both $\mathbf{1}$ and $\mathbf{0}$ are assigned (both true and false), and (d) neither $\mathbf{1}$ nor $\mathbf{0}$ is assigned (neither true nor false).</p>
+            <div class="inline-note">
+                <p><strong>[20]</strong> See Dunn (1976).</p>
+            </div>
+
+            <p>A valuation $\rho$ first assigns truth values to propositional variables in any one of the four ways above. Then, for complex sentences, it assigns truth values recursively according to the following rules:</p>
+            <ul>
+                <li>$\lnot A$ is true ($\lnot A \rho \mathbf{1}$) iff $A$ is false ($A \rho \mathbf{0}$).</li>
+                <li>$\lnot A$ is false ($\lnot A \rho \mathbf{0}$) iff $A$ is true ($A \rho \mathbf{1}$).</li>
+                <li>$A \land B$ is true ($A \land B \rho \mathbf{1}$) iff $A$ is true ($A \rho \mathbf{1}$) and $B$ is true ($B \rho \mathbf{1}$).</li>
+                <li>$A \land B$ is false ($A \land B \rho \mathbf{0}$) iff $A$ is false ($A \rho \mathbf{0}$) or $B$ is false ($B \rho \mathbf{0}$).</li>
+                <li>$A \lor B$ is true ($A \lor B \rho \mathbf{1}$) iff $A$ is true ($A \rho \mathbf{1}$) or $B$ is true ($B \rho \mathbf{1}$).</li>
+                <li>$A \lor B$ is false ($A \lor B \rho \mathbf{0}$) iff $A$ is false ($A \rho \mathbf{0}$) and $B$ is false ($B \rho \mathbf{0}$).</li>
+            </ul>
+
+            <p>In $\mathbf{FDE}$ too, just as in classical logic, entailment is defined as a truth-preserving relation. That is, it is the relation that if the antecedents are true, then the consequent is necessarily true. However, in $\mathbf{FDE}$, there are two ways for a proposition to be true: &ldquo;true only&rdquo; and &ldquo;both true and false.&rdquo; Therefore, entailment in $\mathbf{FDE}$ is defined as follows:</p>
+            <ul>
+                <li>$A_1,\ldots, A_n$ entail $C$ in the sense of $\mathbf{FDE}$ iff if every $A_i$ ($i \in \{1,\ldots,n\}$) is at least true ($A_i\rho\mathbf{1}$), then $C$ is also at least true ($C\rho\mathbf{1}$).</li>
+            </ul>
+            <p>So much for $\mathbf{FDE}$. Below, I confirm that the analysis (H3) solves the Problem of Incomplete Grounding.</p>
+
+            <h3 id="subsec-solving-the-imcomplete-grounding">5.2. Solution to the Problem of Incomplete Grounding</h3>
+            <p>One instance of the Problem of Incomplete Grounding was:</p>
+            <div class="formula-container">
+            $$
+            \text{Tama has a long tail} \Rightarrow \text{Tama has a long tail and } 2 \text{ is even} \tag{13}
+            $$
+            </div>
+            <p>The reason this was bad for (H2) was that <a href="#eq-IVLEM">(13)</a> is an instance of classical entailment. However, <a href="#eq-IVLEM">(13)</a> can be regarded as not being an instance of $\mathbf{FDE}$ entailment. For example, take a valuation in which &ldquo;Tama has a long tail&rdquo; is true but not false, and &ldquo;$2$ is even&rdquo; is neither true nor false. [21] Then &ldquo;Tama has a long tail and $2$ is even&rdquo; becomes neither true nor false, so under this valuation, in the inference of the form <a href="#eq-IVLEM">(13)</a>, the antecedent is true (true only) but the consequent is not true (neither true nor false). That is, according to (H3), <a href="#eq-IVLEM">(13)</a> satisfies (ii) but not (i), and therefore does not become an instance of weak full grounding.</p>
+            <div class="inline-note">
+                <p><strong>[21]</strong> Here I am considering a valuation in which the sentence &ldquo;$2$ is even&rdquo; is neither true nor false. However, a doubt may arise that mathematical truths such as &ldquo;$2$ is even&rdquo; are necessarily true, and therefore a valuation that does not make them true makes no sense. There are several ways to dispel this doubt, and here I take up Nuel D. Belnap's &ldquo;epistemic&rdquo; interpretation of $\mathbf{FDE}$ valuations (Belnap 2019). Belnap envisions a certain kind of information-processing system and considers that system reasoning according to $\mathbf{FDE}$. The system reasons based on information input from external information sources. And a sentence $A$ having the truth value $\mathbf{1}$ is interpreted not as $A$ actually being the case, but as the information &ldquo;$A$ is true&rdquo; having been input into the system. Similarly, a sentence $A$ having the truth value $\mathbf{0}$ is interpreted as the information &ldquo;$A$ is false&rdquo; having been input into the system. Here, truth values are interpreted not as features possessed by the world, but as representing internal states of the information-processing system&mdash;&mdash;in other words, not ontologically, but epistemically (Belnap 2019, 46&ndash;47). Following this interpretation, a natural understanding is obtained even for &ldquo;$2$ is even&rdquo; being neither true nor false. That is, &ldquo;$2$ is even&rdquo; being neither true nor false means that neither the information that the sentence is true nor the information that it is false has been input into the system. If the system merely reasons based on given information and has no prior knowledge (and therefore no mathematical knowledge), there is nothing strange at all in understanding &ldquo;$2$ is even&rdquo; being neither true nor false in this way.<br><br>
+                Note, however, that those who adopt this epistemic interpretation must think that epistemic factors are also involved in the obtaining of grounding relations. This is because the analysis (H3) reduces the grounding relation to $\mathbf{FDE}$ entailment (and subject matter containment). This seems to stand in tension with the standard understanding of grounding, according to which grounding relations are independent of our cognition and representation. Resolving this tension can be said to be a task to be tackled when further developing the reductive analysis proposed in this paper.<br><br>
+                I thank an anonymous referee for giving me the opportunity to clarify these points.</p>
+            </div>
+
+            <p>The logical counterpart of this was:</p>
+            <div class="formula-container">
+            $$
+            q \Rightarrow q \land (p \lor \lnot p) \tag{15}
+            $$
+            </div>
+            <p>Here too the problem was that it is an instance of classical entailment, but we can show as follows that it is not an instance of $\mathbf{FDE}$ entailment. For example, take a valuation $\rho$ such that neither $p\rho\mathbf{1}$ nor $p\rho\mathbf{0}$, and $q\rho\mathbf{1}$ but not $q\rho\mathbf{0}$. Then, since neither $\lnot p\rho\mathbf{1}$ nor $p\rho\mathbf{1}$, we do not have $p \lor \lnot p \rho \mathbf{1}$. Similarly, since neither $\lnot p\rho\mathbf{0}$ nor $p\rho\mathbf{0}$, we do not have $p \lor \lnot p \rho \mathbf{0}$. Hence, neither $q \land (p \lor \lnot p) \rho \mathbf{1}$ nor $q \land (p \lor \lnot p) \rho \mathbf{0}$. That is, under this valuation, in the sequent of the form <a href="#eq-VLEM">(15)</a>, the antecedent is true (true only) but the consequent is not true (neither true nor false).</p>
+
+            <p>Another problem with classical valuations was:</p>
+            <div class="formula-container">
+            $$
+            \text{a round square cupola exists} \Rightarrow \text{a round square cupola exists and Tama has a long tail} \tag{17}
+            $$
+            </div>
+            <p>However, again, <a href="#eq-IVLNC">(17)</a> can be regarded as not being an instance of $\mathbf{FDE}$ entailment. For example, take a valuation in which &ldquo;a round square cupola exists&rdquo; is both true and false, [22] and furthermore &ldquo;Tama has a long tail&rdquo; is false but not true. At this time, &ldquo;a round square cupola exists and Tama has a long tail&rdquo; is false (false only). Under this valuation, in <a href="#eq-IVLNC">(17)</a>, the antecedent is true (both true and false) but the consequent is false (false only). Therefore, according to (H3), <a href="#eq-IVLNC">(17)</a> satisfies (ii) but not (i), and thus does not become an instance of weak full grounding.</p>
+            <div class="inline-note">
+                <p><strong>[22]</strong> As in Note 21, if we envision a Belnapian information-processing system, we can think of &ldquo;a round square cupola exists&rdquo; as both true and false without any problem. We need only imagine a situation in which someone inputting information into the system mistakenly input both the information that &ldquo;a round square cupola exists&rdquo; is true and the information that &ldquo;a round square cupola exists&rdquo; is false.</p>
+            </div>
+
+            <p>The logical counterpart of this was:</p>
+            <div class="formula-container">
+            $$
+            p \land \lnot p \Rightarrow (p \land \lnot p) \land q \tag{19}
+            $$
+            </div>
+            <p>Here too, we can show as follows that it is not an instance of $\mathbf{FDE}$ entailment. For example, take a valuation $\rho$ such that $p\rho\mathbf{1}$ and $p\rho\mathbf{0}$, and furthermore $q\rho\mathbf{0}$ but not $q\rho\mathbf{1}$. At this time, $p \land \lnot p \rho\mathbf{1}$ and $p \land \lnot p \rho\mathbf{0}$, and also $(p \land \lnot p) \land q \rho \mathbf{0}$ but not $(p \land \lnot p) \land q \rho \mathbf{1}$. That is, under this valuation, in the inference of the form <a href="#eq-VLNC">(19)</a>, the antecedent is true (both true and false) but the consequent is false (false only).</p>
+
+            <p>Thus, (H3) successfully solves the Problem of Incomplete Grounding. Also, with respect to condition (ii), (H3) and (H2) are the same, so (H3) can also solve the Problem of Direction and the Problem of Relevance. Summarized, it looks like Table 1 ($\checkmark$ represents solved, $\times$ represents unsolved).</p>
+            <table>
+                <caption>Table 1: Comparison</caption>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Problem of Direction</th>
+                        <th>Problem of Relevance</th>
+                        <th>Problem of Incomplete Grounding</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>(H1)</td>
+                        <td>$\times$</td>
+                        <td>$\times$</td>
+                        <td>$\times$</td>
+                    </tr>
+                    <tr>
+                        <td>(H2)</td>
+                        <td>$\checkmark$</td>
+                        <td>$\checkmark$</td>
+                        <td>$\times$</td>
+                    </tr>
+                    <tr>
+                        <td>(H3)</td>
+                        <td>$\checkmark$</td>
+                        <td>$\checkmark$</td>
+                        <td>$\checkmark$</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>Furthermore, because $\mathbf{FDE}$ is a weaker logic than classical logic, any entailment that holds in $\mathbf{FDE}$ also holds in classical logic. [23] Therefore, it is impossible for a sequent that was correctly judged not to be an instance of weak full grounding in (H1) or (H2) to be mistakenly deemed an instance of weak full grounding in (H3). Conversely, it is also unlikely that a sequent correctly judged to be an instance of weak full grounding in (H1) or (H2) would be mistakenly deemed not to be an instance of weak full grounding in (H3). This is because, under classical valuations, entailment can hold (in a vacuous way) solely in virtue of features of the antecedent or consequent, whereas under $\mathbf{FDE}$ valuations, such entailments do not hold. What does this mean? For example, under classical valuations, no matter what sentence $p$ is, $p \lor \lnot p$ is always true and $p \land \lnot p$ is always false, so no matter what propositional variable $q$ we take, entailments such as</p>
+            <div class="formula-container">
+            $$
+            \begin{align}
+            q \Rightarrow p \lor \lnot p \tag{10} \\
+            p \land \lnot p \Rightarrow q \tag{11}
+            \end{align}
+            $$
+            </div>
+            <p>hold vacuously. On the other hand, under $\mathbf{FDE}$ valuations, because we can make $p \lor \lnot p$ not true (neither true nor false) and make $p \land \lnot p$ true (both true and false), we can prevent entailments such as $q \Rightarrow p \lor \lnot p$ and $p \land \lnot p \Rightarrow q$ from holding (for the first sequent set $q\rho\mathbf{1}$, and for the second set $q\rho\mathbf{0}$). [24] In short, an entailment that holds in classical logic but does not hold in $\mathbf{FDE}$ can be said to be one that holds vacuously solely thanks to features of its antecedent or consequent&mdash;&mdash;in other words, one where no relevance between antecedent and consequent is required. However, for weak full grounding to obtain, there had to be relevance between its antecedent and consequent. Therefore, it seems unlikely that an entailment $A_1, \ldots, A_n \Rightarrow B$ that holds in classical logic but not in $\mathbf{FDE}$ would be an instance of weak full grounding. In light of the above, I conclude that (H3), which can solve all three problems, is the best analysis of weak full grounding at the present stage. In the remainder of this section, as mentioned at the end of <a href="#sec-subject-matter">Section 4</a>, I examine the remaining two approaches.</p>
+            <div class="inline-note">
+                <p><strong>[23]</strong> Accordingly, the principle widely accepted in grounding research (see <a href="#sec-classical">Section 3</a>)&mdash;&mdash;that &ldquo;if $A_1,\ldots,A_n$ weakly fully ground $C$, then $A_1,\ldots,A_n$ entail $C$ in the classical sense&rdquo;&mdash;&mdash;also holds in (H3).</p>
+                <p><strong>[24]</strong> <a href="#eq-LEM">(10)</a> and <a href="#eq-LNC">(11)</a> were presented as the Problem of Relevance in <a href="#sec-classical">Section 3</a>. And the Problem of Relevance was solved in <a href="#sec-subject-matter">Section 4</a> by incorporating subject matter containment into the analysis of weak full grounding. However, as is clear here, the Problem of Relevance can also be solved by replacing classical logic with $\mathbf{FDE}$ in (H1). Moreover, as shown by the argument in this subsection, replacing classical logic with $\mathbf{FDE}$ in (H1) also solves the Problem of Incomplete Grounding (whether or not there is a condition of subject matter containment is irrelevant to solving the Problem of Incomplete Grounding). On the other hand, we should note that the Problem of Direction is not solved by replacing classical logic with $\mathbf{FDE}$ in (H1) ($A \land B \Rightarrow A$ is an instance of $\mathbf{FDE}$ entailment). In summary, replacing classical logic with $\mathbf{FDE}$ in (H1) solves the Problem of Relevance and the Problem of Incomplete Grounding, but does not solve the Problem of Direction.</p>
+            </div>
+
+            <h3 id="subsec-revising-sm-containment">5.3. Should We Revise the Subject Matter Containment Relation?</h3>
+            <p>In this subsection, I examine the approach of dealing with the Problem of Incomplete Grounding by revising the subject matter containment relation to a more fine-grained one. What is shown below is that this approach does not work.</p>
+
+            <p>The Problem of Incomplete Grounding was caused, for example, by the fact that although</p>
+            <div class="formula-container">
+            $$
+            q \Rightarrow q \land (p \lor \lnot p) \tag{15}
+            $$
+            </div>
+            <p>is not an instance of full grounding, it is an instance of classical entailment, and also</p>
+            <div class="formula-container" id="eq-hoge">
+            $$
+            \sigma(q) \leq \sigma(q \land (p \lor \lnot p)) \tag{21}
+            $$
+            </div>
+            <p>holds. Thus, if we take the approach of revising the subject matter containment relation $\leq$ rather than classical logic, we need to adjust how $\leq$ behaves so that this <a href="#eq-hoge">(21)</a> does not hold.</p>
+
+            <p>Below, I show that preventing <a href="#eq-hoge">(21)</a> from holding is impossible under two other plausible premises. One of those premises is that no matter what sentences $A, B$ are,</p>
+            <div class="formula-container" id="eq-disjunction">
+            $$
+            \vdash_\mathbf{g} A \Rightarrow A \lor B \tag{22}
+            $$
+            </div>
+            <p>is an instance of weak full grounding. For what can be explained without excess or deficiency by $A \lor B$ can obviously also be explained without excess or deficiency by $A$ ($A$ has greater explanatory power than $A \lor B$ insofar as the uncertainty that it might be $B$ is reduced). Indeed, as far as I know, all grounding researchers take every sequent of the form <a href="#eq-disjunction">(22)</a> to be an instance of weak full grounding. [25] Therefore, we should accept premise <a href="#eq-disjunction">(22)</a>. Furthermore, insofar as subject matter containment is a necessary condition for weak full grounding to obtain, from <a href="#eq-disjunction">(22)</a>, for any $A, B$,</p>
+            <div class="formula-container" id="eq-sm-disjunction">
+            $$
+            \sigma(A) \leq \sigma(A \lor B) \tag{23}
+            $$
+            </div>
+            <p>must hold. And as a special case of <a href="#eq-sm-disjunction">(23)</a>, we obtain:</p>
+            <div class="formula-container" id="eq-sm-disjunction-spetial">
+            $$
+            \sigma(q) \leq \sigma(q \lor (p \lor \lnot p)) \tag{24}
+            $$
+            </div>
+            <div class="inline-note">
+                <p><strong>[25]</strong> Fine (2012a), Correia (2010), Lovett (2020), etc.</p>
+            </div>
+
+            <p>The other premise is Junction Transparency, which we already took up in <a href="#sec-subject-matter">Section 4</a>. What is especially important for the present argument is that for any $A, B$,</p>
+            <div class="formula-container" id="eq-junction-transparency">
+            $$
+            \sigma(A \lor B) = \sigma(A \land B) \tag{25}
+            $$
+            </div>
+            <p>holds. As stated in <a href="#sec-subject-matter">Section 4</a>, the principle of Junction Transparency is widely accepted in research on subject matter. For this reason, it is difficult to justify revising this principle solely for the convenience of grounding research, a research area distinct from subject matter research. Therefore, at least within the present discussion, we should also accept premise <a href="#eq-junction-transparency">(25)</a>. Also, as a special case of <a href="#eq-junction-transparency">(25)</a>, we obtain:</p>
+            <div class="formula-container" id="eq-junction-transparency-spetial">
+            $$
+            \sigma(q \lor (p \lor \lnot p)) = \sigma(q \land (p \lor \lnot p)) \tag{26}
+            $$
+            </div>
+
+            <p>Then, combining <a href="#eq-sm-disjunction-spetial">(24)</a> and <a href="#eq-junction-transparency-spetial">(26)</a> yields the problematic <a href="#eq-hoge">(21)</a>. From the obviously correct premise <a href="#eq-disjunction">(22)</a> about the grounds of disjunction and the premise <a href="#eq-junction-transparency">(25)</a> widely accepted in subject matter research, <a href="#eq-hoge">(21)</a> follows. Yet for the approach of revising subject matter containment, it was necessary to prevent <a href="#eq-hoge">(21)</a> from holding. Therefore, it is concluded that the approach of revising subject matter containment cannot be maintained. [26]</p>
+            <div class="inline-note">
+                <p><strong>[26]</strong> The other cases constituting the Problem of Incomplete Grounding, <a href="#eq-IVLEM">(13)</a>, <a href="#eq-IVLNC">(17)</a>, and <a href="#eq-VLNC">(19)</a>, are also sequents of the form $A \Rightarrow A \land B$, just like <a href="#eq-VLEM">(15)</a>. Therefore, the exact same argument given here applies.</p>
+            </div>
+
+            <h3 id="subsec-third-condition">5.4. Should We Add a Third Condition?</h3>
+            <p>Next, I examine the approach of dealing with the Problem of Incomplete Grounding by adding a third condition, or by replacing the analysis with a completely new one. What is shown in this subsection is that this approach also does not seem likely to succeed.</p>
+
+            <p>A representative example of the Problem of Incomplete Grounding was:</p>
+            <div class="formula-container">
+            $$
+            q \Rightarrow q \land (p \lor \lnot p) \tag{15}
+            $$
+            </div>
+            <p>And the problem was that even though this is only an instance of partial grounding, analysis (H2) mistakenly deems it an instance of full grounding. Here, though already discussed in <a href="#sec-incomplete">Section 4.3</a>, let us reconfirm how this problem arises. It arises as follows. First, under classical valuations, $p \lor \lnot p$ is always true. Therefore, if a given valuation assigns truth to $q$, that valuation also assigns truth to $q \land (p \lor \lnot p)$. Accordingly, in classical logic, $q$ entails $q \land (p \lor \lnot p)$. Next, by Junction Transparency, $\sigma(q \land (p \lor \lnot p)) = \sigma(q) + \sigma(p \lor \lnot p)$. And by the formal feature of the subject matter containment relation $\leq$, for any $a, b$, $a \leq a + b$, so in particular $\sigma(q) \leq \sigma(q) + \sigma(p \lor \lnot p)$. Combining these, $\sigma(q) \leq \sigma(q \land (p \lor \lnot p))$. Therefore, because $q \Rightarrow q \land (p \lor \lnot p)$ satisfies both conditions of (H2), according to (H2), $q$ weakly fully grounds $q \land (p \lor \lnot p)$.</p>
+
+            <p>Now, given the above, where does the cause generating the problem lie? To me, it clearly seems to be either one or both of the two points:</p>
+            <ul>
+                <li>Under classical valuations, $p \lor \lnot p$ is always true.</li>
+                <li>By a formal feature of the subject matter containment relation $\leq$, for any $a, b$, $a \leq a + b$.</li>
+            </ul>
+            <p>Regarding the first point, under classical valuations there exist sentences that are tautological, and therefore there exist instances of entailment (e.g., $q \Rightarrow q \land (p \lor \lnot p)$) that hold regardless of what the antecedent is, merely because the consequent is tautological; this can be thought to cause the problem. Regarding the second point, to repeat the previous subsection, if there is a problem it is that subject matter containment is merely a part-whole relation. That is, it is bad that the loose constraint that the subject matter of the antecedent need only be smaller than or the same size as the subject matter of the consequent allows the containment relation $\sigma(q) \leq \sigma(q \land (p \lor \lnot p))$ to hold.</p>
+
+            <p>Now, how should these problems be addressed? Straightforwardly, these problems should be addressed not by tacking on a third external condition, but rather by an internal revision. That is, either revising the logic on which the entailment relation in question is based from classical logic to another logic, or revising the theory of subject matter to change the behavior of the subject matter containment relation. And as already argued up to this point, the approach of revising the theory of subject matter has problems (<a href="#subsec-revising-sm-containment">Section 5.3</a>), whereas changing classical logic to $\mathbf{FDE}$ brings about the desired result (<a href="#subsec-solving-the-imcomplete-grounding">Section 5.2</a>). Therefore, I think it is more plausible to move from (H2) to (H3) rather than adding a third condition to (H2). Furthermore, the option of abandoning (H2) and (H3) and replacing them with a completely new analysis seems all the more unreasonable.</p>
+
+            <p>What has been shown by the argument above is strictly that revising (H2) to (H3) by changing classical logic to $\mathbf{FDE}$ is the most natural approach as far as I can conceive. Perhaps, simply because I am overlooking it, there may be a good third condition, or there may be a better analysis completely separate from (H2) and (H3). If such a condition or analysis exists, then (H3), which I have proposed in this paper, must be withdrawn. However, the goal of this paper is strictly to show that (H3) is a good candidate for a reductive analysis of grounding, and this goal should have been achieved by this point. Therefore, I will not pursue any further the question of whether such a condition or analysis really exists, or if it does, how it is superior to (H3).</p>
+
+            <h2 id="sec-replies">6. Anticipated Objections</h2>
+            <p>In this section, I respond to two anticipated objections to my argument so far.</p>
+
+            <h3 id="subsec-reply1">6.1. Grounding Without Subject Matter Containment?</h3>
+            <p>Against taking the obtaining of subject matter containment as a necessary condition for the obtaining of weak full grounding, the following worry can be anticipated. [27] For example, suppose a chair here is composed of countless microscopic particles arranged chairwise. Here, if we think of the constitution relation of material objects as a kind of grounding relation, then the chair's existing is (strictly fully) grounded by those particles being arranged chairwise. [28] Also, because any instance of strict full grounding is also an instance of weak full grounding, [29] if the obtaining of subject matter containment is a necessary condition for the obtaining of weak full grounding, then it is also a necessary condition for the obtaining of strict full grounding. Then the subject matter of the sentence &ldquo;a chair exists&rdquo; must contain the subject matter of the sentence &ldquo;countless particles are arranged chairwise.&rdquo; However, intuitively speaking, the former sentence is about a chair, not about particles. Therefore, the subject matter of the former sentence does not seem to contain the subject matter of the latter sentence, which is about particles. From the above, it is wrong to think that the obtaining of subject matter containment is a necessary condition for the obtaining of weak full grounding&mdash;&mdash;such is the worry.</p>
+            <div class="inline-note">
+                <p><strong>[27]</strong> This worry was raised by an anonymous referee.</p>
+                <p><strong>[28]</strong> Here, I assume that the constitution relation of material objects is irreflexive. In this case, it would be appropriate to regard constitution as a kind of strict grounding (which satisfies irreflexivity) rather than weak grounding (which satisfies reflexivity).</p>
+                <p><strong>[29]</strong> As stated in <a href="#sec-formalization">Section 2</a>, since strict full grounding is defined as:<br>
+                &bull; $A_1,\ldots, A_n$ <strong>strictly fully</strong> ground $C$ iff $A_1,\ldots,A_n$ weakly fully ground $C$, and for no $A_i$ ($i \in \{1,\ldots,n\}$) does $C$ weakly partially ground $A_i$,<br>
+                it follows that:<br>
+                &bull; If $A_1, \ldots, A_n$ strictly fully ground $C$, then $A_1, \ldots, A_n$ weakly fully ground $C$.</p>
+            </div>
+
+            <p>The above worry relies on the intuition that the subject matter of the sentence &ldquo;a chair exists&rdquo; includes the chair but does not include microscopic particles. (I too acknowledge the naturalness of such a pre-theoretical intuition.) Here I propose one approach to dissolve this worry. It is the approach of holding, contrary to intuition, that those microscopic particles are also included in the subject matter of the sentence &ldquo;a chair exists.&rdquo; I cannot fully defend this approach in this paper, but even the short argument below should show that it is at least an approach worth considering.</p>
+
+            <p>Now, before discussing that approach, by way of preparation, I want to briefly examine the reason why the intuition arises that microscopic particles are not included in the subject matter of the sentence &ldquo;a chair exists.&rdquo; To that end, suppose the chair in question is made of some pieces of wood and screws. In this case, there would probably not be anything very strange in thinking that the sentence &ldquo;a chair exists&rdquo; is about those pieces of wood and screws. At least compared to taking the sentence &ldquo;a chair exists&rdquo; to also be about microscopic particles, the oddness should be reduced to a considerable degree. What this difference suggests is that intuitions about what is included in the subject matter of a given sentence depend on the cognitive abilities and knowledge of the person reading or hearing that sentence. The reason it feels relatively unstrange to think that pieces of wood and screws are included in the subject matter of &ldquo;a chair exists&rdquo; is probably that we, who read the sentence, have sufficient knowledge about the chair's components and how it is composed, and can easily see and touch parts like pieces of wood and screws. On the other hand, the reason it feels strange to think that particles are included in the subject matter of that sentence is probably that particles cannot be observed in the same way as pieces of wood and screws, and for some people (including myself), accurate knowledge about how a chair is composed of such microscopic particles is also lacking. To restate, intuitive judgments about what the subject matter of a given sentence is seem to vary depending on the cognitive abilities and epistemic states of the judge.</p>
+
+            <p>The approach I want to propose seeks to accept that the sentence &ldquo;a chair exists&rdquo; also has microscopic particles as its subject matter by removing all of these epistemic factors. That is, we think that the subject matter of a given sentence is determined independently of the cognitive abilities and knowledge of the person reading or hearing that sentence. In particular, if we adopt a principle to the effect that if an entity $a$ is the subject matter of a sentence $A$, and $b$ constitutes $a$, then $b$ is also the subject matter of $A$, we can accept that microscopic particles are also the subject matter of &ldquo;a chair exists.&rdquo; Conceiving of subject matter in this way has the drawback of deviating from the everyday usage of the term &ldquo;subject matter.&rdquo; Yet on the other hand, if we use &ldquo;subject matter&rdquo; as a theoretical term, this can rather be called an advantage. This is because if we had to take various epistemic factors into account when determining the subject matter of a given sentence, the theory of subject matter would become cumbersome. Rather, by deliberately ignoring epistemic factors, we can keep the theory of subject matter simpler. In the construction of scientific theories, idealization is often carried out (Potochnik 2017), and ignoring epistemic factors in the theory of subject matter can also be considered an idealization in that sense. Of course, the reason idealization is performed in scientific theories is that some benefit is obtained thereby&mdash;&mdash;for example, in physics, by ignoring friction a more essential understanding of the motion of objects is obtained, and so on. Accordingly, insofar as we ignore epistemic factors in the theory of subject matter, there must be some theoretical benefit from doing so. However, examining what such benefits there are goes far beyond the scope of this paper. Here I confine myself to pointing out two things: that a certain justification is given to thinking that microscopic particles are included in the subject matter of &ldquo;a chair exists&rdquo; by ignoring epistemic factors, and that ignoring epistemic factors can be understood from the perspective of &ldquo;idealization.&rdquo;</p>
+
+            <h3 id="subsec-reply2">6.2. Dismissing Several Metaphysical Positions Without Argument?</h3>
+            <p>Against taking the obtaining of subject matter containment as a necessary condition for the obtaining of weak full grounding, a criticism can be anticipated to the effect that &ldquo;by doing so, wouldn't you end up dismissing several metaphysical positions without substantive argument?&rdquo; Here I take up the following as an example of this. [30] Some proponents of the ontology of states of affairs claim that &ldquo;this chair is red because the state of affairs that this chair is red exists.&rdquo; This claim seems understandable as the claim:</p>
+            <dl>
+                <dt><strong>($\sharp$)</strong></dt>
+                <dd>The state of affairs that this chair is red existing (strictly fully) grounds that this chair is red.</dd>
+            </dl>
+            <p>However, in ($\sharp$), rather than the subject matter of the grounded side containing the subject matter of the grounding side, conversely, the subject matter of the grounding side (chair + redness + state of affairs) seems to contain the subject matter of the grounded side (chair + redness). Yet according to (H3), in ($\sharp$), the subject matter of the grounded side must contain the subject matter of the grounding side. (Because an instance of strict full grounding is also an instance of weak full grounding, and under (H3) subject matter containment is a necessary condition for weak full grounding to obtain. See also the previous subsection and Note 29.) Therefore, analysis (H3) ends up dismissing a specific metaphysical position about states of affairs like the above without substantive metaphysical argument.</p>
+            <div class="inline-note">
+                <p><strong>[30]</strong> This example was raised by an anonymous referee.</p>
+            </div>
+
+            <p>In this paper, again, I cannot fully rebut this kind of criticism&mdash;&mdash;that is, show that (H3) is neutral with respect to <em>every</em> metaphysical position. Instead, I want to show that (H3) is at least compatible with the view of a representative philosopher among such &ldquo;proponents of the ontology of states of affairs.&rdquo; There would be no objection to citing Armstrong (1997) as such a philosopher. And behind Armstrong's making a claim like the above is the idea that states of affairs are the most fundamental entities, and therefore other things derive from states of affairs (Armstrong 1997, 118). Let us look at a concise summary of this kind of view by Akiba (2014):</p>
+            <blockquote>
+                <p>So, speaking by analogy, if one follows this view [the Armstrongian view], the relation between a state of affairs and its constituents would be something like the relation between the motion of an object and its direction. That is, just as the direction of a motion in general cannot exist apart from some concrete motion and is merely one aspect or component that it possesses, the individuals and universals said to constitute a state of affairs are also merely entities abstracted (and derivative in that sense) as aspects or components possessed by the more fundamental entity, the state of affairs. (Akiba 2014, 218)</p>
+            </blockquote>
+
+            <p>That is, on the Armstrongian view, individuals like this chair and universals like redness are obtained by being abstracted from the more fundamental entity, the state of affairs&mdash;&mdash;the state of affairs that this chair is red. Then, stated more explicitly, the grounding relation currently at issue is formulated as follows:</p>
+            <dl>
+                <dt><strong>($\sharp\sharp$)</strong></dt>
+                <dd>The state of affairs that this chair is red existing (strictly fully) grounds that the individual this chair has the property of redness.</dd>
+            </dl>
+            <p>And given Armstrong's view just confirmed and this explicit formulation, we can think that (H3) and ($\sharp\sharp$) are sufficiently compatible as follows. First, under the Armstrongian view, we do not need to think of the subject matter of the antecedent of ($\sharp\sharp$) as something formed by adding together the three elements of chair, redness, and state of affairs. Rather, it is quite natural to regard &langle;the state of affairs that this chair is red&rangle; as a single element, and to think that the subject matter is also computed from this single element. For on the Armstrongian view, a state of affairs is the most fundamental entity, and individuals like this chair and properties like redness are only obtained for the first time by being abstracted from it. Furthermore, if individuals like this chair and properties like redness are obtained by abstraction from the state of affairs that this chair is red, it is not at all strange to think that the subject matter of a sentence stating the former&mdash;&mdash;namely, the antecedent sentence &ldquo;the state of affairs that this chair is red exists&rdquo;&mdash;&mdash;is subsumed in the subject matter of a sentence stating the latter&mdash;&mdash;namely, the consequent sentence &ldquo;the individual this chair has the property of redness.&rdquo; This is just like thinking that the subject matter of a sentence stating something about titanium&mdash;&mdash;for example, &ldquo;titanium is sturdy&rdquo;&mdash;&mdash;is subsumed in the subject matter of a sentence stating something about metal, which is obtained by abstracting titanium&mdash;&mdash;for example, &ldquo;metal is sturdy&rdquo; (see <a href="#sec-subject-matter">Section 4</a>). By the argument above, we can say that the claim ($\sharp\sharp$) is compatible with (H3) under the Armstrongian view.</p>
+
+            <p>Of course, the argument above merely shows that the Armstrongian ontology of states of affairs and (H3) are compatible. It is unclear whether other metaphysical views are compatible with (H3). If there exists a metaphysical view incompatible with (H3), I must resignedly accept that as a difficulty faced by (H3). However, I leave the examination of whether such a view exists for another occasion.</p>
+
+            <h2 id="sec-conclusion">7. Conclusion</h2>
+            <p>In this paper, I presented (H3) as one candidate for a reductive analysis of weak full grounding. Based on the formal language prepared in <a href="#sec-formalization">Section 2</a>, in <a href="#sec-classical">Section 3</a> I examined the analysis (H1), which identifies weak full grounding with classical entailment. There I confirmed that the Problem of Direction and the Problem of Relevance arise. In the following <a href="#sec-subject-matter">Section 4</a>, I examined the analysis (H2), which adds the condition of subject matter containment to classical entailment. This can solve the Problem of Direction and the Problem of Relevance, but could not solve the Problem of Incomplete Grounding. In <a href="#sec-fde">Section 5</a>, I examined the analysis (H3), which uses $\mathbf{FDE}$ entailment instead of classical entailment. In addition to the previous two problems, this also successfully solved the Problem of Incomplete Grounding. Finally, in <a href="#sec-replies">Section 6</a>, I responded to two anticipated criticisms and worries regarding (H3). Ultimately, I concluded that (H3) is the best among the analyses examined in this paper.</p>
+
+            <h3>Acknowledgments</h3>
+            <p>This work was supported by JSPS KAKENHI Grant Number JP25KJ1304. I am grateful to Masahiko Igashira, Fumitake Yoshizawa, Shimpei Endo, and two anonymous referees for their helpful comments on a draft of this paper.</p>
+
+            <hr>
+
+            <h2 id="references">References</h2>
+            <ul>
+                <li>Akiba, Takeshi (2014) <em>From Truth to Being: The Metaphysics of Truthmakers</em> [in Japanese], Shunjusha.</li>
+                <li>Armstrong, David M. (1997) <em>A World of States of Affairs</em>, New York: Cambridge University Press.</li>
+                <li>Audi, Paul (2012) &ldquo;Grounding: Toward a Theory of the In-Virtue-of Relation,&rdquo; <em>Journal of Philosophy</em>, 109(12), pp. 685&ndash;711, DOI: <a href="https://doi.org/10.5840/jphil20121091232" target="_blank" rel="noopener noreferrer">10.5840/jphil20121091232</a>.</li>
+                <li>Belnap, Nuel D. (2019) &ldquo;How a Computer Should Think,&rdquo; in Omori, H. and H. Wansing (eds.), <em>New Essays on Belnap-Dunn Logic</em>, pp. 35&ndash;53, Cham: Springer International Publishing, DOI: <a href="https://doi.org/10.1007/978-3-030-31136-0_4" target="_blank" rel="noopener noreferrer">10.1007/978-3-030-31136-0_4</a>. (Orig. pub. 1977.)</li>
+                <li>Berto, Francesco (2022) <em>Topics of Thought: The Logic of Knowledge, Belief, Imagination</em>, Oxford: Oxford University Press, DOI: <a href="https://doi.org/10.1093/oso/9780192857491.001.0001" target="_blank" rel="noopener noreferrer">10.1093/oso/9780192857491.001.0001</a>.</li>
+                <li>Bliss, Ricki and Kelly Trogdon (2021) &ldquo;Metaphysical Grounding,&rdquo; in Zalta, E. N. (ed.), <em>The Stanford Encyclopedia of Philosophy</em> (Winter 2021 Edition), URL: <a href="https://plato.stanford.edu/archives/win2021/entries/grounding/" target="_blank" rel="noopener noreferrer">https://plato.stanford.edu/archives/win2021/entries/grounding/</a>.</li>
+                <li>Cameron, Ross P. (2018) &ldquo;Truthmakers,&rdquo; in Glanzberg, M. (ed.), <em>The Oxford Handbook of Truth</em>, Oxford: Oxford University Press, DOI: <a href="https://doi.org/10.1093/oxfordhb/9780199557929.013.13" target="_blank" rel="noopener noreferrer">10.1093/oxfordhb/9780199557929.013.13</a>.</li>
+                <li>Clark, Michael J. and David Liggins (2012) &ldquo;Recent Work on Grounding,&rdquo; <em>Analysis Reviews</em>, 72(4), pp. 812&ndash;823, DOI: <a href="https://doi.org/10.1093/analys/ans086" target="_blank" rel="noopener noreferrer">10.1093/analys/ans086</a>.</li>
+                <li>Correia, Fabrice (2010) &ldquo;Grounding and Truth-Functions,&rdquo; <em>Logique et Analyse</em>, 53(211), pp. 251&ndash;279.</li>
+                <li>Correia, Fabrice (2013) &ldquo;Metaphysical Grounds and Essence,&rdquo; in Hoeltje, M., B. Schnieder, and A. Steinberg (eds.), <em>Varieties of Dependence</em>, pp. 271&ndash;296, Munich: Philosophia Verlag.</li>
+                <li>Correia, Fabrice (2014a) &ldquo;Logical Grounds,&rdquo; <em>Review of Symbolic Logic</em>, 7(1), pp. 31&ndash;59.</li>
+                <li>Correia, Fabrice (2014b) &ldquo;From Grounding to Truth-Making: Some Thoughts,&rdquo; in Reboul, A. (ed.), <em>Mind, Values, and Metaphysics, Vol. 1</em>, pp. 85&ndash;98, Cham: Springer International Publishing.</li>
+                <li>Correia, Fabrice (2020) &ldquo;Granularity,&rdquo; in Raven, M. (ed.), <em>The Routledge Handbook of Metaphysical Grounding</em>, pp. 228&ndash;243, New York: Routledge.</li>
+                <li>Correia, Fabrice and Benjamin Schnieder (eds.) (2012) <em>Metaphysical Grounding: Understanding the Structure of Reality</em>, Cambridge: Cambridge University Press.</li>
+                <li>Dunn, J. Michael (1976) &ldquo;Intuitive Semantics for First-Degree Entailments and &lsquo;Coupled Trees&rsquo;,&rdquo; <em>Philosophical Studies</em>, 29(3), pp. 149&ndash;168, DOI: <a href="https://doi.org/10.1007/bf00373152" target="_blank" rel="noopener noreferrer">10.1007/bf00373152</a>.</li>
+                <li>Fine, Kit (2012a) &ldquo;Guide to Ground,&rdquo; in Correia, F. and B. Schnieder (eds.), <em>Metaphysical Grounding</em>, pp. 37&ndash;80, Cambridge: Cambridge University Press.</li>
+                <li>Fine, Kit (2012b) &ldquo;The Pure Logic of Ground,&rdquo; <em>Review of Symbolic Logic</em>, 5(1), pp. 1&ndash;25.</li>
+                <li>Fine, Kit (2016) &ldquo;Angellic Content,&rdquo; <em>Journal of Philosophical Logic</em>, 45(2), pp. 199&ndash;226.</li>
+                <li>Fine, Kit (2017b) &ldquo;A Theory of Truthmaker Content II,&rdquo; <em>Journal of Philosophical Logic</em>, 46(6), pp. 675&ndash;702.</li>
+                <li>Griffith, Aaron M. (2014) &ldquo;Truthmaking and Grounding,&rdquo; <em>Inquiry</em>, 57(2), pp. 196&ndash;215, DOI: <a href="https://doi.org/10.1080/0020174x.2013.855655" target="_blank" rel="noopener noreferrer">10.1080/0020174x.2013.855655</a>.</li>
+                <li>Hawke, Peter (2018) &ldquo;Theories of Aboutness,&rdquo; <em>Australasian Journal of Philosophy</em>, 96(4), pp. 697&ndash;723, DOI: <a href="https://doi.org/10.1080/00048402.2017.1388826" target="_blank" rel="noopener noreferrer">10.1080/00048402.2017.1388826</a>.</li>
+                <li>Hawke, Peter, Levin Hornischer, and Franz Berto (2024) &ldquo;Truth, Topicality, and Transparency,&rdquo; <em>Linguistics and Philosophy</em>, 47(3), pp. 481&ndash;503, DOI: <a href="https://doi.org/10.1007/s10988-023-09408-y" target="_blank" rel="noopener noreferrer">10.1007/s10988-023-09408-y</a>.</li>
+                <li>Litland, Jon Erling (2016) &ldquo;Pure Logic of Many-Many Ground,&rdquo; <em>Journal of Philosophical Logic</em>, 45(5), pp. 531&ndash;577, DOI: <a href="https://doi.org/10.1007/s10992-015-9386-2" target="_blank" rel="noopener noreferrer">10.1007/s10992-015-9386-2</a>.</li>
+                <li>Lovett, Adam (2020) &ldquo;The Logic of Ground,&rdquo; <em>Journal of Philosophical Logic</em>, 49(1), pp. 13&ndash;49.</li>
+                <li>McDaniel, Brannon (2019) &ldquo;Grounding as Minimal Necessitation,&rdquo; <em>Inquiry</em>, pp. 1&ndash;22, DOI: <a href="https://doi.org/10.1080/0020174x.2019.1658632" target="_blank" rel="noopener noreferrer">10.1080/0020174x.2019.1658632</a>.</li>
+                <li>Omori, Hitoshi and Heinrich Wansing (2017) &ldquo;40 Years of FDE: An Introductory Overview,&rdquo; <em>Studia Logica</em>, 105(6), pp. 1021&ndash;1049, DOI: <a href="https://doi.org/10.1007/s11225-017-9748-6" target="_blank" rel="noopener noreferrer">10.1007/s11225-017-9748-6</a>.</li>
+                <li>Onishi, Takuro (2021) <em>Logic</em> [in Japanese], Showado.</li>
+                <li>Parry, William T. (1989) &ldquo;Analytic Implication,&rdquo; in Norman, J. and R. Sylvan (eds.), <em>Directions in Relevant Logic</em>, pp. 101&ndash;118, Dordrecht: Springer Netherlands, DOI: <a href="https://doi.org/10.1007/978-94-009-1005-8_7" target="_blank" rel="noopener noreferrer">10.1007/978-94-009-1005-8_7</a>.</li>
+                <li>Potochnik, Angela (2017) <em>Idealization and the Aims of Science</em>, Chicago: University of Chicago Press.</li>
+                <li>Priest, Graham (2008) <em>An Introduction to Non-Classical Logic: From If to Is</em>, Cambridge: Cambridge University Press.</li>
+                <li>Randriamahazaka, Thomas (2022) &ldquo;A Note on the Signed Occurrences of Propositional Variables,&rdquo; <em>Australasian Journal of Logic</em>, 19(1), DOI: <a href="https://doi.org/10.26686/ajl.v19i1.7432" target="_blank" rel="noopener noreferrer">10.26686/ajl.v19i1.7432</a>.</li>
+                <li>Rosen, Gideon (2010) &ldquo;Metaphysical Dependence: Grounding and Reduction,&rdquo; in Hale, B. and A. Hoffmann (eds.), <em>Modality</em>, pp. 109&ndash;135, Oxford: Oxford University Press.</li>
+                <li>Schaffer, Jonathan (2009) &ldquo;On What Grounds What,&rdquo; in Chalmers, D. J., D. Manley, and R. Wasserman (eds.), <em>Metametaphysics</em>, pp. 347&ndash;383, Oxford: Oxford University Press.</li>
+                <li>Trogdon, Kelly (2013) &ldquo;An Introduction to Grounding,&rdquo; in Hoeltje, M., B. Schnieder, and A. Steinberg (eds.), <em>Varieties of Dependence</em>, pp. 97&ndash;122, Munich: Philosophia Verlag.</li>
+                <li>Yablo, Stephen (2014) <em>Aboutness</em>, Princeton: Princeton University Press.</li>
+            </ul>
+        </article>
+
+        <div class="share-links" aria-label="Share this article">
+            <span>Share:</span>
+            <a class="js-share-x" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="js-share-bsky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+            <a href="#" class="js-copy-url">Copy URL</a>
+        </div>
+
+<section class="comments" aria-label="Comments">
+<script src="https://giscus.app/client.js"
+        data-repo="shogo-tsuboi/shogo-tsuboi.github.io"
+        data-repo-id="R_kgDOOgVu_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOOgVu_M4DNpDY"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="0"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="noborder_light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+</section>
+
+        <div class="to-top">
+            <a href="#top">Top</a>
+            <a href="/blog/">All Posts</a>
+        </div>
+    </main>
+</div>
+
+<footer>
+&#x1F4E7; tsuboishogo98 at gmail dot com <br>
+<a href="https://philpeople.org/profiles/shogo-tsuboi" target="_blank" rel="noopener noreferrer">PhilPeople</a> <br>
+<a href="https://orcid.org/0009-0004-4500-2648" target="_blank" rel="noopener noreferrer">ORCID</a> <br>
+<a href="https://scholar.google.com/citations?user=lXJKEBEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> <br>
+<a href="https://researchmap.jp/shogo_tsuboi?lang=en" target="_blank" rel="noopener noreferrer">researchmap</a> <br>
+<a href="https://x.com/TSUBOI_Shogo" target="_blank" rel="noopener noreferrer">X</a>
+</footer>
+
+<script>
+(() => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const url = canonical ? canonical.href : window.location.href;
+    const rawTitle = document.title.replace(/\s*\|\s*Shogo Tsuboi$/, "");
+
+    const encUrl = encodeURIComponent(url);
+    const encText = encodeURIComponent(`${rawTitle} | Shogo Tsuboi`);
+
+    document.querySelectorAll(".js-share-x").forEach((el) => {
+        el.href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    });
+
+    document.querySelectorAll(".js-share-bsky").forEach((el) => {
+        el.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${rawTitle} | Shogo Tsuboi ${url}`)}`;
+    });
+
+    document.querySelectorAll(".js-copy-url").forEach((el) => {
+        el.addEventListener("click", async (e) => {
+            e.preventDefault();
+            try {
+                await navigator.clipboard.writeText(url);
+                const prev = el.textContent;
+                el.textContent = "Copied";
+                setTimeout(() => { el.textContent = prev; }, 1500);
+            } catch {
+                window.prompt("Copy this URL:", url);
+            }
+        });
+    });
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "116d3fa4bee14234b390d89c9c17efbb"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>

@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <title>[Paper] A Simple Sequent Calculus for Weak Full Grounding | Shogo Tsuboi</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="canonical" href="https://shogo-tsuboi.github.io/blog/simple-sequent-en/" />
+    <link rel="alternate" hreflang="en" href="https://shogo-tsuboi.github.io/blog/simple-sequent-en/" />
+    <link rel="alternate" hreflang="ja" href="https://shogo-tsuboi.github.io/ja/blog/simple-sequent-ja/" />
+    <link rel="alternate" hreflang="x-default" href="https://shogo-tsuboi.github.io/blog/simple-sequent-en/" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An HTML version of the author's accepted manuscript of &ldquo;A Simple Sequent Calculus for Weak Full Grounding&rdquo; (Journal of Logic, Language, and Information, 2026, DOI: 10.1007/s10849-026-09464-0).">
+    <meta name="keywords" content="Grounding,Sequent Calculus,Analytic Containment,Variable Inclusion,Subject Matter">
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                scale: 0.95,
+                displayOverflow: 'linebreak'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-svg.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <meta property="og:title" content="[Paper] A Simple Sequent Calculus for Weak Full Grounding">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://shogo-tsuboi.github.io/blog/simple-sequent-en/">
+    <meta property="og:image" content="https://shogo-tsuboi.github.io/blog/simple-sequent-en/ogp.png">
+    <meta property="og:site_name" content="Shogo Tsuboi">
+    <meta property="og:description" content="An HTML version of the author's accepted manuscript of &ldquo;A Simple Sequent Calculus for Weak Full Grounding&rdquo; (Journal of Logic, Language, and Information, 2026).">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body>
+
+<header class="top-bar">
+    <div class="site-title" id="top"><a href="/">Shogo Tsuboi</a></div>
+    <nav aria-label="Primary">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/" aria-current="page">Blog</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="two-column">
+    <aside class="col-left">
+        <p>Posted on <time datetime="2026-12-18">2026-12-18</time></p>
+        <p>&lowast; This is an HTML version of the author's accepted manuscript of &ldquo;A Simple Sequent Calculus for Weak Full Grounding&rdquo; (<i>Journal of Logic, Language, and Information</i>, 2026, DOI: <a href="https://doi.org/10.1007/s10849-026-09464-0" target="_blank" rel="noopener noreferrer">10.1007/s10849-026-09464-0</a>).</p>
+        <p>(A brief overview is available <a href="/blog/simple-sequent/">here</a>.)</p>
+        <p class="lang-switch"><a href="/ja/blog/simple-sequent-ja/">日本語</a></p>
+        <div class="toc">
+            <h3>Contents</h3>
+            <ul>
+                <li><a href="#sec-introduction">1. Introduction</a></li>
+                <li><a href="#sec-weak-full-grounding">2. Weak Full Grounding</a></li>
+                <li><a href="#sec-a-simple-sequent-calculus">3. A Simple Sequent Calculus for Weak Full Grounding</a></li>
+                <li><a href="#sec-duality">4. Negation Duality with Analytic Containment and Soundness</a></li>
+                <li><a href="#sec-adequacy">5. Completeness</a></li>
+                <li><a href="#sec-conclusion">6. Conclusion</a></li>
+                <li><a href="#references">References</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="col-right">
+        <article>
+            <h1 id="article-title">[Paper] A Simple Sequent Calculus for Weak Full Grounding</h1>
+
+            <section class="abstract" id="abstract">
+                <h2>Abstract</h2>
+                <p>This paper investigates the logic of grounding, a non-causal explanatory relation. While the study of this field is flourishing, it is still in its early stages. This paper contributes to the literature by presenting $\mathcal{G}_\mathbf{LWG}$, a novel sequent calculus for weak full grounding. While it provides a sequent-style presentation of the existing axiomatic system $\mathbf{LWG}$ proposed by Adam Lovett, our calculus is balanced and avoids the ad-hoc rules contained in $\mathbf{LWG}$. An important fact shown in this paper is that if a sequent $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}_\mathbf{LWG}$, then any variable occurring positively (or negatively) in $\Gamma$ also occurs positively (or negatively) in $\Delta$. This highlights a deep connection between grounding and variable inclusion. This property, in particular, suggests a similarity to Rohan French's sequent calculus for analytic containment, $\mathcal{G}_\mathbf{AC}$. Indeed, we demonstrate that $\mathcal{G}_\mathbf{LWG}$ is the negation dual of $\mathcal{G}_\mathbf{AC}$. The paper concludes by proving the equivalence between $\mathcal{G}_\mathbf{LWG}$ and $\mathbf{LWG}$.</p>
+                <p><strong>Keywords:</strong> Grounding, Sequent Calculus, Analytic Containment, Variable Inclusion, Subject Matter</p>
+            </section>
+
+            <h2 id="sec-introduction">1. Introduction</h2>
+
+            <p>When a fact obtains, it has not only causal reasons but also <em>non-causal, constitutive</em> reasons. For instance, if my computer is behaving unusually, it might be because I dropped it yesterday (a causal reason), but also because its internal mechanism has an error (a constitutive reason). The micro-level mechanism offers a constitutive reason why the macro-level unusual behavior emerges. In other words, the micro-level fact constitutively <em>explains</em> why the macro-level fact obtains. This type of constitutive explanation is known as <em>metaphysical grounding</em>, and it has been extensively studied in contemporary metaphysics (Audi 2012; Bennett 2011; Fine 2001; Rosen 2010; Schaffer 2009). Grounding is a highly useful notion for philosophers, as many philosophical problems and theses can be formulated in its terms. For example, the mind-body problem can be reframed as a question about what grounds mental facts. Similarly, ontological individualism in the philosophy of social science can be understood as the thesis that social facts are grounded in facts about individuals. It is clear, then, that understanding what grounding is and how it behaves is of philosophical importance.</p>
+
+            <p>Furthermore, grounding is also interesting from a logical point of view. In my opinion, the most striking feature is that &lsquo;conjunction elimination&rsquo; does not hold for grounding:</p>
+            <ul>
+                <li>The fact that $A \land B$ does <em>not</em> ground the fact that $A$.</li>
+            </ul>
+            <p>For instance, the fact that it is rainy and windy does not offer any reason why it is rainy. Although the conjunctive fact gives <em>evidence</em> for the fact that it is rainy, it does not give any <em>explanation</em> as to why it is rainy. Rather, the fact that it is rainy (partially) explains why it is rainy and windy. The direction of explanation is opposite. Grounding also has many other logical features, which is why studies on its logic are currently flourishing: for example, Fine (2012b) and Litland (2016, 2017, 2018a, 2018b) investigate the &lsquo;pure logic&rsquo; of grounding, that is, the structural features of grounding; Correia (2010, 2017), deRosset and Fine (2023), Fine (2012a), Kr&auml;mer (2018, 2021), Lovett (2020), and Schnieder (2011) concern the &lsquo;impure logic&rsquo; of grounding&mdash;the connection between grounding and logical operations, including truth-functional connectives and quantifiers; and Poggiolesi (2015, 2018, 2020, 2025), Hill and Poggiolesi (2025), and Genco (2024, 2025) pursue the notion of &lsquo;immediate and complete&rsquo; grounding. In any case, it is becoming clear that several fascinating aspects of the logic of grounding are being uncovered.</p>
+
+            <p>There are two main approaches to the logic of grounding. One approach emphasizes the &lsquo;conditions&rsquo; under which grounding holds, formalizing it as a three-part structure consisting of the grounds, the grounded, and the conditions. In recent years, proof theory within this approach has seen significant development (Poggiolesi 2015, 2018, 2025; Hill and Poggiolesi 2025; Genco 2024, 2025). These studies provide a sophisticated account of complete and immediate grounding and often require complex machinery to manage not only the grounds and the grounded, but also the conditions. In contrast, another approach, following the work of Correia (2010) and Fine (2012a), focuses on a notion of grounding that has a simpler two-part structure consisting of the grounds and the grounded. Despite the importance of this approach, it currently lacks an elegant proof theory. For instance, the existing axiomatic system $\mathbf{LWG}$ proposed by Lovett (2020) is somewhat unbalanced and relies on an ad hoc rule, as discussed in <a href="#sec-weak-full-grounding">Section 2</a>. This paper fills this gap by presenting $\mathcal{G}_\mathbf{LWG}$, a simple and balanced sequent calculus for grounding.</p>
+
+            <p>Furthermore, we will see in <a href="#subsec-lemmas">Sections 3.3</a> and <a href="#sec-duality">4</a> that several illuminating metatheorems hold for our calculus $\mathcal{G}_\mathbf{LWG}$. Among these, the following fact concerning the relationship between <em>variable inclusion</em> (or <em>subject-matter inclusion</em>) and grounding is noteworthy.</p>
+            <ul>
+                <li><a href="#lem-subject-matter-inclusion">Lemma 3.1</a>: If $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}_\mathbf{LWG}$, then any variable occurring positively (or negatively) in $\Gamma$ also occurs positively (or negatively, respectively) in $\Delta$.</li>
+            </ul>
+            <p>Since the set of variables occurring in a given formula may be identified with its subject matter (Yablo 2014; Randriamahazaka 2022), this fact means that grounding can be understood based on the theory of subject matter. Moreover, this lemma suggests a similarity between the logic of grounding and the logic of <em>analytic containment</em> (Angell 1989; Correia 2004; Fine 2016; Ferguson 2016; French 2017). This connection will be characterized more precisely in <a href="#lem-duality">Lemma 4.4</a> using the notion of negation duality (Da R&eacute; et al. 2020). In any case, these connections to analytic containment are brought to light thanks to our sequent calculus $\mathcal{G}_\mathbf{LWG}$.</p>
+
+            <p>The paper is structured as follows. First, in <a href="#sec-weak-full-grounding">Section 2</a>, I discuss Lovett's axiomatic system $\mathbf{LWG}$ as a representative system for the logic of grounding. Simultaneously, I outline several dissatisfactions with $\mathbf{LWG}$. Following this, in <a href="#sec-a-simple-sequent-calculus">Section 3</a>, I introduce the sequent calculus $\mathcal{G}_\mathbf{LWG}$, which addresses these dissatisfactions. This constitutes the primary contribution of this paper. <a href="#sec-duality">Section 4</a> then demonstrates that our calculus $\mathcal{G}_\mathbf{LWG}$ is the negation dual of $\mathcal{G}_\mathbf{AC}$ by French (2017), the sequent calculus for analytic containment. Finally, in <a href="#sec-adequacy">Section 5</a>, I show that $\mathcal{G}_\mathbf{LWG}$ is equivalent to $\mathbf{LWG}$.</p>
+
+            <h2 id="sec-weak-full-grounding">2. Weak Full Grounding</h2>
+            <p>To begin with, we summarize the language and notation used in this paper.</p>
+
+            <dl>
+                <dt><strong>Definition 2.1</strong></dt>
+                <dd>
+                    We fix a set $Var$ of <em>propositional variables</em>. The set $Fml$ of <em>formulas</em> is defined as follows:
+                    <div class="formula-container">
+                    $$
+                    A ::= p \mid A \land A \mid A \lor A \mid \lnot A
+                    $$
+                    </div>
+                    where $p \in Var$. Finally, a formula that is either a propositional variable or a propositional variable prefixed by a single negation symbol is called a <em>literal</em>. The set of literals is defined as $Lit := Var \cup \{ \lnot p \mid p \in Var \}$.
+                </dd>
+            </dl>
+            <p><em>Notation</em>. Lowercase Roman letters $p, q, \ldots$ denote propositional variables, and uppercase Roman letters $A, B, \ldots$ denote arbitrary formulas. Furthermore, uppercase Greek letters $\Gamma, \Delta, \ldots$ denote finite multisets of formulas.</p>
+
+            <p>In this paper, we focus on what Fine (2012a, pp. 50&ndash;53) calls <em>weak full</em> grounding. [1] Intuitively, weak full grounding is an inclusion relation between &lsquo;explanatory roles&rsquo; (Fine 2012a, p. 52). This means that $A$ weakly fully grounds $C$ if and only if the explanatory role of $C$ is included in the explanatory role of $A$. Alternatively, one could say that $A$ weakly fully grounds $C$ if anything explained by $C$ is also explained by $A$. For example, the fact that there is a cactus in my house weakly fully grounds the fact that there is a cactus or an ivy in my house, since anything the latter fact explains&mdash;e.g., the fact that there are some plants in my house&mdash;is explained by the former fact. (For simplicity, we will often refer to weak full grounding simply as &lsquo;grounding&rsquo; in the rest of the paper.)</p>
+            <div class="inline-note">
+                <p><strong>[1]</strong> The four types of grounding&mdash;weak full grounding, weak partial grounding, strict full grounding, and strict partial grounding&mdash;are distinguished in Fine (2012a, pp. 50&ndash;53).</p>
+            </div>
+
+            <p>This characterization can be naturally extended to cases with multiple antecedents and multiple consequents. [2] In the first, many-one case, $A_1, \ldots, A_n$ weakly fully ground $C$ if anything explained by $C$ is also <em>conjunctively</em> explained by $A_1, \ldots, A_n$. In the second, one-many case, $A$ weakly fully grounds $C_1, \ldots, C_m$ if anything <em>disjunctively</em> explained by $C_1, \ldots, C_m$ is also explained by $A$. Hence, in the mixed, many-many case, $A_1, \ldots, A_n$ weakly fully ground $C_1, \ldots, C_m$ if anything disjunctively explained by $C_1, \ldots, C_m$ is also conjunctively explained by $A_1, \ldots, A_n$.</p>
+            <div class="inline-note">
+                <p><strong>[2]</strong> Litland, however, offers an alternative characterization of many-many grounding (Litland 2016). The difference lies in the case where the grounded are multiple. Litland thinks that $A$ weakly fully grounds $C_1, \ldots, C_m$ if anything conjunctively&mdash;not disjunctively&mdash;explained by $C_1, \ldots, C_m$ is also explained by $A$. (This point is clear in his Definition 4, p. 541.) We will leave further investigation of this difference for another occasion, though.</p>
+            </div>
+
+            <p>In the studies of the logic of grounding, weak full grounding is usually taken as a many-one relation, [3] and is formalized by the many-one sentential operator $\leq$. That is, $\Gamma$ weakly fully ground $C$ is regimented as $\Gamma \leq C$. We refer to $\Gamma \leq C$ as a <em>grounding-formula</em>, or <em>g-formula</em> for short. Note that g-formulas are &lsquo;first-degree,&rsquo; that is to say, our framework does not allow for iterated grounding such as $\Gamma \leq (\Delta \leq C)$.</p>
+            <div class="inline-note">
+                <p><strong>[3]</strong> On the other hand, one-many or many-many grounding has not been extensively studied. A notable exception is Litland (2016), a work explicitly focused on many-many grounding.</p>
+            </div>
+
+            <p>Here, let me briefly mention an alternative approach to formalization, namely one which emphasizes the <em>conditions</em> (Genco 2024, 2025; Hill and Poggiolesi 2025; Poggiolesi 2015, 2018, 2020, 2025). This style of formalization treats grounding as a three-part structure consisting of the grounds, the grounded, and the <em>conditions</em>. In contrast, the above formalization is based on a simpler two-part structure, consisting solely of the grounds and the grounded. While comparing these two approaches is an interesting project, such an investigation lies beyond the scope of this paper. We concentrate on the simpler approach, formalizing grounding as a two-part structure without conditions. [4]</p>
+            <div class="inline-note">
+                <p><strong>[4]</strong> I am grateful to an anonymous reviewer for suggesting that this point be made explicit.</p>
+            </div>
+
+            <p>Various axiomatic systems for grounding have already been proposed, and these systems differ from one another in terms of which g-formulas are derivable. [5] In this paper, we focus on a very &lsquo;coarse-grained&rsquo; system $\mathbf{LWG}$, [6] which was presented by Lovett (2020). [7] The system $\mathbf{LWG}$ is depicted in Figure 1.</p>
+            <div class="inline-note">
+                <p><strong>[5]</strong> For surveys, see Correia (2025).</p>
+                <p><strong>[6]</strong> A logic is &lsquo;coarse-grained&rsquo; if it treats many formulas as equivalent. For instance, $\mathbf{LWG}$ does not distinguish $A$, $A \land A$, $A \lor A$, and $\lnot\lnot A$. In contrast, more &lsquo;fine-grained&rsquo; systems, like those proposed by Correia (2017) and Kr&auml;mer (2018, 2021), do make these distinctions.</p>
+                <p><strong>[7]</strong> Correia (2010) also proposes a system $\mathbf{G}$, which is equivalent to $\mathbf{LWG}$ (as shown in Lovett 2020, sect. 10). However, $\mathbf{G}$ contains the rules for not only weak full grounding, but also the other three kinds of grounding&mdash;weak partial, strict full, and strict partial. Hence, for simplicity, I prefer $\mathbf{LWG}$ to $\mathbf{G}$.</p>
+            </div>
+
+            <figure class="system-figure" id="fig-LWG">
+                <table class="system-table">
+                    <tbody>
+                        <tr class="section-head"><th colspan="4">Axioms</th></tr>
+                        <tr>
+                            <td class="rule-name">(Identity)</td>
+                            <td class="rule-body">$A \leq A$</td>
+                            <td class="rule-name"></td>
+                            <td class="rule-body"></td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lor$I1)</td>
+                            <td class="rule-body">$A \leq A \lor B$</td>
+                            <td class="rule-name">($\lor$I2)</td>
+                            <td class="rule-body">$B \leq A \lor B$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\land$I)</td>
+                            <td class="rule-body">$A, B \leq A \land B$</td>
+                            <td class="rule-name"></td>
+                            <td class="rule-body"></td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\land$I1)</td>
+                            <td class="rule-body">$\lnot A \leq \lnot(A \land B)$</td>
+                            <td class="rule-name">($\lnot\land$I2)</td>
+                            <td class="rule-body">$\lnot B \leq \lnot(A \land B)$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\lor$I)</td>
+                            <td class="rule-body">$\lnot A, \lnot B \leq \lnot(A \lor B)$</td>
+                            <td class="rule-name"></td>
+                            <td class="rule-body"></td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\lnot$I1)</td>
+                            <td class="rule-body">$A \leq \lnot\lnot A$</td>
+                            <td class="rule-name">($\lnot\lnot$I2)</td>
+                            <td class="rule-body">$\lnot\lnot A \leq A$</td>
+                        </tr>
+
+                        <tr class="section-head"><th colspan="4">Rules</th></tr>
+                        <tr>
+                            <td class="rule-name">($\land$-Agglomeration)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A, B \leq C}{\Gamma, A \land B \leq C}$</td>
+                            <td class="rule-name">($\lor$-Agglomeration)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A \leq C \quad \Delta, B \leq C}{\Gamma, \Delta, A \lor B \leq C}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\land$-Agglomeration)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, \lnot A \leq C \quad \Delta, \lnot B \leq C}{\Gamma, \Delta, \lnot(A \land B) \leq C}$</td>
+                            <td class="rule-name">($\lnot\lor$-Agglomeration)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, \lnot A, \lnot B \leq C}{\Gamma, \lnot(A \lor B) \leq C}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot$-Introduction$^*$)</td>
+                            <td class="rule-body" colspan="3">$\dfrac{A \leq B \quad B \leq A}{\lnot B \leq \lnot A}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">(Cut)</td>
+                            <td class="rule-body" colspan="3">$\dfrac{\Gamma_0 \leq A_0 \quad \cdots \quad \Gamma_n \leq A_n \quad A_0, \ldots, A_n \leq C}{\Gamma_0, \ldots, \Gamma_n \leq C}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">(Mingle)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A \leq C}{\Gamma, A, A \leq C}$</td>
+                            <td class="rule-name">(Contraction)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A, A \leq C}{\Gamma, A \leq C}$</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <figcaption>Figure 1: Lovett's $\mathbf{LWG}$</figcaption>
+            </figure>
+
+            <p>Note that I make a slight modification to Lovett's original presentation of $\mathbf{LWG}$. First, Lovett presents ($\lnot$-Introduction$^*$) as</p>
+            <div class="formula-container">
+            $$
+            (\lnot\text{-Introduction}) \quad \dfrac{A \approx B}{\lnot A \approx \lnot B}
+            $$
+            </div>
+            <p>where $A \approx B$ is defined as mutual grounding, that is, $A \approx B$ is derivable iff both $A \leq B$ and $B \leq A$ are derivable. Thus, it is clear that ($\lnot$-Introduction) and ($\lnot$-Introduction$^*$) are equivalent modulo this definition of $\approx$. Second, (Mingle) and (Contraction) are not in the original presentation by Lovett because his language is based on sets, not multisets. For instance, Lovett identifies $A, B, B \leq C$ with $A, A, B \leq C$. In contrast, our language is based on multisets, not sets. Therefore, adding (Mingle) and (Contraction) makes no difference, at least in the context of this paper.</p>
+
+            <p>While straightforward, the system $\mathbf{LWG}$ exhibits certain peculiarities. It possesses a full set of left introduction rules (the four Agglomeration rules) but entirely lacks right introduction rules, rendering it notably asymmetric. A further point of concern is the cumbersome rule ($\lnot$-Introduction$^*$). This rule, superficially akin to contraposition, demands an additional premise, $B \leq A$. Without further justification, it appears ad hoc. Lovett (2020, p. 26) defends the rule by demonstrating its necessity for the admissibility of Leibniz's Law&mdash;the principle that any two formulas that are mutually grounded are substitutable within a g-formula. However, I argue that such a justification is precisely what constitutes an ad-hoc move, as the rule's sole purpose is to force the admissibility of Leibniz's Law. Hence, the development of a more balanced and principled system is desirable; in the following section, we introduce a sequent calculus for weak full grounding as such a system.</p>
+
+            <h2 id="sec-a-simple-sequent-calculus">3. A Simple Sequent Calculus for Weak Full Grounding</h2>
+
+            <p>A <em>sequent</em> is a pair $\langle \Gamma, \Delta \rangle$ consisting of multisets of formulas $\Gamma$ and $\Delta$. Following standard notation, we write sequents as $\Gamma \Rightarrow \Delta$. For the most part, we interpret sequents as expressing grounding. [8] The intended meaning of a given sequent,</p>
+            <div class="formula-container">
+            $$
+            \Gamma \Rightarrow \Delta \tag{1}
+            $$
+            </div>
+            <p>is the same as that of the following g-formula:</p>
+            <div class="formula-container">
+            $$
+            \Gamma \leq \bigvee\Delta \tag{2}
+            $$
+            </div>
+            <p>That is, the sequent $\Gamma \Rightarrow \Delta$ is intended to be interpreted as &lsquo;$\Gamma$ weakly fully grounds $\bigvee\Delta$,&rsquo; or &lsquo;all members of $\Gamma$ together weakly fully ground at least one member of $\Delta$.&rsquo; Or, equivalently, we could interpret the sequent as &lsquo;anything disjunctively explained by $\Delta$ is also conjunctively explained by $\Gamma$,&rsquo; as discussed in the previous section.</p>
+            <div class="inline-note">
+                <p><strong>[8]</strong> However, we occasionally interpret them as expressing <em>analytic containment</em> when discussing the calculus for analytic containment, particularly in <a href="#sec-duality">Section 4</a>.</p>
+            </div>
+
+            <h3 id="subsec-subject-matter">3.1. Subject-matter</h3>
+
+            <p>To develop a sequent calculus for weak full grounding, we employ the notion of <em>subject matter</em>. In this section, I briefly introduce this notion.</p>
+
+            <p>A sentence's subject matter is what the sentence is <em>about</em>. While philosophers continue to debate the nature of subject matter, with various competing viewpoints and no clear consensus yet, [9] there is less disagreement regarding its formal behavior. In particular, we can adopt a relatively straightforward formal approach to subject matter in a propositional language. Roughly speaking, the subject matter of a formula $A$ can be identified with the set of literals that &lsquo;occur&rsquo; in $A$. This makes intuitive sense: it is quite natural to think that the subject matter of $p \land \lnot q$ is completely determined by $p$ and $\lnot q$. To make this idea precise, we define the notions of positive and negative occurrence (see, for instance, French 2017, Definition 3.1):</p>
+            <div class="inline-note">
+                <p><strong>[9]</strong> See Hawke (2018) for opposing philosophical views.</p>
+            </div>
+
+            <dl>
+                <dt><strong>Definition 3.1</strong></dt>
+                <dd>
+                    The <em>positive</em> and <em>negative</em> occurrences of a given propositional variable $p$ in a given formula are recursively defined as follows:
+                    <ul>
+                        <li>$p$ occurs positively in $p$.</li>
+                        <li>If $p$ occurs positively (negatively) in $A$, then it occurs negatively (positively) in $\lnot A$.</li>
+                        <li>If $p$ occurs positively (negatively) in $A$ or $B$, then it occurs positively (negatively) in $A \circ B$, for $\circ \in \{ \land, \lor \}$.</li>
+                    </ul>
+                </dd>
+            </dl>
+
+            <p>Next, we define the subject matter $\sigma(A)$ of a formula $A$ as follows: [10]</p>
+            <div class="inline-note">
+                <p><strong>[10]</strong> This identity condition of subject matter is known as the &lsquo;Angell Condition&rsquo; (Randriamahazaka 2022). Essentially the same condition is adopted in Ferguson (2016) and French (2017). An alternative, more coarse-grained condition&mdash;known as the &lsquo;Parry Condition&rsquo;&mdash;identifies the subject matter of a sentence simply with the set of propositional variables occurring in it.</p>
+            </div>
+
+            <dl>
+                <dt><strong>Definition 3.2 (Subject Matter)</strong></dt>
+                <dd>
+                    For any formula $A$, define the function $\sigma : Fml \to \mathfrak{P}(Lit)$ by,
+                    <div class="formula-container">
+                    $$
+                    \sigma(A) := \{ p \mid p \text{ occurs positively in } A \} \cup \{ \lnot p \mid p \text{ occurs negatively in } A \}. \tag{3}
+                    $$
+                    </div>
+                    We call $\sigma(A)$ the <em>subject matter</em> of $A$.
+                </dd>
+            </dl>
+            <p>Although $\sigma$ assigns a set of literals to a single formula, we extend it to multisets of formulas by defining $\sigma(\Gamma) := \bigcup_{A \in \Gamma}\sigma(A)$.</p>
+
+            <h3 id="subsec-glwg">3.2. The Sequent Calculus $\mathcal{G}_\mathbf{LWG}$</h3>
+
+            <p>Making use of the notion of subject matter, we construct the sequent calculus $\mathcal{G}_\mathbf{LWG}$ for weak full grounding, as shown in Figure 2.</p>
+
+            <figure class="system-figure" id="fig-sequent-calculus-for-grounding">
+                <table class="system-table">
+                    <tbody>
+                        <tr class="section-head"><th colspan="4">Initial Sequents</th></tr>
+                        <tr>
+                            <td class="rule-name">(Initial$^+$)</td>
+                            <td class="rule-body" colspan="3">$\Gamma, p \Rightarrow p, \Delta \quad \text{where } \sigma(\Gamma, p) \subseteq \sigma(p, \Delta)$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">(Initial$^-$)</td>
+                            <td class="rule-body" colspan="3">$\Gamma, \lnot p \Rightarrow \lnot p, \Delta \quad \text{where } \sigma(\Gamma, \lnot p) \subseteq \sigma(\lnot p, \Delta)$</td>
+                        </tr>
+
+                        <tr class="section-head"><th colspan="4">Logical Rules</th></tr>
+                        <tr>
+                            <td class="rule-name">($\land$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A, B \Rightarrow \Delta}{\Gamma, A \land B \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\land$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, \Delta \quad \Gamma \Rightarrow B, \Delta}{\Gamma \Rightarrow A \land B, \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lor$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A \Rightarrow \Delta \quad \Gamma, B \Rightarrow \Delta}{\Gamma, A \lor B \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lor$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, B, \Delta}{\Gamma \Rightarrow A \lor B, \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\land$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, \lnot A \Rightarrow \Delta \quad \Gamma, \lnot B \Rightarrow \Delta}{\Gamma, \lnot(A \land B) \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lnot\land$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow \lnot A, \lnot B, \Delta}{\Gamma \Rightarrow \lnot(A \land B), \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\lor$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, \lnot A, \lnot B \Rightarrow \Delta}{\Gamma, \lnot(A \lor B) \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lnot\lor$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow \lnot A, \Delta \quad \Gamma \Rightarrow \lnot B, \Delta}{\Gamma \Rightarrow \lnot(A \lor B), \Delta}$</td>
+                        </tr>
+                        <tr>
+                            <td class="rule-name">($\lnot\lnot$L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A \Rightarrow \Delta}{\Gamma, \lnot\lnot A \Rightarrow \Delta}$</td>
+                            <td class="rule-name">($\lnot\lnot$R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, \Delta}{\Gamma \Rightarrow \lnot\lnot A, \Delta}$</td>
+                        </tr>
+
+                        <tr class="section-head"><th colspan="4">Structural Rules</th></tr>
+                        <tr>
+                            <td class="rule-name">(Contraction L)</td>
+                            <td class="rule-body">$\dfrac{\Gamma, A, A \Rightarrow \Delta}{\Gamma, A \Rightarrow \Delta}$</td>
+                            <td class="rule-name">(Contraction R)</td>
+                            <td class="rule-body">$\dfrac{\Gamma \Rightarrow A, A, \Delta}{\Gamma \Rightarrow A, \Delta}$</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <figcaption>Figure 2: Sequent Calculus $\mathcal{G}_\mathbf{LWG}$</figcaption>
+            </figure>
+
+            <p>All initial sequents and rules in $\mathcal{G}_\mathbf{LWG}$ sound natural when interpreted ground-theoretically. [11] For instance, ($\land$L) indicates that, if $\Gamma, A, B$ weakly fully ground $\Delta$, then $\Gamma, A \land B$ also weakly fully ground $\Delta$. This is highly plausible, given that weak full grounding is a relation in which the explanatory role of the grounded is included in that of the grounds. If the explanatory role of $\Delta$ is included in that of $\Gamma, A, B$, then it must also be included in that of $\Gamma, A \land B$. Similar considerations apply to all other rules and initial sequents.</p>
+            <div class="inline-note">
+                <p><strong>[11]</strong> It is interesting to compare $\mathcal{G}_\mathbf{LWG}$ with the sequent-style systems developed by Poggiolesi (2025) and Hill and Poggiolesi (2025). In particular, there is a similarity between (Initial$^+$) and (Initial$^-$) displayed above and the initial sequents in the system presented by Hill and Poggiolesi (2025). I am grateful to an anonymous reviewer for pointing this out.</p>
+            </div>
+
+            <p>One characteristic feature of this sequent calculus $\mathcal{G}_\mathbf{LWG}$ lies in its initial sequents. It mandates that, in any initial sequent, its antecedent and its succedent must share a literal <em>and the subject matter of the antecedent must be included in that of the succedent</em>. Another distinguishing feature of $\mathcal{G}_\mathbf{LWG}$ is its similarity to $\mathbf{FDE}$. Indeed, if we replace (Initial$^+$) and (Initial$^-$) with</p>
+            <div class="formula-container">
+            $$
+            \begin{array}{rl}
+                (\text{Initial}^+_\mathbf{FDE}) & \Gamma, p \Rightarrow p, \Delta \\
+                (\text{Initial}^-_\mathbf{FDE}) & \Gamma, \lnot p \Rightarrow \lnot p, \Delta 
+            \end{array}
+            $$
+            </div>
+            <p>the resulting calculus is essentially the same as Pynko's (1995) calculus $\mathcal{G}_\mathbf{B}$ for $\mathbf{FDE}$. Furthermore, another more significant feature of $\mathcal{G}_\mathbf{LWG}$ is its &lsquo;duality&rsquo; with the sequent calculus $\mathcal{G}_\mathbf{AC}$ for analytic containment by French (2017). The precise meaning of &lsquo;duality&rsquo; will be discussed in the next section, but it is worth noting that $\mathcal{G}_\mathbf{AC}$ is the same as $\mathcal{G}_\mathbf{LWG}$ except for its initial sequents, which are:</p>
+            <div class="formula-container">
+            $$
+            \begin{array}{rl}
+                (\text{Initial}^+_\mathbf{AC}) & \Gamma, p \Rightarrow p, \Delta \quad \text{where } \sigma(p, \Delta) \subseteq \sigma(\Gamma, p) \\
+                (\text{Initial}^-_\mathbf{AC}) & \Gamma, \lnot p \Rightarrow \lnot p, \Delta \quad \text{where } \sigma(\lnot p, \Delta) \subseteq \sigma(\Gamma, \lnot p) 
+            \end{array}
+            $$
+            </div>
+            <p>The only difference lies in the direction of the subject matter inclusion.</p>
+
+            <p>$\mathcal{G}_\mathbf{LWG}$ avoids the awkwardness we mentioned in the previous section. First, it is <em>not lopsided</em>. In fact, each left (right) introduction rule in $\mathcal{G}_\mathbf{LWG}$ has a symmetrical right (left) introduction rule as its counterpart, making the system balanced. Second, it is <em>not ad-hoc</em>. Unlike $\mathbf{LWG}$, which includes the ad-hoc rule</p>
+            <div class="formula-container">
+            $$
+            (\lnot\text{-Introduction}^*) \quad \dfrac{A \leq B \quad B \leq A}{\lnot B \leq \lnot A}
+            $$
+            </div>
+            <p>to validate Leibniz's Law, $\mathcal{G}_\mathbf{LWG}$ does not contain such a rule. Instead, $\mathcal{G}_\mathbf{LWG}$ is strong enough to make the counterpart of ($\lnot$-Introduction$^*$) admissible. The admissibility of this counterpart will follow as a corollary once we prove <a href="#lem-restricted-contraposition">Lemma 3.4</a> in <a href="#subsec-lemmas">Section 3.3</a>.</p>
+
+            <h3 id="subsec-lemmas">3.3. Some Lemmas</h3>
+
+            <p>Note that many of the results below are suitably dualized versions of those from French (2017).</p>
+
+            <p>Thus far, we have introduced the sequent calculus $\mathcal{G}_\mathbf{LWG}$. In <a href="#sec-duality">Sections 4</a> and <a href="#sec-adequacy">5</a>, we will show that $\mathcal{G}_\mathbf{LWG}$ is sound and complete with respect to $\mathbf{LWG}$. Prior to this, however, it will be beneficial to establish some preliminary lemmas.</p>
+
+            <p>For soundness, we must demonstrate that the counterpart of ($\lnot$-Introduction$^*$) is at least admissible in $\mathcal{G}_\mathbf{LWG}$. This follows as a corollary to <a href="#lem-restricted-contraposition">Lemma 3.4</a>, which is proved below. To establish this lemma, the following three lemmas are required. Note that <a href="#lem-subject-matter-inclusion">Lemma 3.1</a> and <a href="#lem-admissibility-of-weakening">Lemma 3.3</a> are suitably dualized versions of Corollary 3.4 and Theorem 3.6 from French (2017), respectively.</p>
+
+            <dl>
+                <dt id="lem-subject-matter-inclusion"><strong>Lemma 3.1</strong></dt>
+                <dd>
+                    If $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}_\mathbf{LWG}$, then $\sigma(\Gamma) \subseteq \sigma(\Delta)$.
+                    <p><strong>Proof.</strong> For initial sequents, the lemma clearly holds. For each rule, it is sufficient to confirm that if the premises satisfy the lemma, so does the conclusion.</p>
+                    <p>($\land$) and ($\lor$). For the one-premise rules ($\land$L) and ($\lor$R), it is easy to establish that, if the premise satisfies the lemma, so does the conclusion, because $\sigma(A, B) = \sigma(A \land B) = \sigma(A \lor B)$. For the two-premise rules, take ($\land$R) as a representative case. Suppose that $\sigma(\Gamma) \subseteq \sigma(A, \Delta)$ and $\sigma(\Gamma) \subseteq \sigma(B, \Delta)$. Then it is clear that $\sigma(\Gamma) \subseteq \sigma(A, \Delta) \cup \sigma(B, \Delta) = \sigma(A, B, \Delta) = \sigma(A \land B, \Delta)$ as desired.</p>
+                    <p>($\lnot\land$) and ($\lnot\lor$). Similar to the previous cases.</p>
+                    <p>($\lnot\lnot$). Notice that $\sigma(A) = \sigma(\lnot\lnot A)$. Hence, it is obvious that if the premise satisfies the lemma, so does the conclusion for both ($\lnot\lnot$L) and ($\lnot\lnot$R).</p>
+                    <p>(Contraction). Notice that $\sigma(A) = \sigma(A, A)$. Hence, it is obvious that if the premise satisfies the lemma, so does the conclusion for both (Contraction L) and (Contraction R). $\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <dl>
+                <dt><strong>Definition 3.3</strong></dt>
+                <dd>
+                    For any formula $A$, define the <em>De Morgan complexity</em> of $A$, $dmc(A)$, as follows:
+                    <ul>
+                        <li>$dmc(p) = 0$</li>
+                        <li>$dmc(\lnot p) = 0$</li>
+                        <li>$dmc(A \land B) = dmc(A \lor B) = dmc(A) + dmc(B) + 1$</li>
+                        <li>$dmc(\lnot(A \land B)) = dmc(\lnot(A \lor B)) = dmc(A) + dmc(B) + 1$</li>
+                        <li>$dmc(\lnot\lnot A) = dmc(A) + 1$</li>
+                    </ul>
+                </dd>
+            </dl>
+
+            <dl>
+                <dt id="lem-identity"><strong>Lemma 3.2</strong></dt>
+                <dd>
+                    For any arbitrary formula $A$, the following sequent is derivable in $\mathcal{G}_\mathbf{LWG}$:
+                    <div class="formula-container">
+                    $$
+                    (\text{Identity}) \quad \Gamma, A \Rightarrow A, \Delta \quad \text{where } \sigma(\Gamma, A) \subseteq \sigma(A, \Delta)
+                    $$
+                    </div>
+                    <p><strong>Proof.</strong> By induction on the De Morgan complexity of $A$.</p>
+                    <p>Basis: if $dmc(A) = 0$, i.e., $A$ is a literal, then $\Gamma, A \Rightarrow A, \Delta$ is an instance of (Initial$^+$) or (Initial$^-$), and is thus derivable.</p>
+                    <p>Induction Step: suppose that the lemma holds for any formula $A$ such that $dmc(A) \leq n$. Let $\Gamma, \Delta$ be arbitrary multisets such that $\sigma(\Gamma, A) \subseteq \sigma(A, \Delta)$. If $dmc(A) = n + 1$ and $A = B \land C$, then by the induction hypothesis, $\Gamma, C, B \Rightarrow B, B \land C, \Delta$ and $\Gamma, B, C \Rightarrow C, B \land C, \Delta$ are derivable. The side conditions $\sigma(\Gamma, C, B) \subseteq \sigma(B, B \land C, \Delta)$ and $\sigma(\Gamma, B, C) \subseteq \sigma(C, B \land C, \Delta)$ are satisfied because $\sigma(\Gamma, A) \subseteq \sigma(A, \Delta)$ by assumption, and $\sigma(A) = \sigma(B \land C) = \sigma(B) \cup \sigma(C)$. Then, we can derive the desired sequent as follows:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma, C, B \Rightarrow B, B \land C, \Delta} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma, B, C \Rightarrow C, B \land C, \Delta}
+                    }{
+                        \dfrac{
+                            \dfrac{\Gamma, B, C \Rightarrow B \land C, B \land C, \Delta}{\Gamma, B \land C \Rightarrow B \land C, B \land C, \Delta} \, (\land\text{L})
+                        }{
+                            \Gamma, B \land C \Rightarrow B \land C, \Delta
+                        } \, (\text{Contraction R})
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>Similarly for other cases. $\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <dl>
+                <dt id="lem-admissibility-of-weakening"><strong>Lemma 3.3</strong></dt>
+                <dd>
+                    The following two rules are admissible in $\mathcal{G}_\mathbf{LWG}$:
+                    <div class="formula-container">
+                    $$
+                    (\text{Weakening L})^\dagger \quad \dfrac{\Gamma \Rightarrow \Delta}{\Gamma, A \Rightarrow \Delta} \qquad\qquad (\text{Weakening R}) \quad \dfrac{\Gamma \Rightarrow \Delta}{\Gamma \Rightarrow A, \Delta}
+                    $$
+                    </div>
+                    ($\dagger$) with the proviso that $\sigma(A) \subseteq \sigma(\Delta)$. In particular, (Weakening R) is <em>height-preserving</em> admissible.
+                    <p><strong>Proof.</strong> For (Weakening R), we proceed by induction on the depth of derivations.</p>
+                    <p>Basis: if $\Gamma \Rightarrow \Delta$ is an initial sequent, then $\sigma(\Gamma) \subseteq \sigma(\Delta)$ and $\Gamma$ and $\Delta$ share a literal. Since $\sigma(\Gamma) \subseteq \sigma(\Delta) \subseteq \sigma(A, \Delta)$, it follows that $\Gamma \Rightarrow A, \Delta$ is also an initial sequent.</p>
+                    <p>Induction Step: suppose $\Gamma \Rightarrow \Delta$ is obtained by a derivation $\mathcal{D}$ of depth $n + 1$. If the last rule applied is ($\land$R), the derivation has the following form:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma \Rightarrow B, \Delta^\prime} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma \Rightarrow C, \Delta^\prime}
+                    }{
+                        \Gamma \Rightarrow B \land C, \Delta^\prime
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>where $\Delta = B \land C, \Delta^\prime$. Since the depths of $\mathcal{D}_0$ and $\mathcal{D}_1$ are $\leq n$, by the induction hypothesis, both $\Gamma \Rightarrow A, B, \Delta^\prime$ and $\Gamma \Rightarrow A, C, \Delta^\prime$ are derivable at depth $\leq n$. By applying ($\land$R), the desired sequent $\Gamma \Rightarrow A, B \land C, \Delta^\prime$ is derivable at depth $\leq n+1$. Other cases are similar.</p>
+                    <p>For (Weakening L), we again use induction on the depth of derivations.</p>
+                    <p>Basis: if $\Gamma \Rightarrow \Delta$ is an initial sequent, then $\sigma(\Gamma) \subseteq \sigma(\Delta)$ and $\Gamma$ and $\Delta$ share a literal. Since $\sigma(A) \subseteq \sigma(\Delta)$ by the proviso, we have $\sigma(\Gamma, A) \subseteq \sigma(\Delta)$. Thus, $\Gamma, A \Rightarrow \Delta$ is also an initial sequent.</p>
+                    <p>Induction Step: suppose $\Gamma \Rightarrow \Delta$ is derived at depth $n + 1$. If the last rule applied is ($\land$R):</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma \Rightarrow B, \Delta^\prime} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma \Rightarrow C, \Delta^\prime}
+                    }{
+                        \Gamma \Rightarrow B \land C, \Delta^\prime
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>where $\Delta = B \land C, \Delta^\prime$. By the height-preserving admissibility of (Weakening R), $\Gamma \Rightarrow B, \Delta^\prime, \Delta$ and $\Gamma \Rightarrow C, \Delta^\prime, \Delta$ are derivable at depth $\leq n$. By the induction hypothesis, both $\Gamma, A \Rightarrow B, \Delta^\prime, \Delta$ and $\Gamma, A \Rightarrow C, \Delta^\prime, \Delta$ are derivable. Using ($\land$R), we obtain $\Gamma, A \Rightarrow B \land C, \Delta^\prime, \Delta$. Since $B \land C, \Delta^\prime = \Delta$, repeated applications of (Contraction R) yield the desired sequent $\Gamma, A \Rightarrow B \land C, \Delta^\prime$. Other cases are similar. $\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <dl>
+                <dt><strong>Remark 1</strong></dt>
+                <dd>
+                    It is worth noting that while the restricted left weakening rule described above is admissible in $\mathcal{G}_\mathbf{LWG}$, the standard unrestricted version is not. This follows from <a href="#lem-subject-matter-inclusion">Lemma 3.1</a>. To see this, suppose <em>for reductio</em> that the unrestricted left weakening rule were admissible in $\mathcal{G}_\mathbf{LWG}$. Since $p \Rightarrow p$ is an instance of (Initial$^+$) and thus derivable, the unrestricted rule would allow us to derive $q, p \Rightarrow p$. However, as $\sigma(q, p) \not\subseteq \sigma(p)$, <a href="#lem-subject-matter-inclusion">Lemma 3.1</a> implies that $q, p \Rightarrow p$ is <em>not</em> derivable in $\mathcal{G}_\mathbf{LWG}$, yielding a contradiction. Thus, the unrestricted left weakening rule is not admissible in $\mathcal{G}_\mathbf{LWG}$. [12]
+                </dd>
+            </dl>
+            <div class="inline-note">
+                <p><strong>[12]</strong> I am grateful to an anonymous reviewer for suggesting that this point be made explicit.</p>
+            </div>
+
+            <p>For any multiset $\Gamma$, let $\lnot\Gamma := \{ \lnot A \mid A \in \Gamma \}$. By virtue of the derivability of (Identity) and the admissibility of (Weakening L), the admissibility of the following rule is established, which serves as a generalization of the ad-hoc rule ($\lnot$-Introduction$^*$) discussed in <a href="#sec-weak-full-grounding">Section 2</a>.</p>
+
+            <dl>
+                <dt id="lem-restricted-contraposition"><strong>Lemma 3.4</strong></dt>
+                <dd>
+                    The following rule is admissible in $\mathcal{G}_\mathbf{LWG}$:
+                    <div class="formula-container">
+                    $$
+                    (\text{Restricted Contraposition})^\ddagger \quad \dfrac{\Gamma_0, A \Rightarrow B, \Delta_0 \quad \Gamma_1, B \Rightarrow A, \Delta_1}{\lnot\Delta_0, \lnot B \Rightarrow \lnot A, \lnot\Gamma_0}
+                    $$
+                    </div>
+                    ($\ddagger$) where $\sigma(B, \Delta_0) \subseteq \sigma(\Gamma_1, B)$ and $\sigma(A, \Delta_1) \subseteq \sigma(\Gamma_0, A)$.
+                    <p><strong>Proof.</strong> We prove by induction on the depth $n$ of the derivation of $\Gamma_0, A \Rightarrow B, \Delta_0$ that: if $\Gamma_0, A \Rightarrow B, \Delta_0$ has a derivation of depth $n$, and $\Gamma_1, B \Rightarrow A, \Delta_1$ is derivable, then $\lnot \Delta_0, \lnot B \Rightarrow \lnot A, \lnot \Gamma_0$ is derivable, provided that the side condition ($\ddagger$) is satisfied. Before proceeding, note that</p>
+                    <div class="formula-container" id="eq-side-condition">
+                    $$
+                    \sigma(\Gamma_0, A) = \sigma(B, \Delta_0) = \sigma(\Gamma_1, B) = \sigma(A, \Delta_1). \tag{4}
+                    $$
+                    </div>
+                    <p>This follows from the side condition ($\ddagger$) and the fact that $\sigma(\Gamma_0, A) \subseteq \sigma(B, \Delta_0)$ and $\sigma(\Gamma_1, B) \subseteq \sigma(A, \Delta_1)$, which are consequences of <a href="#lem-subject-matter-inclusion">Lemma 3.1</a> and the derivability of $\Gamma_0, A \Rightarrow B, \Delta_0$ and $\Gamma_1, B \Rightarrow A, \Delta_1$.</p>
+                    <p>Basis: if $\Gamma_0, A \Rightarrow B, \Delta_0$ is an initial sequent, then a literal $p^*$ is shared by $\Gamma_0, A$ and $B, \Delta_0$. Then $\lnot p^*$ is also shared by $\lnot\Delta_0, \lnot B$ and $\lnot A, \lnot\Gamma_0$. By <a href="#eq-side-condition">(4)</a>, we have $\sigma(\Delta_0, B) \subseteq \sigma(A, \Gamma_0)$, which implies $\sigma(\lnot\Delta_0, \lnot B) \subseteq \sigma(\lnot A, \lnot\Gamma_0)$. Therefore, $\lnot\Delta_0, \lnot B \Rightarrow \lnot A, \lnot\Gamma_0$ is an instance of (Identity), which is derivable by <a href="#lem-identity">Lemma 3.2</a>.</p>
+                    <p>Induction Step: suppose as the induction hypothesis that: if $\Gamma_0, A \Rightarrow B, \Delta_0$ has a derivation of depth $n$ and $\Gamma_1, B \Rightarrow A, \Delta_1$ is derivable, then $\lnot \Delta_0, \lnot B \Rightarrow \lnot A, \lnot \Gamma_0$ is derivable, when ($\ddagger$) is satisfied. Assume:</p>
+                    <ul>
+                        <li>a. $\Gamma_0, A \Rightarrow B, \Delta_0$ has a derivation $\mathcal{D}$ of depth $n + 1$;</li>
+                        <li>b. $\Gamma_1, B \Rightarrow A, \Delta_1$ is derivable;</li>
+                        <li>c. $\sigma(B, \Delta_0) \subseteq \sigma(\Gamma_1, B)$ and $\sigma(A, \Delta_1) \subseteq \sigma(\Gamma_0, A)$.</li>
+                    </ul>
+                    <p>We consider the case where the last rule applied in $\mathcal{D}$ is ($\land$R). There are two subcases.</p>
+                    <p>(i) The case where $B$ is not the principal formula of ($\land$R). Then the derivation $\mathcal{D}$ has the following form:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_{0}}{\Gamma_0, A \Rightarrow B, \Delta_0^\prime, C} \quad
+                        \dfrac{\mathcal{D}_{1}}{\Gamma_0, A \Rightarrow B, \Delta_0^\prime, D}
+                    }{
+                        \Gamma_0, A \Rightarrow B, \Delta_0^\prime, C \land D
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>where $\Delta_0^\prime, C \land D = \Delta_0$. Since $\mathcal{D}_{0}$ and $\mathcal{D}_{1}$ are of depth $\leq n$, by the height-preserving admissibility of (Weakening R), they can be transformed into the following derivations $\mathcal{D}^\prime_{0}$ and $\mathcal{D}^\prime_{1}$ of depth $\leq n$:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{\mathcal{D}^\prime_{0}}{\Gamma_0, A \Rightarrow B, \Delta_0^\prime, C, C \land D} \qquad\qquad \dfrac{\mathcal{D}^\prime_{1}}{\Gamma_0, A \Rightarrow B, \Delta_0^\prime, D, C \land D}
+                    $$
+                    </div>
+                    <p>By (b), $\Gamma_1, B \Rightarrow A, \Delta_1$ is derivable. By (c), the side condition ($\ddagger$) is satisfied, for $\sigma(B, \Delta_0^\prime, C, C \land D) = \sigma(B, \Delta_0^\prime, D, C \land D) = \sigma(B, \Delta_0^\prime, C \land D) = \sigma(B, \Delta_0) = \sigma(\Gamma_0, A)$. Thus, by the induction hypothesis, we can convert $\mathcal{D}^\prime_{0}$ and $\mathcal{D}^\prime_{1}$ into:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{\mathcal{D}^{\prime\prime}_{0}}{\lnot(C \land D), \lnot C, \lnot\Delta^\prime_0, \lnot B \Rightarrow \lnot A, \lnot\Gamma_0} \qquad \dfrac{\mathcal{D}^{\prime\prime}_{1}}{\lnot(C \land D), \lnot D, \lnot\Delta^\prime_0, \lnot B \Rightarrow \lnot A, \lnot\Gamma_0}
+                    $$
+                    </div>
+                    <p>Applying ($\lnot\land$L) and (Contraction L) yields the desired sequent $\lnot (C \land D), \lnot\Delta^\prime_0, \lnot B \Rightarrow \lnot A, \lnot\Gamma_0$, noting that $\lnot(C \land D), \lnot\Delta_0^\prime = \lnot\Delta_0$.</p>
+                    <p>(ii) The case where $B$ is the principal formula of ($\land$R). In this case, $\mathcal{D}$ has the following form:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_{0}}{\Gamma_0, A \Rightarrow C, \Delta_0} \quad
+                        \dfrac{\mathcal{D}_{1}}{\Gamma_0, A \Rightarrow D, \Delta_0}
+                    }{
+                        \Gamma_0, A \Rightarrow C \land D, \Delta_0
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>where $C \land D = B$. By (b), $\Gamma_1, C \land D \Rightarrow A, \Delta_1$ is derivable. Thus, by <a href="#lem-subject-matter-inclusion">Lemma 3.1</a>, $\sigma(C \land D) \subseteq \sigma(\Gamma_1, C \land D) \subseteq \sigma(A, \Delta_1)$. Since $\sigma(C) \cup \sigma(D) = \sigma(C \land D)$, it follows that $\sigma(C) \cup \sigma(D) \subseteq \sigma(A, \Delta_1)$. Hence, as the side condition ($\dagger$) of (Weakening L) is met, by the admissibility of (Weakening L), both $\Gamma_1, C \land D, C \Rightarrow A, \Delta_1$ and $\Gamma_1, C \land D, D \Rightarrow A, \Delta_1$ are derivable. By (c), it is verified that the side condition ($\ddagger$) is met. Therefore, by the induction hypothesis, $\mathcal{D}_{0}$ and $\mathcal{D}_{1}$ can be converted into:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{\mathcal{D}^\prime_{0}}{\lnot\Delta_0, \lnot C \Rightarrow \lnot A, \lnot\Gamma_0} \qquad\qquad \dfrac{\mathcal{D}^\prime_{1}}{\lnot\Delta_0, \lnot D \Rightarrow \lnot A, \lnot\Gamma_0}
+                    $$
+                    </div>
+                    <p>Applying ($\lnot\land$L) gives the desired sequent $\lnot\Delta_0, \lnot (C \land D) \Rightarrow \lnot A, \lnot\Gamma_0$. $\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <p>As a corollary to this lemma, the counterpart of ($\lnot$-Introduction$^*$) is also admissible in $\mathcal{G}_\mathbf{LWG}$, as it is a special case of (Restricted Contraposition).</p>
+
+            <p>Furthermore, the following two lemmas will prove useful in the proofs of soundness and completeness.</p>
+
+            <dl>
+                <dt id="lem-context-independent"><strong>Lemma 3.5</strong></dt>
+                <dd>
+                    For any two-premise rule in $\mathcal{G}_\mathbf{LWG}$, its context independent version is admissible. For example, the context independent version of ($\land$R) is:
+                    <div class="formula-container">
+                    $$
+                    \dfrac{\Gamma_0 \Rightarrow A, \Delta_0 \quad \Gamma_1 \Rightarrow B, \Delta_1}{\Gamma_0, \Gamma_1 \Rightarrow A \land B, \Delta_0, \Delta_1}
+                    $$
+                    </div>
+                    This lemma states that this rule is admissible in $\mathcal{G}_\mathbf{LWG}$.
+                    <p><strong>Proof.</strong> We consider ($\land$R) as a representative case. A similar argument applies to the other cases.</p>
+                    <p>Suppose that $\Gamma_0 \Rightarrow A, \Delta_0$ and $\Gamma_1 \Rightarrow B, \Delta_1$ are derivable. By <a href="#lem-subject-matter-inclusion">Lemma 3.1</a>, we have $\sigma(\Gamma_0) \subseteq \sigma(A, \Delta_0)$ and $\sigma(\Gamma_1) \subseteq \sigma(B, \Delta_1)$. By applying the admissible rule (Weakening R) to $\Gamma_0 \Rightarrow A, \Delta_0$, the sequent $\Gamma_0 \Rightarrow A, A \land B, \Delta_0, \Delta_1$ is derivable. By the admissibility of (Weakening L), it follows that $\Gamma_0, \Gamma_1 \Rightarrow A, A \land B, \Delta_0, \Delta_1$ is also derivable. The side condition for (Weakening L) is satisfied since $\sigma(\Gamma_1) \subseteq \sigma(B, \Delta_1) \subseteq \sigma(A, A \land B, \Delta_0, \Delta_1)$. Similarly, $\Gamma_0, \Gamma_1 \Rightarrow B, A \land B, \Delta_0, \Delta_1$ can be shown to be derivable. Then, the desired sequent is obtained as follows:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma_0, \Gamma_1 \Rightarrow A, A \land B, \Delta_0, \Delta_1} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma_0, \Gamma_1 \Rightarrow B, A \land B, \Delta_0, \Delta_1}
+                    }{
+                        \dfrac{\Gamma_0, \Gamma_1 \Rightarrow A \land B, A \land B, \Delta_0, \Delta_1}{\Gamma_0, \Gamma_1 \Rightarrow A \land B, \Delta_0, \Delta_1} \, (\text{Contraction R})
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>$\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <dl>
+                <dt id="lem-double-negation-inversion"><strong>Lemma 3.6</strong></dt>
+                <dd>
+                    The following rules are admissible in $\mathcal{G}_\mathbf{LWG}$:
+                    <div class="formula-container">
+                    $$
+                    (\lnot\lnot\text{Inversion L}) \quad \dfrac{\Gamma, \lnot\lnot A \Rightarrow \Delta}{\Gamma, A \Rightarrow \Delta} \qquad\qquad (\lnot\lnot\text{Inversion R}) \quad \dfrac{\Gamma \Rightarrow \lnot\lnot A, \Delta}{\Gamma \Rightarrow A, \Delta}
+                    $$
+                    </div>
+                    <p><strong>Proof.</strong> For ($\lnot\lnot$Inversion L), by induction on the depth of derivations.</p>
+                    <p>Basis: if $\Gamma, \lnot\lnot A \Rightarrow \Delta$ is an initial sequent, then $\Gamma$ and $\Delta$ share a literal and $\sigma(\Gamma, \lnot\lnot A) \subseteq \sigma(\Delta)$. Since $\sigma(\lnot\lnot A) = \sigma(A)$, it follows that $\sigma(\Gamma, A) \subseteq \sigma(\Delta)$, so $\Gamma, A \Rightarrow \Delta$ is also an initial sequent.</p>
+                    <p>Induction Step: if a derivation of $\Gamma, \lnot\lnot A \Rightarrow \Delta$ is of depth $n + 1$, then there are two cases:</p>
+                    <p>(i) In the case where $\lnot\lnot A$ is the principal formula of the last application of the rule ($\lnot\lnot$L), the derivation is like:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}}{\Gamma, A \Rightarrow \Delta}
+                    }{
+                        \Gamma, \lnot\lnot A \Rightarrow \Delta
+                    } \, (\lnot\lnot\text{L})
+                    $$
+                    </div>
+                    <p>So we already have a derivation $\mathcal{D}$ of $\Gamma, A \Rightarrow \Delta$.</p>
+                    <p>(ii) In the case where $\lnot\lnot A$ is not the principal formula of the last rule application, then the principal formula must be in $\Gamma$ or $\Delta$. If the last rule is ($\lor$L), the derivation has the following form:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma^\prime, B, \lnot\lnot A \Rightarrow \Delta} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma^\prime, C, \lnot\lnot A \Rightarrow \Delta}
+                    }{
+                        \Gamma^\prime, B \lor C, \lnot\lnot A \Rightarrow \Delta
+                    } \, (\lor\text{L})
+                    $$
+                    </div>
+                    <p>where $\Gamma^\prime, B \lor C = \Gamma$. Since $\mathcal{D}_0$ and $\mathcal{D}_1$ are of depth $\leq n$, by the induction hypothesis, $\Gamma^\prime, B, A \Rightarrow \Delta$ and $\Gamma^\prime, C, A \Rightarrow \Delta$ are derivable. Therefore, by ($\lor$L), $\Gamma^\prime, B \lor C, A \Rightarrow \Delta$ is derived, as desired.</p>
+                    <p>A symmetric argument establishes the admissibility of ($\lnot\lnot$Inversion R). $\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <h2 id="sec-duality">4. Negation Duality with Analytic Containment and Soundness</h2>
+
+            <p>As briefly discussed in <a href="#sec-a-simple-sequent-calculus">Section 3</a>, there is a close relationship between our system $\mathcal{G}_\mathbf{LWG}$ and the system $\mathcal{G}_\mathbf{AC}$ for analytic containment introduced by French (2017). In this section, we will characterize this relationship from the perspective of &lsquo;negation duality&rsquo; in the sense of Da R&eacute; et al. (2020). Furthermore, several facts following from this duality&mdash;notably cut-elimination&mdash;will be used to prove the soundness of $\mathcal{G}_\mathbf{LWG}$ with respect to $\mathbf{LWG}$.</p>
+
+            <p>To reiterate, $\mathcal{G}_\mathbf{AC}$ shares the same logical and structural rules as $\mathcal{G}_\mathbf{LWG}$, with the sole difference being its initial sequents. As discussed in <a href="#subsec-glwg">Section 3.2</a>, $\mathcal{G}_\mathbf{AC}$ is obtained from $\mathcal{G}_\mathbf{LWG}$ by replacing (Initial$^+$) and (Initial$^-$) with (Initial$^+_\mathbf{AC}$) and (Initial$^-_\mathbf{AC}$). The only difference in initial sequents lies in the direction of subject matter inclusion: in $\mathcal{G}_\mathbf{LWG}$, if $\Gamma \Rightarrow \Delta$ is an initial sequent, then $\sigma(\Gamma) \subseteq \sigma(\Delta)$, whereas in $\mathcal{G}_\mathbf{AC}$, the condition is $\sigma(\Delta) \subseteq \sigma(\Gamma)$. This fact suggests a certain &lsquo;duality&rsquo; between the two systems. Moreover, the following two facts, established in French (2017), further exemplify this duality, as is evident when comparing them with <a href="#lem-subject-matter-inclusion">Lemma 3.1</a> and <a href="#lem-admissibility-of-weakening">Lemma 3.3</a>.</p>
+
+            <dl>
+                <dt><strong>Fact 4.1 (French 2017, Corollary 3.4)</strong></dt>
+                <dd>If $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}_\mathbf{AC}$, then $\sigma(\Delta) \subseteq \sigma(\Gamma)$.</dd>
+                <dt><strong>Fact 4.2 (French 2017, Theorem 3.6)</strong></dt>
+                <dd>
+                    The following two rules are admissible in $\mathcal{G}_\mathbf{AC}$:
+                    <div class="formula-container">
+                    $$
+                    (\text{Weakening L}) \quad \dfrac{\Gamma \Rightarrow \Delta}{\Gamma, A \Rightarrow \Delta} \qquad\qquad (\text{Weakening R})^\natural \quad \dfrac{\Gamma \Rightarrow \Delta}{\Gamma \Rightarrow A, \Delta}
+                    $$
+                    </div>
+                    ($\natural$) with the proviso that $\sigma(A) \subseteq \sigma(\Gamma)$.
+                </dd>
+            </dl>
+
+            <p>It is worth noting that, in both facts, the direction of subject matter inclusion is the reverse of that in <a href="#lem-subject-matter-inclusion">Lemma 3.1</a> and <a href="#lem-admissibility-of-weakening">Lemma 3.3</a>. Moreover, a symmetric argument to that for <a href="#lem-identity">Lemma 3.2</a> establishes the following lemma.</p>
+
+            <dl>
+                <dt id="lem-identity-ac"><strong>Lemma 4.3</strong></dt>
+                <dd>
+                    For any arbitrary formula $A$, the following sequent is derivable in $\mathcal{G}_\mathbf{AC}$:
+                    <div class="formula-container">
+                    $$
+                    (\text{Identity}_\mathbf{AC}) \quad \Gamma, A \Rightarrow A, \Delta \quad \text{where } \sigma(A, \Delta) \subseteq \sigma(\Gamma, A)
+                    $$
+                    </div>
+                </dd>
+            </dl>
+
+            <p>Given these points, it is clear that $\mathcal{G}_\mathbf{LWG}$ and $\mathcal{G}_\mathbf{AC}$ exhibit a certain &lsquo;duality.&rsquo; The question, then, is precisely what kind of duality this is. We can characterize it formally using the concept of &lsquo;negation duality.&rsquo;</p>
+
+            <dl>
+                <dt><strong>Definition 4.1 (Da R&eacute; et al. 2020, Definition 3.1)</strong></dt>
+                <dd>
+                    The notion of <em>negation dual</em> is defined as follows:
+                    <ul>
+                        <li>The negation dual of a sequent $\Gamma \Rightarrow \Delta$ is $\lnot\Delta \Rightarrow \lnot\Gamma$.</li>
+                        <li>The negation dual of a calculus $\mathcal{G}$ is the calculus $\mathcal{G}^\prime$ such that: (i) for any sequent derivable in $\mathcal{G}$, its negation dual is derivable in $\mathcal{G}^\prime$; and (ii) for any sequent derivable in $\mathcal{G}^\prime$, its negation dual is derivable in $\mathcal{G}$.</li>
+                    </ul>
+                </dd>
+            </dl>
+
+            <p>The relationship between $\mathcal{G}_\mathbf{LWG}$ and $\mathcal{G}_\mathbf{AC}$ is then precisely characterized in terms of negation duality.</p>
+
+            <dl>
+                <dt id="lem-duality"><strong>Lemma 4.4</strong></dt>
+                <dd>
+                    $\mathcal{G}_\mathbf{LWG}$ is the negation dual of $\mathcal{G}_\mathbf{AC}$, that is, (i) if $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}_\mathbf{LWG}$, then $\lnot\Delta \Rightarrow \lnot\Gamma$ is derivable in $\mathcal{G}_\mathbf{AC}$, and (ii) if $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}_\mathbf{AC}$, then $\lnot\Delta \Rightarrow \lnot\Gamma$ is derivable in $\mathcal{G}_\mathbf{LWG}$.
+                    <p><strong>Proof.</strong> (i) We proceed by induction on the depth of derivations in $\mathcal{G}_\mathbf{LWG}$.</p>
+                    <p>Basis: if $\Gamma \Rightarrow \Delta$ is an initial sequent in $\mathcal{G}_\mathbf{LWG}$, then a literal $p^*$ is shared by $\Gamma$ and $\Delta$, and $\sigma(\Gamma) \subseteq \sigma(\Delta)$. Consequently, its negation, $\lnot p^*$, is shared by $\lnot\Gamma$ and $\lnot\Delta$. Since $\sigma(\lnot\Gamma) \subseteq \sigma(\lnot\Delta)$, it follows that $\lnot\Delta \Rightarrow \lnot\Gamma$ is an instance of (Identity$_\mathbf{AC}$), which is derivable in $\mathcal{G}_\mathbf{AC}$ by <a href="#lem-identity-ac">Lemma 4.3</a>.</p>
+                    <p>Induction Step: suppose that $\Gamma \Rightarrow \Delta$ is derived at depth $n + 1$ in $\mathcal{G}_\mathbf{LWG}$. We only show the case where the last rule applied is ($\land$R). The derivation in $\mathcal{G}_\mathbf{LWG}$ is as follows:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma \Rightarrow A, \Delta} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma \Rightarrow B, \Delta}
+                    }{
+                        \Gamma \Rightarrow A \land B, \Delta
+                    } \, (\land\text{R})
+                    $$
+                    </div>
+                    <p>Both $\mathcal{D}_0$ and $\mathcal{D}_1$ are of depth $\leq n$. By the induction hypothesis, $\lnot\Delta, \lnot A \Rightarrow \lnot\Gamma$ and $\lnot\Delta, \lnot B \Rightarrow \lnot\Gamma$ are derivable in $\mathcal{G}_\mathbf{AC}$. Then, the desired derivation in $\mathcal{G}_\mathbf{AC}$ is obtained as follows:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}^\prime_0}{\lnot\Delta, \lnot A \Rightarrow \lnot\Gamma} \quad
+                        \dfrac{\mathcal{D}^\prime_1}{\lnot\Delta, \lnot B \Rightarrow \lnot\Gamma}
+                    }{
+                        \lnot\Delta, \lnot (A \land B) \Rightarrow \lnot\Gamma
+                    } \, (\lnot\land\text{L})
+                    $$
+                    </div>
+                    <p>(ii) A symmetric argument applies. $\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <p>This duality lemma is useful. For, if a fact holds for $\mathcal{G}_\mathbf{AC}$, then it immediately follows that its dual fact holds for $\mathcal{G}_\mathbf{LWG}$, and vice versa. Importantly, the cut-elimination theorem for $\mathcal{G}_\mathbf{AC}$ has already been established by French (2017).</p>
+
+            <dl>
+                <dt id="fact-cut-elimination-in-ac"><strong>Fact 4.5 (French 2017, Theorem 3.5)</strong></dt>
+                <dd>
+                    The rule of Cut is admissible in $\mathcal{G}_\mathbf{AC}$:
+                    <div class="formula-container">
+                    $$
+                    (\text{Cut}) \quad \dfrac{\Gamma_0 \Rightarrow A, \Delta_0 \quad A, \Gamma_1 \Rightarrow \Delta_1}{\Gamma_0, \Gamma_1 \Rightarrow \Delta_0, \Delta_1}
+                    $$
+                    </div>
+                </dd>
+            </dl>
+
+            <p>So, by the duality lemma, cut-elimination also obtains in $\mathcal{G}_\mathbf{LWG}$.</p>
+
+            <dl>
+                <dt id="lem-cut-elimination-in-glwg"><strong>Lemma 4.6</strong></dt>
+                <dd>
+                    The rule of Cut is admissible in $\mathcal{G}_\mathbf{LWG}$:
+                    <div class="formula-container">
+                    $$
+                    (\text{Cut}) \quad \dfrac{\Gamma_0 \Rightarrow A, \Delta_0 \quad A, \Gamma_1 \Rightarrow \Delta_1}{\Gamma_0, \Gamma_1 \Rightarrow \Delta_0, \Delta_1}
+                    $$
+                    </div>
+                    <p><strong>Proof.</strong> Suppose that both $\Gamma_0 \Rightarrow A, \Delta_0$ and $A, \Gamma_1 \Rightarrow \Delta_1$ are derivable in $\mathcal{G}_\mathbf{LWG}$. Then, by the duality lemma (<a href="#lem-duality">Lemma 4.4</a>), $\lnot A, \lnot\Delta_0 \Rightarrow \lnot\Gamma_0$ and $\lnot\Delta_1 \Rightarrow \lnot A, \lnot\Gamma_1$ are derivable in $\mathcal{G}_\mathbf{AC}$. Since (Cut) is admissible in $\mathcal{G}_\mathbf{AC}$ (by <a href="#fact-cut-elimination-in-ac">Fact 4.5</a>), $\lnot\Delta_0, \lnot\Delta_1 \Rightarrow \lnot\Gamma_0, \lnot\Gamma_1$ is derivable in $\mathcal{G}_\mathbf{AC}$. Hence, again by the duality lemma, $\lnot\lnot\Gamma_0, \lnot\lnot\Gamma_1 \Rightarrow \lnot\lnot\Delta_0, \lnot\lnot\Delta_1$ is derivable in $\mathcal{G}_\mathbf{LWG}$. Finally, by repeated applications of ($\lnot\lnot$Inversion L) and ($\lnot\lnot$Inversion R), which are admissible in $\mathcal{G}_\mathbf{LWG}$ by <a href="#lem-double-negation-inversion">Lemma 3.6</a>, we derive $\Gamma_0, \Gamma_1 \Rightarrow \Delta_0, \Delta_1$, as desired. $\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <p>Thanks to cut-elimination, we are now in a position to prove the soundness of $\mathcal{G}_\mathbf{LWG}$.</p>
+
+            <dl>
+                <dt id="thm-soundness"><strong>Theorem 4.7 (Soundness)</strong></dt>
+                <dd>
+                    If $\Gamma \leq C$ is derivable in $\mathbf{LWG}$, then $\Gamma \Rightarrow C$ is derivable in $\mathcal{G}_\mathbf{LWG}$.
+                    <p><strong>Proof.</strong> By induction on the depth of derivations in $\mathbf{LWG}$.</p>
+                    <p>Basis: we give representative cases.</p>
+                    <p>(Identity) For any formula $A$, the sequent $A \Rightarrow A$ is an instance of (Identity), which is derivable in $\mathcal{G}_\mathbf{LWG}$ by <a href="#lem-identity">Lemma 3.2</a>.</p>
+                    <p>($\lor$I1) Note that, for any formulas $A$ and $B$, the sequent $A \Rightarrow A, B$ is an instance of (Identity), which is derivable in $\mathcal{G}_\mathbf{LWG}$ by <a href="#lem-identity">Lemma 3.2</a>. Then:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{A \Rightarrow A, B}{A \Rightarrow A \lor B} \, (\lor\text{R})
+                    $$
+                    </div>
+                    <p>($\land$I) Recall that the context-independent rules are admissible in $\mathcal{G}_\mathbf{LWG}$ by <a href="#lem-context-independent">Lemma 3.5</a>. Then, the derivation is as follows, where a double line indicates the use of an admissible rule:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{A \Rightarrow A \quad B \Rightarrow B}{A, B \Rightarrow A \land B} \, \text{CI-(}\land\text{R)}
+                    $$
+                    </div>
+                    <p>Induction Step: again, we give representative cases.</p>
+                    <p>($\lnot\land$-Agglomeration) The derivation is:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\lnot A, \Gamma \Rightarrow C \quad \lnot B, \Delta \Rightarrow C}{\lnot(A \land B), \Gamma, \Delta \Rightarrow C, C} \, \text{CI-(}\lnot\land\text{L)}
+                    }{
+                        \lnot(A \land B), \Gamma, \Delta \Rightarrow C
+                    } \, (\text{Contraction R})
+                    $$
+                    </div>
+                    <p>(Cut) By <a href="#lem-cut-elimination-in-glwg">Lemma 4.6</a>.</p>
+                    <p>($\lnot$-Introduction$^*$) By <a href="#lem-restricted-contraposition">Lemma 3.4</a>. $\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <h2 id="sec-adequacy">5. Completeness</h2>
+
+            <p>Lastly, we aim to demonstrate the completeness of $\mathcal{G}_\mathbf{LWG}$ with respect to $\mathbf{LWG}$. A technical difficulty arises, however, from the fact that our calculus includes</p>
+            <div class="formula-container">
+            $$
+            \Gamma, p \Rightarrow p, \Delta \quad \text{where } \sigma(\Gamma, p) \subseteq \sigma(p, \Delta)
+            $$
+            </div>
+            <p>as an initial sequent. Given that $\Gamma$ and $\Delta$ are arbitrary, it is somewhat difficult to show that the counterpart of $\Gamma, p \Rightarrow p, \Delta$ is derivable in $\mathbf{LWG}$. To overcome this, we employ a particular trick presented by French (2017). The trick is as follows: [13]</p>
+            <div class="inline-note">
+                <p><strong>[13]</strong> Rohan French (pc) informs me that there is an error in his Lemma 3.9 and Theorem 4.2 which arises from defining $\mathcal{G}_\mathbf{AC}$ using multi-premise context-sharing as opposed to multi-premise context-independent rules. Here we have used the corrected versions of these definitions and results.</p>
+            </div>
+
+            <dl>
+                <dt><strong>Definition 5.1 (French 2017, Definition 3.8)</strong></dt>
+                <dd>
+                    The system $\mathcal{G}^-_\mathbf{AC}$ results from replacing (Initial$^+$) and (Initial$^-$) in $\mathcal{G}_\mathbf{AC}$ with:
+                    <div class="formula-container">
+                    $$
+                    (\text{Literal Initial}_\mathbf{AC}) \quad q_0^*, \ldots, q_m^*, p_0^*, \ldots, p_n^* \Rightarrow p_0^*, \ldots, p_n^*,
+                    $$
+                    </div>
+                    where each $q_i^*$ and $p_i^*$ is a literal, and replacing the multi-premise rules ($\land$R), ($\lor$L), ($\lnot\lor$R), and ($\lnot\land$L) with their context independent versions, that is:
+                    <div class="formula-container">
+                    $$
+                    \begin{array}{rlrl}
+                        (\land\text{R}^\prime) & \dfrac{\Gamma_0 \Rightarrow A, \Delta_0 \quad \Gamma_1 \Rightarrow B, \Delta_1}{\Gamma_0, \Gamma_1 \Rightarrow A \land B, \Delta_0, \Delta_1} & (\lor\text{L}^\prime) & \dfrac{\Gamma_0, A \Rightarrow \Delta_0 \quad \Gamma_1, B \Rightarrow \Delta_1}{\Gamma_0, \Gamma_1, A \lor B \Rightarrow \Delta_0, \Delta_1} \\[4ex]
+                        (\lnot\lor\text{R}^\prime) & \dfrac{\Gamma_0 \Rightarrow \lnot A, \Delta_0 \quad \Gamma_1 \Rightarrow \lnot B, \Delta_1}{\Gamma_0, \Gamma_1 \Rightarrow \lnot(A \lor B), \Delta_0, \Delta_1} & (\lnot\land\text{L}^\prime) & \dfrac{\Gamma_0, \lnot A \Rightarrow \Delta_0 \quad \Gamma_1, \lnot B \Rightarrow \Delta_1}{\Gamma_0, \Gamma_1, \lnot(A \land B) \Rightarrow \Delta_0, \Delta_1}
+                    \end{array}
+                    $$
+                    </div>
+                </dd>
+            </dl>
+
+            <dl>
+                <dt id="fact-minus-system-ac"><strong>Fact 5.1 (French 2017, Lemma 3.9)</strong></dt>
+                <dd>Any sequent derivable in $\mathcal{G}_\mathbf{AC}$ is also derivable in $\mathcal{G}^-_\mathbf{AC}$.</dd>
+            </dl>
+
+            <p>Here, we can define the dual system of $\mathcal{G}^-_\mathbf{AC}$ as follows:</p>
+            <dl>
+                <dt><strong>Definition 5.2</strong></dt>
+                <dd>
+                    The system $\mathcal{G}^-_\mathbf{LWG}$ results from replacing (Initial$^+$) and (Initial$^-$) in $\mathcal{G}_\mathbf{LWG}$ with:
+                    <div class="formula-container">
+                    $$
+                    (\text{Literal Initial}) \quad p_0^*, \ldots, p_n^* \Rightarrow p_0^*, \ldots, p_n^*, q_0^*, \ldots, q_m^*,
+                    $$
+                    </div>
+                    where each $q_i^*$ and $p_i^*$ is a literal, and replacing the multi-premise rules ($\land$R), ($\lor$L), ($\lnot\lor$R), and ($\lnot\land$L) with their context independent versions ($\land$R$^\prime$), ($\lor$L$^\prime$), ($\lnot\lor$R$^\prime$), and ($\lnot\land$L$^\prime$).
+                </dd>
+            </dl>
+
+            <p>As with $\mathcal{G}_\mathbf{LWG}$, the rules ($\lnot\lnot$Inversion L) and ($\lnot\lnot$Inversion R) are also admissible in $\mathcal{G}^-_\mathbf{LWG}$. The proof is essentially the same as that for <a href="#lem-double-negation-inversion">Lemma 3.6</a>.</p>
+
+            <dl>
+                <dt id="lem-double-negation-inversion-minus"><strong>Lemma 5.2</strong></dt>
+                <dd>
+                    The following rules are also admissible in $\mathcal{G}^-_\mathbf{LWG}$:
+                    <div class="formula-container">
+                    $$
+                    (\lnot\lnot\text{Inversion L}) \quad \dfrac{\Gamma, \lnot\lnot A \Rightarrow \Delta}{\Gamma, A \Rightarrow \Delta} \qquad\qquad (\lnot\lnot\text{Inversion R}) \quad \dfrac{\Gamma \Rightarrow \lnot\lnot A, \Delta}{\Gamma \Rightarrow A, \Delta}
+                    $$
+                    </div>
+                </dd>
+            </dl>
+
+            <p>As anticipated, $\mathcal{G}^-_\mathbf{LWG}$ is the negation dual of $\mathcal{G}^-_\mathbf{AC}$.</p>
+
+            <dl>
+                <dt id="lem-duality-minus"><strong>Lemma 5.3</strong></dt>
+                <dd>
+                    $\mathcal{G}^-_\mathbf{LWG}$ is the negation dual of $\mathcal{G}^-_\mathbf{AC}$, that is: (i) if $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}^-_\mathbf{LWG}$, then $\lnot\Delta \Rightarrow \lnot\Gamma$ is derivable in $\mathcal{G}^-_\mathbf{AC}$; and (ii) if $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}^-_\mathbf{AC}$, then $\lnot\Delta \Rightarrow \lnot\Gamma$ is derivable in $\mathcal{G}^-_\mathbf{LWG}$.
+                    <p><strong>Proof.</strong> (i) We proceed by induction on the depth of derivations in $\mathcal{G}^-_\mathbf{LWG}$.</p>
+                    <p>Basis: if $\Gamma \Rightarrow \Delta$ is an instance of (Literal Initial), then it is of the form $p^*_1, \ldots, p^*_n \Rightarrow p^*_1, \ldots, p^*_n, q^*_1, \ldots, q^*_m$. The negation dual of this sequent is:</p>
+                    <div class="formula-container">
+                    $$
+                    \lnot p^*_1, \ldots, \lnot p^*_n, \lnot q^*_1, \ldots, \lnot q^*_m \Rightarrow \lnot p^*_1, \ldots, \lnot p^*_n \tag{5}
+                    $$
+                    </div>
+                    <p>which is derivable in $\mathcal{G}^-_\mathbf{AC}$ by (Literal Initial$_\mathbf{AC}$), ($\lnot\lnot$R), and ($\lnot\lnot$L).</p>
+                    <p>Induction Step: suppose that $\Gamma \Rightarrow \Delta$ is derived at depth $n+1$ in $\mathcal{G}^-_\mathbf{LWG}$. We only consider the case where the last rule applied is ($\land$R$^\prime$). The derivation in $\mathcal{G}^-_\mathbf{LWG}$ is as follows:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma_0 \Rightarrow A, \Delta_0} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma_1 \Rightarrow B, \Delta_1}
+                    }{
+                        \Gamma_0, \Gamma_1 \Rightarrow A \land B, \Delta_0, \Delta_1
+                    } \, (\land\text{R}^\prime)
+                    $$
+                    </div>
+                    <p>Since both $\mathcal{D}_0$ and $\mathcal{D}_1$ are of depth $\leq n$, by the induction hypothesis, $\lnot\Delta_0, \lnot A \Rightarrow \lnot\Gamma_0$ and $\lnot\Delta_1, \lnot B \Rightarrow \lnot\Gamma_1$ are derivable in $\mathcal{G}^-_\mathbf{AC}$. Then, the desired derivation in $\mathcal{G}^-_\mathbf{AC}$ is as follows:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}^\prime_0}{\lnot\Delta_0, \lnot A \Rightarrow \lnot\Gamma_0} \quad
+                        \dfrac{\mathcal{D}^\prime_1}{\lnot\Delta_1, \lnot B \Rightarrow \lnot\Gamma_1}
+                    }{
+                        \lnot\Delta_0, \lnot\Delta_1, \lnot (A \land B) \Rightarrow \lnot\Gamma_0, \lnot\Gamma_1
+                    } \, (\lnot\land\text{L}^\prime)
+                    $$
+                    </div>
+                    <p>(ii) A symmetric argument applies. $\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <p>The duality lemmas <a href="#lem-duality">4.4</a> and <a href="#lem-duality-minus">5.3</a> allow us to establish the dual of <a href="#fact-minus-system-ac">Fact 5.1</a>:</p>
+
+            <dl>
+                <dt id="lem-glwg-glwg-minus"><strong>Lemma 5.4</strong></dt>
+                <dd>
+                    Any sequent derivable in $\mathcal{G}_\mathbf{LWG}$ is also derivable in $\mathcal{G}^-_\mathbf{LWG}$.
+                    <p><strong>Proof.</strong> Suppose that $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}_\mathbf{LWG}$. Then, by the duality lemma (<a href="#lem-duality">Lemma 4.4</a>), $\lnot\Delta \Rightarrow \lnot\Gamma$ is derivable in $\mathcal{G}_\mathbf{AC}$. By <a href="#fact-minus-system-ac">Fact 5.1</a>, this sequent is also derivable in $\mathcal{G}^-_\mathbf{AC}$. Consequently, by <a href="#lem-duality-minus">Lemma 5.3</a>, its negation dual, $\lnot\lnot\Gamma \Rightarrow \lnot\lnot\Delta$, is derivable in $\mathcal{G}^-_\mathbf{LWG}$. Since ($\lnot\lnot$Inversion L) and ($\lnot\lnot$Inversion R) are admissible in $\mathcal{G}^-_\mathbf{LWG}$ (by <a href="#lem-double-negation-inversion-minus">Lemma 5.2</a>), it follows that $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}^-_\mathbf{LWG}$, as desired. $\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <p>We will now demonstrate that if a sequent $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}^-_\mathbf{LWG}$, then $\Gamma \leq \bigvee\Delta$ is derivable in $\mathbf{LWG}$. Since derivability in $\mathcal{G}_\mathbf{LWG}$ implies derivability in $\mathcal{G}^-_\mathbf{LWG}$ (by <a href="#lem-glwg-glwg-minus">Lemma 5.4</a>), it follows that if $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}_\mathbf{LWG}$, then $\Gamma \leq \bigvee\Delta$ is derivable in $\mathbf{LWG}$. This establishes the completeness of $\mathcal{G}_\mathbf{LWG}$ with respect to $\mathbf{LWG}$.</p>
+
+            <dl>
+                <dt id="lem-completeness-minus"><strong>Lemma 5.5</strong></dt>
+                <dd>
+                    If $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}^-_\mathbf{LWG}$, then $\Gamma \leq \bigvee \Delta$ is derivable in $\mathbf{LWG}$.
+                    <p><strong>Proof.</strong> By induction on the depth of derivation in $\mathcal{G}^-_\mathbf{LWG}$.</p>
+                    <p>Basis: if $\Gamma \Rightarrow \Delta$ is an instance of (Literal Initial), then it has the form:</p>
+                    <div class="formula-container">
+                    $$
+                    p_0^*, \ldots, p_n^* \Rightarrow p_0^*, \ldots, p_n^*, q_0^*, \ldots, q_m^*.
+                    $$
+                    </div>
+                    <p>It suffices to show that $p_0^*, \ldots, p_n^* \leq p_0^* \lor \cdots \lor p_n^* \lor q_0^* \lor \cdots \lor q_m^*$ is derivable in $\mathbf{LWG}$. Before doing so, it is useful to establish that $p^*_0, \ldots, p^*_n \leq p^*_0 \lor \cdots \lor p^*_n$ is derivable in $\mathbf{LWG}$ as follows (where a double line indicates multiple applications of a rule):</p>
+                    <div class="formula-container">
+                    $$
+                    \scriptsize
+                    \dfrac{
+                        \dfrac{}{p^*_0 \leq \bigvee_i p^*_i} \, (\lor\text{I1}) \quad
+                        \cdots \quad
+                        \dfrac{}{p^*_n \leq \bigvee_i p^*_i} \, (\lor\text{I2}) \quad
+                        \dfrac{
+                            \dfrac{}{\bigvee_i p^*_i \leq \bigvee_i p^*_i} \, (\text{Identity})
+                        }{
+                            \bigvee_i p^*_i, \ldots, \bigvee_i p^*_i \leq \bigvee_i p^*_i
+                        } \, (\text{Mingle})
+                    }{
+                        p^*_0, \ldots, p^*_n \leq \bigvee_i p^*_i
+                    } \, (\text{Cut})
+                    $$
+                    </div>
+                    <p>Then, we derive $p_0^*, \ldots, p_n^* \leq p_0^* \lor \cdots \lor p_n^* \lor q_0^* \lor \cdots \lor q_m^*$:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}}{p_0^*, \ldots, p_n^* \leq \bigvee_i p_i^*} \quad
+                        \dfrac{}{\bigvee_i p_i^* \leq \bigvee_i p_i^* \lor \bigvee_j q_j^*} \, (\lor\text{I1})
+                    }{
+                        p_0^*, \ldots, p_n^* \leq \bigvee_i p_i^* \lor \bigvee_j q_j^*
+                    } \, (\text{Cut})
+                    $$
+                    </div>
+                    <p>Induction Step: suppose that the lemma holds for derivations at depth $\leq n$. We present a sample of representative cases. Throughout this proof, we write $\delta, \delta_0,$ and $\delta_1$ for $\bigvee\Delta, \bigvee\Delta_0,$ and $\bigvee\Delta_1$ for brevity.</p>
+                    <p>($\land$L) Suppose that we have a derivation of depth $\leq n$ of the sequent $\Gamma, A, B \Rightarrow \Delta$ and wish to apply the rule ($\land$L) to derive $\Gamma, A \land B \Rightarrow \Delta$. By the induction hypothesis, $\Gamma, A, B \leq \delta$ is derivable in $\mathbf{LWG}$. Thus, applying ($\land$-Agglomeration), we obtain $\Gamma, A \land B \leq \delta$, as desired.</p>
+                    <p>($\land$R$^\prime$) Suppose that we have derivations of depth $\leq n$ of the sequent $\Gamma_0 \Rightarrow A, \Delta_0$ and $\Gamma_1 \Rightarrow B, \Delta_1$ and wish to apply ($\land$R$^\prime$) to derive $\Gamma_0, \Gamma_1 \Rightarrow A \land B, \Delta_0, \Delta_1$. By the induction hypothesis, $\Gamma_0 \leq A \lor \delta_0$ and $\Gamma_1 \leq B \lor \delta_1$ are derivable in $\mathbf{LWG}$. First, we derive $\Gamma_0, \Gamma_1 \leq (A \lor \delta_0) \land (B \lor \delta_1)$:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_0}{\Gamma_0 \leq A \lor \delta_0} \quad
+                        \dfrac{\mathcal{D}_1}{\Gamma_1 \leq B \lor \delta_1} \quad
+                        \dfrac{}{A \lor \delta_0, B \lor \delta_1 \leq (A \lor \delta_0) \land (B \lor \delta_1)} \, (\land\text{I})
+                    }{
+                        \Gamma_0, \Gamma_1 \leq (A \lor \delta_0) \land (B \lor \delta_1)
+                    } \, (\text{Cut})
+                    $$
+                    </div>
+                    <p>Let $\mathcal{D}_2$ denote this derivation. Next, we derive $(A \lor \delta_0) \land (B \lor \delta_1) \leq (A \land B) \lor \delta_0 \lor \delta_1$ (following Lovett 2020, p. 41):</p>
+                    <div class="formula-container">
+                    $$
+                    \scriptsize
+                    \dfrac{
+                        \dfrac{}{\delta_1 \leq (A \land B) \lor \delta_0 \lor \delta_1} \, (\lor\text{I2}) \quad
+                        \dfrac{
+                            \dfrac{}{\delta_0 \leq (A \land B) \lor \delta_0 \lor \delta_1} \, (\lor\text{I1}, \lor\text{I2}, \text{Cut}) \quad
+                            \dfrac{
+                                \dfrac{}{A, B \leq A \land B} \, (\land\text{I}) \quad
+                                \dfrac{}{A \land B \leq (A \land B) \lor \delta_0 \lor \delta_1} \, (\lor\text{I1})
+                            }{
+                                A, B \leq (A \land B) \lor \delta_0 \lor \delta_1
+                            } \, (\text{Cut})
+                        }{
+                            A \lor \delta_0, B \leq (A \land B) \lor \delta_0 \lor \delta_1
+                        } \, (\lor\text{-Agg.})
+                    }{
+                        \dfrac{A \lor \delta_0, B \lor \delta_1 \leq (A \land B) \lor \delta_0 \lor \delta_1}{(A \lor \delta_0) \land (B \lor \delta_1) \leq (A \land B) \lor \delta_0 \lor \delta_1} \, (\land\text{-Agg.})
+                    } \, (\lor\text{-Agg.})
+                    $$
+                    </div>
+                    <p>Let $\mathcal{D}_3$ be this derivation. Then, $\Gamma_0, \Gamma_1 \leq (A \land B) \lor \delta_0 \lor \delta_1$ is derived as follows:</p>
+                    <div class="formula-container">
+                    $$
+                    \dfrac{
+                        \dfrac{\mathcal{D}_2}{\Gamma_0, \Gamma_1 \leq (A \lor \delta_0) \land (B \lor \delta_1)} \quad
+                        \dfrac{\mathcal{D}_3}{(A \lor \delta_0) \land (B \lor \delta_1) \leq (A \land B) \lor \delta_0 \lor \delta_1}
+                    }{
+                        \Gamma_0, \Gamma_1 \leq (A \land B) \lor \delta_0 \lor \delta_1
+                    } \, (\text{Cut})
+                    $$
+                    </div>
+                    <p>($\lor$L$^\prime$) Suppose that we have derivations of depth $\leq n$ of $\Gamma_0, A \Rightarrow \Delta_0$ and $\Gamma_1, B \Rightarrow \Delta_1$. We wish to apply ($\lor$L$^\prime$) to derive $\Gamma_0, \Gamma_1, A \lor B \Rightarrow \Delta_0, \Delta_1$. By the induction hypothesis, $\Gamma_0, A \leq \delta_0$ and $\Gamma_1, B \leq \delta_1$ are derivable in $\mathbf{LWG}$. Then we obtain:</p>
+                    <div class="formula-container">
+                    $$
+                    \scriptsize
+                    \dfrac{
+                        \dfrac{
+                            \dfrac{\mathcal{D}_0}{\Gamma_0, A \leq \delta_0} \quad
+                            \dfrac{}{\delta_0 \leq \delta_0 \lor \delta_1} \, (\lor\text{I1})
+                        }{
+                            \Gamma_0, A \leq \delta_0 \lor \delta_1
+                        } \, (\text{Cut}) \quad
+                        \dfrac{
+                            \dfrac{\mathcal{D}_1}{\Gamma_1, B \leq \delta_1} \quad
+                            \dfrac{}{\delta_1 \leq \delta_0 \lor \delta_1} \, (\lor\text{I2})
+                        }{
+                            \Gamma_1, B \leq \delta_0 \lor \delta_1
+                        } \, (\text{Cut})
+                    }{
+                        \Gamma_0, \Gamma_1, A \lor B \leq \delta_0 \lor \delta_1
+                    } \, (\lor\text{-Agglomeration})
+                    $$
+                    </div>
+                    <p>($\lnot\lor$R$^\prime$) Suppose that we have derivations of depth $\leq n$ of $\Gamma_0 \Rightarrow \lnot A, \Delta_0$ and $\Gamma_1 \Rightarrow \lnot B, \Delta_1$. We wish to apply ($\lnot\lor$R$^\prime$) to derive $\Gamma_0, \Gamma_1 \Rightarrow \lnot(A \lor B), \Delta_0, \Delta_1$. By the induction hypothesis, $\Gamma_0 \leq \lnot A \lor \delta_0$ and $\Gamma_1 \leq \lnot B \lor \delta_1$ are derivable in $\mathbf{LWG}$. First, we derive $\Gamma_0, \Gamma_1 \leq (\lnot A \lor \delta_0) \land (\lnot B \lor \delta_1)$ in a manner similar to the ($\land$R$^\prime$) case. Next, again following that case, $(\lnot A \lor \delta_0) \land (\lnot B \lor \delta_1) \leq (\lnot A \land \lnot B) \lor \delta_0 \lor \delta_1$ is derivable in $\mathbf{LWG}$. Hence, by (Cut), we obtain $\Gamma_0, \Gamma_1 \leq (\lnot A \land \lnot B) \lor \delta_0 \lor \delta_1$. Furthermore, we derive $(\lnot A \land \lnot B) \lor \delta_0 \lor \delta_1 \leq \lnot (A \lor B) \lor \delta_0 \lor \delta_1$ as follows:</p>
+                    <div class="formula-container">
+                    $$
+                    \scriptsize
+                    \dfrac{
+                        \dfrac{
+                            \dfrac{
+                                \dfrac{}{\lnot A, \lnot B \leq \lnot(A \lor B)} \, (\lnot\lor\text{I})
+                            }{
+                                \lnot A \land \lnot B \leq \lnot(A \lor B)
+                            } \, (\land\text{-Agg.}) \quad
+                            \dfrac{}{\lnot(A \lor B) \leq \lnot(A \lor B) \lor \delta_0 \lor \delta_1} \, (\lor\text{I1})
+                        }{
+                            \lnot A \land \lnot B \leq \lnot(A \lor B) \lor \delta_0 \lor \delta_1
+                        } \, (\text{Cut}) \quad
+                        \dfrac{}{\delta_0 \lor \delta_1 \leq \lnot(A \lor B) \lor \delta_0 \lor \delta_1} \, (\lor\text{I2})
+                    }{
+                        (\lnot A \land \lnot B) \lor \delta_0 \lor \delta_1 \leq \lnot (A \lor B) \lor \delta_0 \lor \delta_1
+                    } \, (\lor\text{-Agg.})
+                    $$
+                    </div>
+                    <p>Finally, by using (Cut) again, we derive the desired g-formula $\Gamma_0, \Gamma_1 \leq \lnot(A \lor B) \lor \delta_0 \lor \delta_1$.</p>
+                    <p>(Contraction R) Suppose that we have a derivation of depth $\leq n$ of the sequent $\Gamma \Rightarrow A, A, \Delta$. We wish to apply (Contraction R) to derive $\Gamma \Rightarrow A, \Delta$. By the induction hypothesis, $\Gamma \leq A \lor A \lor \delta$ is derivable in $\mathbf{LWG}$. A derivation for $\Gamma \leq A \lor \delta$ is then as follows (to be combined with $\Gamma \leq A \lor A \lor \delta$ via (Cut)):</p>
+                    <div class="formula-container">
+                    $$
+                    \scriptsize
+                    \dfrac{
+                        \dfrac{
+                            \dfrac{
+                                \dfrac{}{A \leq A} \, (\text{Identity}) \quad \dfrac{}{A \leq A} \, (\text{Identity})
+                            }{
+                                A \lor A \leq A
+                            } \, (\lor\text{-Aggl.}) \quad
+                            \dfrac{}{A \leq A \lor \delta} \, (\lor\text{I1})
+                        }{
+                            A \lor A \leq A \lor \delta
+                        } \, (\text{Cut}) \quad
+                        \dfrac{}{\delta \leq A \lor \delta} \, (\lor\text{I2})
+                    }{
+                        A \lor A \lor \delta \leq A \lor \delta
+                    } \, (\lor\text{-Aggl.})
+                    $$
+                    </div>
+                    <p>$\blacksquare$</p>
+                </dd>
+            </dl>
+
+            <p>The completeness of $\mathcal{G}_\mathbf{LWG}$ follows immediately from <a href="#lem-glwg-glwg-minus">Lemmas 5.4</a> and <a href="#lem-completeness-minus">5.5</a>.</p>
+
+            <dl>
+                <dt id="thm-completeness"><strong>Theorem 5.6 (Completeness)</strong></dt>
+                <dd>If $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}_\mathbf{LWG}$, then $\Gamma \leq \bigvee \Delta$ is derivable in $\mathbf{LWG}$.</dd>
+            </dl>
+
+            <h2 id="sec-conclusion">6. Conclusion</h2>
+
+            <p>This paper has presented $\mathcal{G}_\mathbf{LWG}$, a novel sequent calculus for weak full grounding. Our system addresses several shortcomings of the axiomatic system $\mathbf{LWG}$ proposed by Lovett (2020). We have demonstrated that $\mathcal{G}_\mathbf{LWG}$ is a balanced and well-motivated system, being free from ad hoc rules such as the ($\lnot$-Introduction$^*$) rule in $\mathbf{LWG}$. We also showed that variable inclusion is a necessary condition for grounding (<a href="#lem-subject-matter-inclusion">Lemma 3.1</a>). That is, if a sequent $\Gamma \Rightarrow \Delta$ is derivable in $\mathcal{G}_\mathbf{LWG}$, then any variable occurring positively (or negatively) in the antecedent $\Gamma$ also occurs positively (or negatively) in the succedent $\Delta$. This result calls for further research into the close relationship between grounding and variable inclusion. Furthermore, we established the negation duality between $\mathcal{G}_\mathbf{LWG}$ and the sequent calculus for analytic containment $\mathcal{G}_\mathbf{AC}$ developed by French (2017) (<a href="#lem-duality">Lemma 4.4</a>). This duality provides insight into the connections between these distinct calculi. Finally, we proved the equivalence between $\mathcal{G}_\mathbf{LWG}$ and $\mathbf{LWG}$ (<a href="#thm-soundness">Theorems 4.7</a> and <a href="#thm-completeness">5.6</a>). This confirms that our calculus accurately captures the same notion of weak full grounding as $\mathbf{LWG}$.</p>
+
+            <p>To conclude, let me briefly remark on an important point implied by our duality result: analytic containment can be characterized in a &lsquo;double-barreled&rsquo; way (Ferguson 2016; Fine 2016); that is, $A$ analytically contains $C$ if and only if (i) $A$ entails $C$ in $\mathbf{FDE}$ and (ii) the subject matter of $A$ <em>includes</em> that of $C$. Consequently, by applying the duality lemma (<a href="#lem-duality">Lemma 4.4</a>), it is easily verified that $A$ weakly fully grounds $C$ if and only if (i) $A$ entails $C$ in $\mathbf{FDE}$ and (ii) the subject matter of $A$ <em>is included in</em> that of $C$. This &lsquo;double-barreled&rsquo; analysis for weak full grounding, I believe, is of philosophical importance. It sheds light on the relationship between grounding and the entailment relation, a prominent topic in the metaphysics of grounding (Hireche 2023; Leuenberger 2014; Skiles 2015; Trogdon 2013). Moreover, this analysis opens the way to developing a logic and semantics for <em>meta-grounding</em>, such as &lsquo;$A$ grounds ($B$ grounds $C$).&rsquo; While the work of Litland (2017, 2018a, 2018b) has extensively investigated the logic of meta-grounding and developed a fascinating proof-theory, it does not offer a semantics of clear philosophical significance. [14] The double-barreled analysis mentioned above could provide a natural and philosophically interesting semantics for meta-grounding if we replace the $\mathbf{FDE}$ entailment condition with a relevant implication. However, further investigation into the logic and semantics for meta-grounding is left for another occasion.</p>
+            <div class="inline-note">
+                <p><strong>[14]</strong> Litland provides a graph-theoretical semantics for grounding (Litland 2017) and suggests it can be applied to the logic of meta-grounding (Litland 2018b, p. 23). However, as Litland himself admits, that semantics is &lsquo;somewhat artificial&rsquo;; thus, its philosophical importance remains unclear.</p>
+            </div>
+
+            <h3>Acknowledgements</h3>
+            <p>This work was supported by JSPS KAKENHI Grant Number JP25KJ1304. A portion of this study was previously presented at LLAL@GSIS IV at Tohoku University, Japan. I am grateful to Shin Matsuura, Masanobu Toyooka, Rohan French, and two reviewers for their valuable comments and discussions.</p>
+
+            <h3>Declarations</h3>
+            <p>The author declares no conflict of interest. Data sharing is not applicable to this article as no new data were created or analyzed in this study.</p>
+
+            <hr>
+
+            <h2 id="references">References</h2>
+            <ul>
+                <li>Angell, Richard B. (1989) &ldquo;Deducibility, Entailment and Analytic Containment,&rdquo; in Norman, J. and R. Sylvan (eds.), <em>Directions in Relevant Logic</em>, pp. 119&ndash;143, Dordrecht: Springer Netherlands, DOI: <a href="https://doi.org/10.1007/978-94-009-1005-8_8" target="_blank" rel="noopener noreferrer">10.1007/978-94-009-1005-8_8</a>.</li>
+                <li>Audi, Paul (2012) &ldquo;Grounding: Toward a Theory of the In-Virtue-of Relation,&rdquo; <em>Journal of Philosophy</em>, 109(12), pp. 685&ndash;711, DOI: <a href="https://doi.org/10.5840/jphil20121091232" target="_blank" rel="noopener noreferrer">10.5840/jphil20121091232</a>.</li>
+                <li>Bennett, Karen (2011) &ldquo;By Our Bootstraps,&rdquo; <em>Philosophical Perspectives</em>, 25(1), pp. 27&ndash;41, DOI: <a href="https://doi.org/10.1111/j.1520-8583.2011.00207.x" target="_blank" rel="noopener noreferrer">10.1111/j.1520-8583.2011.00207.x</a>.</li>
+                <li>Correia, Fabrice (2004) &ldquo;Semantics for Analytic Containment,&rdquo; <em>Studia Logica</em>, 77(1), pp. 87&ndash;104, DOI: <a href="https://doi.org/10.1023/b:stud.0000034187.37935.24" target="_blank" rel="noopener noreferrer">10.1023/b:stud.0000034187.37935.24</a>.</li>
+                <li>Correia, Fabrice (2010) &ldquo;Grounding and Truth-Functions,&rdquo; <em>Logique et Analyse</em>, 53(211), pp. 251&ndash;279.</li>
+                <li>Correia, Fabrice (2017) &ldquo;An Impure Logic of Representational Grounding,&rdquo; <em>Journal of Philosophical Logic</em>, 46(5), pp. 507&ndash;538, DOI: <a href="https://doi.org/10.1007/s10992-016-9409-7" target="_blank" rel="noopener noreferrer">10.1007/s10992-016-9409-7</a>.</li>
+                <li>Correia, Fabrice (2025) <em>The Logic of Grounding</em>, Elements in Philosophy and Logic, Cambridge: Cambridge University Press.</li>
+                <li>Da R&eacute;, Bruno, Federico Pailos, Damian Szmuc, and Paula Teijeiro (2020) &ldquo;Metainferential Duality,&rdquo; <em>Journal of Applied Non-Classical Logics</em>, 30(4), pp. 312&ndash;334, DOI: <a href="https://doi.org/10.1080/11663081.2020.1826156" target="_blank" rel="noopener noreferrer">10.1080/11663081.2020.1826156</a>.</li>
+                <li>deRosset, Louis and Kit Fine (2023) &ldquo;A Semantics for the Impure Logic of Ground,&rdquo; <em>Journal of Philosophical Logic</em>, 52(2), pp. 415&ndash;493, DOI: <a href="https://doi.org/10.1007/s10992-022-09676-2" target="_blank" rel="noopener noreferrer">10.1007/s10992-022-09676-2</a>.</li>
+                <li>Ferguson, Thomas Macaulay (2016) &ldquo;Faulty Belnap Computers and Subsystems of Fde,&rdquo; <em>Journal of Logic and Computation</em>, 26(5), pp. 1617&ndash;1636, DOI: <a href="https://doi.org/10.1093/logcom/exu048" target="_blank" rel="noopener noreferrer">10.1093/logcom/exu048</a>.</li>
+                <li>Fine, Kit (2001) &ldquo;The Question of Realism,&rdquo; <em>Philosophers' Imprint</em>, 1(2), pp. 1&ndash;30, URL: <a href="http://hdl.handle.net/2027/spo.3521354.0001.002" target="_blank" rel="noopener noreferrer">http://hdl.handle.net/2027/spo.3521354.0001.002</a>.</li>
+                <li>Fine, Kit (2012a) &ldquo;Guide to Ground,&rdquo; in Correia, F. and B. Schnieder (eds.), <em>Metaphysical Grounding: Understanding the Structure of Reality</em>, pp. 37&ndash;80, Cambridge: Cambridge University Press, DOI: <a href="https://doi.org/10.1017/CBO9781139149136.002" target="_blank" rel="noopener noreferrer">10.1017/CBO9781139149136.002</a>.</li>
+                <li>Fine, Kit (2012b) &ldquo;The Pure Logic of Ground,&rdquo; <em>Review of Symbolic Logic</em>, 5(1), pp. 1&ndash;25, DOI: <a href="https://doi.org/10.1017/s1755020311000086" target="_blank" rel="noopener noreferrer">10.1017/s1755020311000086</a>.</li>
+                <li>Fine, Kit (2016) &ldquo;Angellic Content,&rdquo; <em>Journal of Philosophical Logic</em>, 45(2), pp. 199&ndash;226, DOI: <a href="https://doi.org/10.1007/s10992-015-9371-9" target="_blank" rel="noopener noreferrer">10.1007/s10992-015-9371-9</a>.</li>
+                <li>French, Rohan (2017) &ldquo;A Simple Sequent Calculus for Angell's Logic of Analytic Containment,&rdquo; <em>Studia Logica</em>, 105(5), pp. 971&ndash;994, DOI: <a href="https://doi.org/10.1007/s11225-017-9719-y" target="_blank" rel="noopener noreferrer">10.1007/s11225-017-9719-y</a>.</li>
+                <li>Genco, Francesco A. (2024) &ldquo;Grounding Operators: Transitivity and Trees, Logicality and Balance,&rdquo; <em>Journal of Applied Non-Classical Logics</em>, 34(4), pp. 453&ndash;492, DOI: <a href="https://doi.org/10.1080/11663081.2024.2366753" target="_blank" rel="noopener noreferrer">10.1080/11663081.2024.2366753</a>.</li>
+                <li>Genco, Francesco A. (2025) &ldquo;What Stands Between Grounding Rules and Logical Rules is the Excluded Middle,&rdquo; <em>Review of Symbolic Logic</em>, 18(1), pp. 1&ndash;27, DOI: <a href="https://doi.org/10.1017/s1755020324000194" target="_blank" rel="noopener noreferrer">10.1017/s1755020324000194</a>.</li>
+                <li>Hawke, Peter (2018) &ldquo;Theories of Aboutness,&rdquo; <em>Australasian Journal of Philosophy</em>, 96(4), pp. 697&ndash;723, DOI: <a href="https://doi.org/10.1080/00048402.2017.1388826" target="_blank" rel="noopener noreferrer">10.1080/00048402.2017.1388826</a>.</li>
+                <li>Hill, Brian and Francesca Poggiolesi (2025) &ldquo;Explaining with Reasons: From Aristotle to Machine Learning Classifiers,&rdquo; <em>Review of Symbolic Logic</em>, 18(4), pp. 1068&ndash;1089, DOI: <a href="https://doi.org/10.1017/s1755020325100786" target="_blank" rel="noopener noreferrer">10.1017/s1755020325100786</a>.</li>
+                <li>Hireche, Salim (2023) &ldquo;Grounding, Necessity, and Relevance,&rdquo; <em>Philosophical Studies</em>, 181, pp. 1&ndash;22, DOI: <a href="https://doi.org/10.1007/s11098-023-01968-w" target="_blank" rel="noopener noreferrer">10.1007/s11098-023-01968-w</a>.</li>
+                <li>Kr&auml;mer, Stephan (2018) &ldquo;Towards a Theory of Ground-Theoretic Content,&rdquo; <em>Synthese</em>, 195(2), pp. 785&ndash;814, DOI: <a href="https://doi.org/10.1007/s11229-016-1242-6" target="_blank" rel="noopener noreferrer">10.1007/s11229-016-1242-6</a>.</li>
+                <li>Kr&auml;mer, Stephan (2021) &ldquo;Ground-Theoretic Equivalence,&rdquo; <em>Synthese</em>, 198(2), pp. 1643&ndash;1683, DOI: <a href="https://doi.org/10.1007/s11229-019-02154-4" target="_blank" rel="noopener noreferrer">10.1007/s11229-019-02154-4</a>.</li>
+                <li>Leuenberger, Stephan (2014) &ldquo;Grounding and Necessity,&rdquo; <em>Inquiry: An Interdisciplinary Journal of Philosophy</em>, 57(2), pp. 151&ndash;174, DOI: <a href="https://doi.org/10.1080/0020174x.2013.855654" target="_blank" rel="noopener noreferrer">10.1080/0020174x.2013.855654</a>.</li>
+                <li>Litland, Jon Erling (2016) &ldquo;Pure Logic of Many-Many Ground,&rdquo; <em>Journal of Philosophical Logic</em>, 45(5), pp. 531&ndash;577, DOI: <a href="https://doi.org/10.1007/s10992-015-9386-2" target="_blank" rel="noopener noreferrer">10.1007/s10992-015-9386-2</a>.</li>
+                <li>Litland, Jon Erling (2017) &ldquo;Grounding Grounding,&rdquo; <em>Oxford Studies in Metaphysics</em>, 10, pp. 279&ndash;316.</li>
+                <li>Litland, Jon Erling (2018a) &ldquo;Could the Grounds's Grounding the Grounded Ground the Grounded?,&rdquo; <em>Analysis</em>, 78(1), pp. 56&ndash;65, DOI: <a href="https://doi.org/10.1093/analys/anx116" target="_blank" rel="noopener noreferrer">10.1093/analys/anx116</a>.</li>
+                <li>Litland, Jon Erling (2018b) &ldquo;Pure Logic of Iterated Full Ground,&rdquo; <em>Review of Symbolic Logic</em>, 11(3), pp. 411&ndash;435, DOI: <a href="https://doi.org/10.1017/s1755020317000211" target="_blank" rel="noopener noreferrer">10.1017/s1755020317000211</a>.</li>
+                <li>Lovett, Adam (2020) &ldquo;The Logic of Ground,&rdquo; <em>Journal of Philosophical Logic</em>, 49(1), pp. 13&ndash;49, DOI: <a href="https://doi.org/10.1007/s10992-019-09511-1" target="_blank" rel="noopener noreferrer">10.1007/s10992-019-09511-1</a>.</li>
+                <li>Poggiolesi, Francesca (2015) &ldquo;On Defining the Notion of Complete and Immediate Formal Grounding,&rdquo; <em>Synthese</em>, 193(10), pp. 3147&ndash;3167, DOI: <a href="https://doi.org/10.1007/s11229-015-0923-x" target="_blank" rel="noopener noreferrer">10.1007/s11229-015-0923-x</a>.</li>
+                <li>Poggiolesi, Francesca (2018) &ldquo;On Constructing a Logic for the Notion of Complete and Immediate Formal Grounding,&rdquo; <em>Synthese</em>, 195(3), pp. 1231&ndash;1254, DOI: <a href="https://doi.org/10.1007/s11229-016-1265-z" target="_blank" rel="noopener noreferrer">10.1007/s11229-016-1265-z</a>.</li>
+                <li>Poggiolesi, Francesca (2020) &ldquo;Grounding Rules and (Hyper-)Isomorphic Formulas,&rdquo; <em>Australasian Journal of Logic</em>, 17(1), pp. 70&ndash;80, DOI: <a href="https://doi.org/10.26686/ajl.v17i1.5694" target="_blank" rel="noopener noreferrer">10.26686/ajl.v17i1.5694</a>.</li>
+                <li>Poggiolesi, Francesca (2025) &ldquo;(Conceptual) Explanations in Logic,&rdquo; <em>Journal of Logic and Computation</em>, 35(4).</li>
+                <li>Pynko, Alexej P. (1995) &ldquo;Characterizing Belnap's Logic Via de Morgan's Laws,&rdquo; <em>Mathematical Logic Quarterly</em>, 41(4), pp. 442&ndash;454, DOI: <a href="https://doi.org/10.1002/malq.19950410403" target="_blank" rel="noopener noreferrer">10.1002/malq.19950410403</a>.</li>
+                <li>Randriamahazaka, Thomas (2022) &ldquo;A Note on the Signed Occurrences of Propositional Variables,&rdquo; <em>Australasian Journal of Logic</em>, 19(1), pp. 59&ndash;72, DOI: <a href="https://doi.org/10.26686/ajl.v19i1.7432" target="_blank" rel="noopener noreferrer">10.26686/ajl.v19i1.7432</a>.</li>
+                <li>Rosen, Gideon (2010) &ldquo;Metaphysical Dependence: Grounding and Reduction,&rdquo; in Hale, B. and A. Hoffmann (eds.), <em>Modality: Metaphysics, Logic, and Epistemology</em>, pp. 109&ndash;135, Oxford: Oxford University Press.</li>
+                <li>Schaffer, Jonathan (2009) &ldquo;On What Grounds What,&rdquo; in Wasserman, R., D. Manley, and D. Chalmers (eds.), <em>Metametaphysics: New Essays on the Foundations of Ontology</em>, pp. 347&ndash;383, Oxford: Oxford University Press.</li>
+                <li>Schnieder, Benjamin (2011) &ldquo;A Logic for &lsquo;Because&rsquo;,&rdquo; <em>Review of Symbolic Logic</em>, 4(3), pp. 445&ndash;465, DOI: <a href="https://doi.org/10.1017/s1755020311000104" target="_blank" rel="noopener noreferrer">10.1017/s1755020311000104</a>.</li>
+                <li>Skiles, Alexander (2015) &ldquo;Against Grounding Necessitarianism,&rdquo; <em>Erkenntnis</em>, 80(4), pp. 717&ndash;751, DOI: <a href="https://doi.org/10.1007/s10670-014-9669-y" target="_blank" rel="noopener noreferrer">10.1007/s10670-014-9669-y</a>.</li>
+                <li>Trogdon, Kelly (2013) &ldquo;Grounding: Necessary or Contingent?,&rdquo; <em>Pacific Philosophical Quarterly</em>, 94(4), pp. 465&ndash;485, DOI: <a href="https://doi.org/10.1111/papq.2013.94.issue-4" target="_blank" rel="noopener noreferrer">10.1111/papq.2013.94.issue-4</a>.</li>
+                <li>Yablo, Stephen (2014) <em>Aboutness</em>, Princeton: Princeton University Press.</li>
+            </ul>
+        </article>
+
+        <div class="share-links" aria-label="Share this article">
+            <span>Share:</span>
+            <a class="js-share-x" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="js-share-bsky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+            <a href="#" class="js-copy-url">Copy URL</a>
+        </div>
+
+<section class="comments" aria-label="Comments">
+<script src="https://giscus.app/client.js"
+        data-repo="shogo-tsuboi/shogo-tsuboi.github.io"
+        data-repo-id="R_kgDOOgVu_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOOgVu_M4DNpDY"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="0"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="noborder_light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+</section>
+
+        <div class="to-top">
+            <a href="#top">Top</a>
+            <a href="/blog/">All Posts</a>
+        </div>
+    </main>
+</div>
+
+<footer>
+&#x1F4E7; tsuboishogo98 at gmail dot com <br>
+<a href="https://philpeople.org/profiles/shogo-tsuboi" target="_blank" rel="noopener noreferrer">PhilPeople</a> <br>
+<a href="https://orcid.org/0009-0004-4500-2648" target="_blank" rel="noopener noreferrer">ORCID</a> <br>
+<a href="https://scholar.google.com/citations?user=lXJKEBEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> <br>
+<a href="https://researchmap.jp/shogo_tsuboi?lang=en" target="_blank" rel="noopener noreferrer">researchmap</a> <br>
+<a href="https://x.com/TSUBOI_Shogo" target="_blank" rel="noopener noreferrer">X</a>
+</footer>
+
+<script>
+(() => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const url = canonical ? canonical.href : window.location.href;
+    const rawTitle = document.title.replace(/\s*\|\s*Shogo Tsuboi$/, "");
+
+    const encUrl = encodeURIComponent(url);
+    const encText = encodeURIComponent(`${rawTitle} | Shogo Tsuboi`);
+
+    document.querySelectorAll(".js-share-x").forEach((el) => {
+        el.href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    });
+
+    document.querySelectorAll(".js-share-bsky").forEach((el) => {
+        el.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${rawTitle} | Shogo Tsuboi ${url}`)}`;
+    });
+
+    document.querySelectorAll(".js-copy-url").forEach((el) => {
+        el.addEventListener("click", async (e) => {
+            e.preventDefault();
+            try {
+                await navigator.clipboard.writeText(url);
+                const prev = el.textContent;
+                el.textContent = "Copied";
+                setTimeout(() => { el.textContent = prev; }, 1500);
+            } catch {
+                window.prompt("Copy this URL:", url);
+            }
+        });
+    });
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "116d3fa4bee14234b390d89c9c17efbb"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>
