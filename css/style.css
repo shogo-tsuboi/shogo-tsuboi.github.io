@@ -497,17 +497,19 @@ mjx-container:not([display="true"]) {
     font-size: 0.9rem;
 }
 
+/* インライン注釈ボックス */
 .inline-note {
-    margin: 0.8em 0 1.6em 1.5em;
-    padding: 0.4em 0 0.4em 1em;
-    border-left: 2px solid var(--border-color);
-    font-size: 0.88em;
-    line-height: 1.7;
+    margin: 0.8em 0 1.6em 0;
+    padding: 0.7em 1em;
+    background-color: var(--surface-color);
+    border-radius: 4px;
+    font-size: 0.8em;
+    line-height: 1.65;
     color: var(--muted-color);
 }
 
 .inline-note p {
-    margin: 0 0 0.6em 0;
+    margin: 0 0 0.5em 0;
 }
 
 .inline-note p:last-child {
@@ -515,8 +517,75 @@ mjx-container:not([display="true"]) {
 }
 
 .inline-note ol {
-    margin: 0.5em 0;
+    margin: 0.4em 0;
     padding-left: 1.4em;
+}
+
+.inline-note p[id^="fn-"] {
+    scroll-margin-top: 4.5rem;
+}
+
+/* 脚注番号（右肩・上付き） */
+sup {
+    font-size: 0.72em;
+    line-height: 0;
+    vertical-align: super;
+    margin-left: 0.1em;
+}
+
+sup a {
+    text-decoration: none;
+    color: var(--main-color);
+}
+
+sup a:hover {
+    text-decoration: underline;
+    text-decoration-style: dotted;
+}
+
+sup[id^="fnref-"] {
+    scroll-margin-top: 4.5rem;
+}
+
+/* 脚注末尾の「本文へ戻る」リンク */
+.fn-backref {
+    margin-left: 0.35em;
+    text-decoration: none;
+    color: var(--muted-color);
+    font-size: 0.95em;
+}
+
+.fn-backref:hover {
+    color: var(--main-color);
+}
+
+/* インラインコード (`code`) */
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.88em;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    padding: 0.12em 0.35em;
+}
+
+/* コードブロック (`pre > code`) */
+pre {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 1em 1.2em;
+    margin: 1.6em 0;
+    overflow-x: auto;
+    line-height: 1.6;
+}
+
+pre code {
+    font-size: 0.88em;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
 }
 
 @media (max-width: 900px) {
@@ -792,4 +861,13 @@ mjx-container:not([display="true"]) {
         margin-top: 3em;
         padding: 1.5em 0 0 0;
     }
+
+    .inline-note {
+        border: 1px solid var(--border-color);
+    }
+
+    .fn-backref {
+        display: none;
+    }
+
 }

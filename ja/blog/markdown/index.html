@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+
+    <title>Markdown を覚えよう（人文系向け） | 坪井祥吾</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="canonical" href="https://shogo-tsuboi.github.io/ja/blog/markdown/" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="私は哲学系の研究室に所属しているのだが、まわりをみると、大半の人が文書作成に Word を使っている。 他分野のことはよく知らないが、いわゆる「人文系」と括られるようなコミュニティではおそらく似たような状況なのではないか。 レポート課題は ...">
+    <meta name="keywords" content="解説,Markdown,人文系">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <meta property="og:title" content="Markdown を覚えよう（人文系向け）">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://shogo-tsuboi.github.io/ja/blog/markdown/">
+    <meta property="og:image" content="https://shogo-tsuboi.github.io/ja/blog/markdown/ogp.png">
+    <meta property="og:site_name" content="坪井祥吾">
+    <meta property="og:description" content="私は哲学系の研究室に所属しているのだが、まわりをみると、大半の人が文書作成に Word を使っている。 他分野のことはよく知らないが、いわゆる「人文系」と括られるようなコミュニティではおそらく似たような状況なのではないか。 レポート課題は ...">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body>
+
+<header class="top-bar">
+    <div class="site-title" id="top"><a href="/ja/">坪井祥吾</a></div>
+    <nav aria-label="Primary">
+        <ul>
+            <li><a href="/ja/">ホーム</a></li>
+            <li><a href="/ja/blog/" aria-current="page">ブログ</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="two-column">
+    <aside class="col-left">
+        <p><time datetime="2026-12-22">2026-12-22</time> 投稿</p>
+        <div class="toc">
+            <h3>目次</h3>
+            <ul>
+                <li><a href="#markdown-とは">Markdown とは</a></li>
+                <li><a href="#資料を作る流れ">資料を作る流れ</a></li>
+                <li><a href="#markdown-だと何がいいのか">Markdown だと何がいいのか</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="col-right">
+        <article>
+            <h1 id="article-title">Markdown を覚えよう（人文系向け）</h1>
+
+<p>私は哲学系の研究室に所属しているのだが、まわりをみると、大半の人が文書作成に <strong>Word</strong> を使っている。
+他分野のことはよく知らないが、いわゆる「人文系」と括られるようなコミュニティではおそらく似たような状況なのではないか。
+レポート課題は <code>.docx</code> 形式での提出を指定されることがほとんどだし、勉強会の資料作成も Word を使う人が少なくない<sup id="fnref-1"><a href="#fn-1">[1]</a></sup>。
+しかしながら、私のみるところでは、「人文系」の学術的な文書の大半は、わざわざ Word のような高機能なソフトを使わなくとも作れる。
+より適切な代替手段は、<strong>Markdown を利用すること</strong>だと思う。</p>
+
+<div class="inline-note">
+    <p id="fn-1">[1] 論文にかんしては、文献管理をしないといけないことを考えると、Word を使うのもある程度は理にかなっている。
+とはいえ、LaTeX のような代替手段があることも考えてみてもいいと思う。&#160; <a href="#fnref-1" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+</div>
+<h2 id="markdown-とは">Markdown とは</h2>
+<p>（<a href="https://www.markdownlang.com/ja/intro/" target="_blank" rel="noopener noreferrer">公式ドキュメント</a>がたいへん分かりやすいので、詳しくはリンク先を見よ。）</p>
+<p>Markdown というのは、要するに、<strong>構造化された文書</strong>を<strong>手軽に</strong>書くことのできる言語のことだ。
+ここで「構造化された」文書というのは、どれが見出しでどれが段落でどれがリストや引用か、といった文書内の<strong>役割</strong>が、筋の通った仕方でしるしづけられているような文書のことである。</p>
+<p>Word でも当然、しかるべき機能を使えば構造化された文書を書くことはできる。
+だが、これを正しくやろうとするととても面倒くさい。
+いちいちリボンにカーソルを持っていって、適当なスタイルを探して、……などとやらねばならない。
+この面倒さは、ちょっとした資料を作るうえでは割に合わないと思う。
+これに対して Markdown では、ほんの少しの記号（構文）によって、そうした構造化が実現できる。</p>
+<p>しかも、Markdown 文書を作るときには、Word というとても重たいソフトを使う必要がない。
+Markdown はただのテキストエディタで書けるのである。
+プリインストールされているもの（Windows ならメモ帳、Mac ならテキストエディット）でもいいし、他の好みのエディタでもいい<sup id="fnref-2"><a href="#fn-2">[2]</a></sup>。
+文書作成のたびに Word が起動するのをじっと待つ、という苛立たしい時間から解放される。</p>
+
+<div class="inline-note">
+    <p id="fn-2">[2] 私は「<a href="https://www.haijin-boys.com/" target="_blank" rel="noopener noreferrer">Mery</a>」というすてきなエディタを使っている。&#160; <a href="#fnref-2" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+</div>
+<h2 id="資料を作る流れ">資料を作る流れ</h2>
+<p>Markdown による資料作成に難しいところはない。
+だいたい次の三つのステップで終わりである。</p>
+<ol>
+<li>Markdown 形式の文書を書く。</li>
+<li><code>.md</code> という拡張子で保存する。</li>
+<li>適当なツールを使い PDF ファイルに変換する。</li>
+</ol>
+<h3>ステップ 1. Markdown 形式の文書を書く</h3>
+<p>人文系の資料作成であれば、以下に説明する、<strong>「見出し」、「強調」、「リスト」、「引用」の四つさえ覚えておけば事足りる</strong>だろう。</p>
+<h4>見出し</h4>
+<p>行頭に <code>#</code> を付ける。
+<code>#</code> の数で見出しの階層が変わる。</p>
+<pre><code class="language-markdown"># 大見出し（タイトル）
+## 中見出し（章）
+### 小見出し（節）
+</code></pre>
+<h4>強調</h4>
+<p><code>**</code> で囲むと強い強調（通常は太字）、<code>*</code> で囲むと強調（欧文では通常イタリック）になる。</p>
+<pre><code class="language-markdown">ここは**重要**である。
+論文タイトルなどは *Journal of Philosophy* のように斜体にする。
+</code></pre>
+<h4>リスト</h4>
+<p>ハイフン <code>-</code> で通常の箇条書き、数字 <code>1.</code> で番号付きリストになる。
+インデントすれば入れ子にもできる。</p>
+<pre><code class="language-markdown">- 論点A
+  - 補足1
+- 論点B
+
+1. 前提1
+2. 前提2
+3. 結論
+</code></pre>
+<h4>引用</h4>
+<p>行頭に <code>&gt;</code> を付ける。</p>
+<pre><code class="language-markdown">&gt; ここに引用文を書く。
+&gt; 複数行にわたる場合も、行頭に `&gt;` を付ける。
+</code></pre>
+<p>表組みや脚注などのよりリッチな表現もできる。
+やりたいことが出てきたらその都度調べればよい。</p>
+<h3>ステップ 2. <code>.md</code> という拡張子で保存する</h3>
+<p><code>.txt</code> ではなく <code>.md</code> で保存する。</p>
+<h3>ステップ 3. 適当なツールを使い PDF ファイルに変換する</h3>
+<p>「適当なツール」には色々あるが、簡単な資料作成であれば、「<a href="https://chromewebstore.google.com/detail/markdown-viewer/ckkdlimhmcjmikdlpkmbgfkaikojcbjk?hl=ja" target="_blank" rel="noopener noreferrer">Markdown Viewer</a>」という Google Chrome 拡張機能を使うのが楽だと思う。
+（もっとよいやり方はあるかもしれないが。）
+Markdown Viewer は、本来的には、Markdown 文書を最低限の装飾でもってブラウザ上で表示するためのツールである。
+作成した Markdown 文書をこれを使って Chrome 上で開き、それを Chrome の印刷機能で PDF 化するというわけである。</p>
+<p>これだけだ。
+これだけ覚えておけば、すくなくとも日々の勉強会資料や読書メモを作るのには困らないだろう。</p>
+<h2 id="markdown-だと何がいいのか">Markdown だと何がいいのか</h2>
+<p>Word から Markdown に乗り換えるメリットはいくつかあるが、人文系の研究・勉強会の文脈では主に次の三つが重要だと思う。</p>
+<ol>
+<li><strong>書くことと体裁を整えることを切り離せる</strong>。
+   Word を使っていると、段落をいじった拍子に箇条書きのインデントが崩れるなど、内容とは無関係なストレスに時間を奪われがちである。
+   Markdown では、執筆中は文書の内容だけに集中し、見た目の調整は PDF 変換時に考える、というように切り分けができる<sup id="fnref-3"><a href="#fn-3">[3]</a></sup>。</li>
+</ol>
+
+<div class="inline-note">
+    <p id="fn-3">[3] ただし、これは Markdown に固有のメリットと言うよりは、「マークアップ言語」というもの一般の特徴である。
+2. <strong>プレーンテキストなので軽く、環境に依存しにくい</strong>。
+   <code>.md</code> ファイルはただのテキストファイルである。
+   起動に時間がかかるソフトは不要だし、容量もごく小さい。
+   Word という高価なソフトを使わなくて済む。
+   Word を持ってない人にも共有可能である。
+3. <strong>AI との相性もよい</strong>。
+   プレーンテキストなので、チャット形式で AI とやり取りする際もスムーズにいく。
+   原稿をそのまま貼り付けて推敲や構成のチェックを頼んだり、AI が出力した Markdown をそのまま自分のファイルにコピペしたりしても、問題が起きにくい。&#160; <a href="#fnref-3" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+</div>
+
+        </article>
+
+        <div class="share-links" aria-label="この記事を共有">
+            <span>共有:</span>
+            <a class="js-share-x" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="js-share-bsky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+            <a class="js-share-hatena" target="_blank" rel="noopener noreferrer">はてブ</a>
+            <a href="#" class="js-copy-url">URLをコピー</a>
+        </div>
+
+        <section class="comments" aria-label="コメント">
+        <script src="https://giscus.app/client.js"
+                data-repo="shogo-tsuboi/shogo-tsuboi.github.io"
+                data-repo-id="R_kgDOOgVu_A"
+                data-category="Announcements"
+                data-category-id="DIC_kwDOOgVu_M4DNpDY"
+                data-mapping="pathname"
+                data-strict="0"
+                data-reactions-enabled="0"
+                data-emit-metadata="0"
+                data-input-position="bottom"
+                data-theme="noborder_light"
+                data-lang="ja"
+                crossorigin="anonymous"
+                async>
+        </script>
+        </section>
+
+        <div class="to-top">
+            <a href="#top">ページの先頭へ</a>
+            <a href="/ja/blog/">記事一覧へ</a>
+        </div>
+    </main>
+</div>
+
+<footer>
+&#x1F4E7; tsuboishogo98 at gmail dot com <br>
+<a href="https://philpeople.org/profiles/shogo-tsuboi" target="_blank" rel="noopener noreferrer">PhilPeople</a> <br>
+<a href="https://orcid.org/0009-0004-4500-2648" target="_blank" rel="noopener noreferrer">ORCID</a> <br>
+<a href="https://scholar.google.com/citations?user=lXJKEBEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> <br>
+<a href="https://researchmap.jp/shogo_tsuboi" target="_blank" rel="noopener noreferrer">researchmap</a> <br>
+<a href="https://x.com/TSUBOI_Shogo" target="_blank" rel="noopener noreferrer">X</a>
+</footer>
+
+<script>
+(() => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const url = canonical ? canonical.href : window.location.href;
+    const rawTitle = document.title.replace(/\s*\|\s*坪井祥吾$/, "");
+
+    const encUrl = encodeURIComponent(url);
+    const encText = encodeURIComponent(`${rawTitle} | 坪井祥吾`);
+
+    document.querySelectorAll(".js-share-x").forEach((el) => {
+        el.href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    });
+
+    document.querySelectorAll(".js-share-bsky").forEach((el) => {
+        el.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${rawTitle} | 坪井祥吾 ${url}`)}`;
+    });
+
+    document.querySelectorAll(".js-share-hatena").forEach((el) => {
+        el.href = `https://b.hatena.ne.jp/entry/${url.replace(/^https?:\/\//, "")}`;
+    });
+
+    document.querySelectorAll(".js-copy-url").forEach((el) => {
+        el.addEventListener("click", async (e) => {
+            e.preventDefault();
+            try {
+                await navigator.clipboard.writeText(url);
+                const prev = el.textContent;
+                el.textContent = "コピー済み";
+                setTimeout(() => { el.textContent = prev; }, 1500);
+            } catch {
+                window.prompt("URLをコピーしてください:", url);
+            }
+        });
+    });
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "116d3fa4bee14234b390d89c9c17efbb"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>
