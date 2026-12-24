@@ -32,7 +32,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
     <meta property="og:title" content="[Paper] A Simple Sequent Calculus for Weak Full Grounding">
     <meta property="og:type" content="article">
@@ -47,13 +47,15 @@
 <body>
 
 <header class="top-bar">
-    <div class="site-title" id="top"><a href="/">Shogo Tsuboi</a></div>
-    <nav aria-label="Primary">
-        <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/blog/" aria-current="page">Blog</a></li>
-        </ul>
-    </nav>
+    <div class="top-bar-inner">
+        <div class="site-title" id="top"><a href="/">Shogo Tsuboi</a></div>
+        <nav aria-label="Primary">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/blog/" aria-current="page">Blog</a></li>
+            </ul>
+        </nav>
+    </div>
 </header>
 
 <div class="two-column">
@@ -125,29 +127,29 @@
 
             <p>In this paper, we focus on what Fine (2012a, pp. 50&ndash;53) calls <em>weak full</em> grounding. <sup id="fnref-1"><a href="#fn-1">[1]</a></sup> Intuitively, weak full grounding is an inclusion relation between &lsquo;explanatory roles&rsquo; (Fine 2012a, p. 52). This means that $A$ weakly fully grounds $C$ if and only if the explanatory role of $C$ is included in the explanatory role of $A$. Alternatively, one could say that $A$ weakly fully grounds $C$ if anything explained by $C$ is also explained by $A$. For example, the fact that there is a cactus in my house weakly fully grounds the fact that there is a cactus or an ivy in my house, since anything the latter fact explains&mdash;e.g., the fact that there are some plants in my house&mdash;is explained by the former fact. (For simplicity, we will often refer to weak full grounding simply as &lsquo;grounding&rsquo; in the rest of the paper.)</p>
             <div class="inline-note">
-                <p id="fn-1">[1] The four types of grounding&mdash;weak full grounding, weak partial grounding, strict full grounding, and strict partial grounding&mdash;are distinguished in Fine (2012a, pp. 50&ndash;53). <a href="#fnref-1" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-1">[1] The four types of grounding&mdash;weak full grounding, weak partial grounding, strict full grounding, and strict partial grounding&mdash;are distinguished in Fine (2012a, pp. 50&ndash;53). <a href="#fnref-1" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
             </div>
 
             <p>This characterization can be naturally extended to cases with multiple antecedents and multiple consequents. <sup id="fnref-2"><a href="#fn-2">[2]</a></sup> In the first, many-one case, $A_1, \ldots, A_n$ weakly fully ground $C$ if anything explained by $C$ is also <em>conjunctively</em> explained by $A_1, \ldots, A_n$. In the second, one-many case, $A$ weakly fully grounds $C_1, \ldots, C_m$ if anything <em>disjunctively</em> explained by $C_1, \ldots, C_m$ is also explained by $A$. Hence, in the mixed, many-many case, $A_1, \ldots, A_n$ weakly fully ground $C_1, \ldots, C_m$ if anything disjunctively explained by $C_1, \ldots, C_m$ is also conjunctively explained by $A_1, \ldots, A_n$.</p>
             <div class="inline-note">
-                <p id="fn-2">[2] Litland, however, offers an alternative characterization of many-many grounding (Litland 2016). The difference lies in the case where the grounded are multiple. Litland thinks that $A$ weakly fully grounds $C_1, \ldots, C_m$ if anything conjunctively&mdash;not disjunctively&mdash;explained by $C_1, \ldots, C_m$ is also explained by $A$. (This point is clear in his Definition 4, p. 541.) We will leave further investigation of this difference for another occasion, though. <a href="#fnref-2" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-2">[2] Litland, however, offers an alternative characterization of many-many grounding (Litland 2016). The difference lies in the case where the grounded are multiple. Litland thinks that $A$ weakly fully grounds $C_1, \ldots, C_m$ if anything conjunctively&mdash;not disjunctively&mdash;explained by $C_1, \ldots, C_m$ is also explained by $A$. (This point is clear in his Definition 4, p. 541.) We will leave further investigation of this difference for another occasion, though. <a href="#fnref-2" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
             </div>
 
             <p>In the studies of the logic of grounding, weak full grounding is usually taken as a many-one relation, <sup id="fnref-3"><a href="#fn-3">[3]</a></sup> and is formalized by the many-one sentential operator $\leq$. That is, $\Gamma$ weakly fully ground $C$ is regimented as $\Gamma \leq C$. We refer to $\Gamma \leq C$ as a <em>grounding-formula</em>, or <em>g-formula</em> for short. Note that g-formulas are &lsquo;first-degree,&rsquo; that is to say, our framework does not allow for iterated grounding such as $\Gamma \leq (\Delta \leq C)$.</p>
             <div class="inline-note">
-                <p id="fn-3">[3] On the other hand, one-many or many-many grounding has not been extensively studied. A notable exception is Litland (2016), a work explicitly focused on many-many grounding. <a href="#fnref-3" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-3">[3] On the other hand, one-many or many-many grounding has not been extensively studied. A notable exception is Litland (2016), a work explicitly focused on many-many grounding. <a href="#fnref-3" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
             </div>
 
             <p>Here, let me briefly mention an alternative approach to formalization, namely one which emphasizes the <em>conditions</em> (Genco 2024, 2025; Hill and Poggiolesi 2025; Poggiolesi 2015, 2018, 2020, 2025). This style of formalization treats grounding as a three-part structure consisting of the grounds, the grounded, and the <em>conditions</em>. In contrast, the above formalization is based on a simpler two-part structure, consisting solely of the grounds and the grounded. While comparing these two approaches is an interesting project, such an investigation lies beyond the scope of this paper. We concentrate on the simpler approach, formalizing grounding as a two-part structure without conditions. <sup id="fnref-4"><a href="#fn-4">[4]</a></sup></p>
             <div class="inline-note">
-                <p id="fn-4">[4] I am grateful to an anonymous reviewer for suggesting that this point be made explicit. <a href="#fnref-4" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-4">[4] I am grateful to an anonymous reviewer for suggesting that this point be made explicit. <a href="#fnref-4" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
             </div>
 
             <p>Various axiomatic systems for grounding have already been proposed, and these systems differ from one another in terms of which g-formulas are derivable. <sup id="fnref-5"><a href="#fn-5">[5]</a></sup> In this paper, we focus on a very &lsquo;coarse-grained&rsquo; system $\mathbf{LWG}$, <sup id="fnref-6"><a href="#fn-6">[6]</a></sup> which was presented by Lovett (2020). <sup id="fnref-7"><a href="#fn-7">[7]</a></sup> The system $\mathbf{LWG}$ is depicted in Figure 1.</p>
             <div class="inline-note">
-                <p id="fn-5">[5] For surveys, see Correia (2025). <a href="#fnref-5" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
-                <p id="fn-6">[6] A logic is &lsquo;coarse-grained&rsquo; if it treats many formulas as equivalent. For instance, $\mathbf{LWG}$ does not distinguish $A$, $A \land A$, $A \lor A$, and $\lnot\lnot A$. In contrast, more &lsquo;fine-grained&rsquo; systems, like those proposed by Correia (2017) and Kr&auml;mer (2018, 2021), do make these distinctions. <a href="#fnref-6" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
-                <p id="fn-7">[7] Correia (2010) also proposes a system $\mathbf{G}$, which is equivalent to $\mathbf{LWG}$ (as shown in Lovett 2020, sect. 10). However, $\mathbf{G}$ contains the rules for not only weak full grounding, but also the other three kinds of grounding&mdash;weak partial, strict full, and strict partial. Hence, for simplicity, I prefer $\mathbf{LWG}$ to $\mathbf{G}$. <a href="#fnref-7" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-5">[5] For surveys, see Correia (2025). <a href="#fnref-5" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-6">[6] A logic is &lsquo;coarse-grained&rsquo; if it treats many formulas as equivalent. For instance, $\mathbf{LWG}$ does not distinguish $A$, $A \land A$, $A \lor A$, and $\lnot\lnot A$. In contrast, more &lsquo;fine-grained&rsquo; systems, like those proposed by Correia (2017) and Kr&auml;mer (2018, 2021), do make these distinctions. <a href="#fnref-6" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-7">[7] Correia (2010) also proposes a system $\mathbf{G}$, which is equivalent to $\mathbf{LWG}$ (as shown in Lovett 2020, sect. 10). However, $\mathbf{G}$ contains the rules for not only weak full grounding, but also the other three kinds of grounding&mdash;weak partial, strict full, and strict partial. Hence, for simplicity, I prefer $\mathbf{LWG}$ to $\mathbf{G}$. <a href="#fnref-7" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
             </div>
 
             <figure class="system-figure" id="fig-LWG">
@@ -249,7 +251,7 @@
             </div>
             <p>That is, the sequent $\Gamma \Rightarrow \Delta$ is intended to be interpreted as &lsquo;$\Gamma$ weakly fully grounds $\bigvee\Delta$,&rsquo; or &lsquo;all members of $\Gamma$ together weakly fully ground at least one member of $\Delta$.&rsquo; Or, equivalently, we could interpret the sequent as &lsquo;anything disjunctively explained by $\Delta$ is also conjunctively explained by $\Gamma$,&rsquo; as discussed in the previous section.</p>
             <div class="inline-note">
-                <p id="fn-8">[8] However, we occasionally interpret them as expressing <em>analytic containment</em> when discussing the calculus for analytic containment, particularly in <a href="#sec-duality">Section 4</a>. <a href="#fnref-8" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-8">[8] However, we occasionally interpret them as expressing <em>analytic containment</em> when discussing the calculus for analytic containment, particularly in <a href="#sec-duality">Section 4</a>. <a href="#fnref-8" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
             </div>
 
             <h3 id="subsec-subject-matter">3.1. Subject-matter</h3>
@@ -258,7 +260,7 @@
 
             <p>A sentence's subject matter is what the sentence is <em>about</em>. While philosophers continue to debate the nature of subject matter, with various competing viewpoints and no clear consensus yet, <sup id="fnref-9"><a href="#fn-9">[9]</a></sup> there is less disagreement regarding its formal behavior. In particular, we can adopt a relatively straightforward formal approach to subject matter in a propositional language. Roughly speaking, the subject matter of a formula $A$ can be identified with the set of literals that &lsquo;occur&rsquo; in $A$. This makes intuitive sense: it is quite natural to think that the subject matter of $p \land \lnot q$ is completely determined by $p$ and $\lnot q$. To make this idea precise, we define the notions of positive and negative occurrence (see, for instance, French 2017, Definition 3.1):</p>
             <div class="inline-note">
-                <p id="fn-9">[9] See Hawke (2018) for opposing philosophical views. <a href="#fnref-9" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-9">[9] See Hawke (2018) for opposing philosophical views. <a href="#fnref-9" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
             </div>
 
             <dl>
@@ -275,7 +277,7 @@
 
             <p>Next, we define the subject matter $\sigma(A)$ of a formula $A$ as follows: <sup id="fnref-10"><a href="#fn-10">[10]</a></sup></p>
             <div class="inline-note">
-                <p id="fn-10">[10] This identity condition of subject matter is known as the &lsquo;Angell Condition&rsquo; (Randriamahazaka 2022). Essentially the same condition is adopted in Ferguson (2016) and French (2017). An alternative, more coarse-grained condition&mdash;known as the &lsquo;Parry Condition&rsquo;&mdash;identifies the subject matter of a sentence simply with the set of propositional variables occurring in it. <a href="#fnref-10" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-10">[10] This identity condition of subject matter is known as the &lsquo;Angell Condition&rsquo; (Randriamahazaka 2022). Essentially the same condition is adopted in Ferguson (2016) and French (2017). An alternative, more coarse-grained condition&mdash;known as the &lsquo;Parry Condition&rsquo;&mdash;identifies the subject matter of a sentence simply with the set of propositional variables occurring in it. <a href="#fnref-10" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
             </div>
 
             <dl>
@@ -355,7 +357,7 @@
 
             <p>All initial sequents and rules in $\mathcal{G}_\mathbf{LWG}$ sound natural when interpreted ground-theoretically. <sup id="fnref-11"><a href="#fn-11">[11]</a></sup> For instance, ($\land$L) indicates that, if $\Gamma, A, B$ weakly fully ground $\Delta$, then $\Gamma, A \land B$ also weakly fully ground $\Delta$. This is highly plausible, given that weak full grounding is a relation in which the explanatory role of the grounded is included in that of the grounds. If the explanatory role of $\Delta$ is included in that of $\Gamma, A, B$, then it must also be included in that of $\Gamma, A \land B$. Similar considerations apply to all other rules and initial sequents.</p>
             <div class="inline-note">
-                <p id="fn-11">[11] It is interesting to compare $\mathcal{G}_\mathbf{LWG}$ with the sequent-style systems developed by Poggiolesi (2025) and Hill and Poggiolesi (2025). In particular, there is a similarity between (Initial$^+$) and (Initial$^-$) displayed above and the initial sequents in the system presented by Hill and Poggiolesi (2025). I am grateful to an anonymous reviewer for pointing this out. <a href="#fnref-11" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-11">[11] It is interesting to compare $\mathcal{G}_\mathbf{LWG}$ with the sequent-style systems developed by Poggiolesi (2025) and Hill and Poggiolesi (2025). In particular, there is a similarity between (Initial$^+$) and (Initial$^-$) displayed above and the initial sequents in the system presented by Hill and Poggiolesi (2025). I am grateful to an anonymous reviewer for pointing this out. <a href="#fnref-11" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
             </div>
 
             <p>One characteristic feature of this sequent calculus $\mathcal{G}_\mathbf{LWG}$ lies in its initial sequents. It mandates that, in any initial sequent, its antecedent and its succedent must share a literal <em>and the subject matter of the antecedent must be included in that of the succedent</em>. Another distinguishing feature of $\mathcal{G}_\mathbf{LWG}$ is its similarity to $\mathbf{FDE}$. Indeed, if we replace (Initial$^+$) and (Initial$^-$) with</p>
@@ -498,7 +500,7 @@
                 </dd>
             </dl>
             <div class="inline-note">
-                <p id="fn-12">[12] I am grateful to an anonymous reviewer for suggesting that this point be made explicit. <a href="#fnref-12" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-12">[12] I am grateful to an anonymous reviewer for suggesting that this point be made explicit. <a href="#fnref-12" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
             </div>
 
             <p>For any multiset $\Gamma$, let $\lnot\Gamma := \{ \lnot A \mid A \in \Gamma \}$. By virtue of the derivability of (Identity) and the admissibility of (Weakening L), the admissibility of the following rule is established, which serves as a generalization of the ad-hoc rule ($\lnot$-Introduction$^*$) discussed in <a href="#sec-weak-full-grounding">Section 2</a>.</p>
@@ -800,7 +802,7 @@
             </div>
             <p>as an initial sequent. Given that $\Gamma$ and $\Delta$ are arbitrary, it is somewhat difficult to show that the counterpart of $\Gamma, p \Rightarrow p, \Delta$ is derivable in $\mathbf{LWG}$. To overcome this, we employ a particular trick presented by French (2017). The trick is as follows: <sup id="fnref-13"><a href="#fn-13">[13]</a></sup></p>
             <div class="inline-note">
-                <p id="fn-13">[13] Rohan French (pc) informs me that there is an error in his Lemma 3.9 and Theorem 4.2 which arises from defining $\mathcal{G}_\mathbf{AC}$ using multi-premise context-sharing as opposed to multi-premise context-independent rules. Here we have used the corrected versions of these definitions and results. <a href="#fnref-13" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-13">[13] Rohan French (pc) informs me that there is an error in his Lemma 3.9 and Theorem 4.2 which arises from defining $\mathcal{G}_\mathbf{AC}$ using multi-premise context-sharing as opposed to multi-premise context-independent rules. Here we have used the corrected versions of these definitions and results. <a href="#fnref-13" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
             </div>
 
             <dl>
@@ -1078,7 +1080,7 @@
 
             <p>To conclude, let me briefly remark on an important point implied by our duality result: analytic containment can be characterized in a &lsquo;double-barreled&rsquo; way (Ferguson 2016; Fine 2016); that is, $A$ analytically contains $C$ if and only if (i) $A$ entails $C$ in $\mathbf{FDE}$ and (ii) the subject matter of $A$ <em>includes</em> that of $C$. Consequently, by applying the duality lemma (<a href="#lem-duality">Lemma 4.4</a>), it is easily verified that $A$ weakly fully grounds $C$ if and only if (i) $A$ entails $C$ in $\mathbf{FDE}$ and (ii) the subject matter of $A$ <em>is included in</em> that of $C$. This &lsquo;double-barreled&rsquo; analysis for weak full grounding, I believe, is of philosophical importance. It sheds light on the relationship between grounding and the entailment relation, a prominent topic in the metaphysics of grounding (Hireche 2023; Leuenberger 2014; Skiles 2015; Trogdon 2013). Moreover, this analysis opens the way to developing a logic and semantics for <em>meta-grounding</em>, such as &lsquo;$A$ grounds ($B$ grounds $C$).&rsquo; While the work of Litland (2017, 2018a, 2018b) has extensively investigated the logic of meta-grounding and developed a fascinating proof-theory, it does not offer a semantics of clear philosophical significance. <sup id="fnref-14"><a href="#fn-14">[14]</a></sup> The double-barreled analysis mentioned above could provide a natural and philosophically interesting semantics for meta-grounding if we replace the $\mathbf{FDE}$ entailment condition with a relevant implication. However, further investigation into the logic and semantics for meta-grounding is left for another occasion.</p>
             <div class="inline-note">
-                <p id="fn-14">[14] Litland provides a graph-theoretical semantics for grounding (Litland 2017) and suggests it can be applied to the logic of meta-grounding (Litland 2018b, p. 23). However, as Litland himself admits, that semantics is &lsquo;somewhat artificial&rsquo;; thus, its philosophical importance remains unclear. <a href="#fnref-14" class="fn-backref" aria-label="本文へ戻る">&#x21A9;&#xFE0E;</a></p>
+                <p id="fn-14">[14] Litland provides a graph-theoretical semantics for grounding (Litland 2017) and suggests it can be applied to the logic of meta-grounding (Litland 2018b, p. 23). However, as Litland himself admits, that semantics is &lsquo;somewhat artificial&rsquo;; thus, its philosophical importance remains unclear. <a href="#fnref-14" class="fn-backref" aria-label="Back to text">&#x21A9;&#xFE0E;</a></p>
             </div>
 
             <h3>Acknowledgements</h3>
@@ -1167,12 +1169,22 @@
 </div>
 
 <footer>
-&#x1F4E7; tsuboishogo98 at gmail dot com <br>
-<a href="https://philpeople.org/profiles/shogo-tsuboi" target="_blank" rel="noopener noreferrer">PhilPeople</a> <br>
-<a href="https://orcid.org/0009-0004-4500-2648" target="_blank" rel="noopener noreferrer">ORCID</a> <br>
-<a href="https://scholar.google.com/citations?user=lXJKEBEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> <br>
-<a href="https://researchmap.jp/shogo_tsuboi?lang=en" target="_blank" rel="noopener noreferrer">researchmap</a> <br>
-<a href="https://x.com/TSUBOI_Shogo" target="_blank" rel="noopener noreferrer">X</a>
+    <div class="footer-inner">
+        <div class="footer-group">
+            <p class="footer-heading">Contact</p>
+            <p class="footer-contact">&#x1F4E7; tsuboishogo98 at gmail dot com</p>
+        </div>
+        <div class="footer-group">
+            <p class="footer-heading">Links</p>
+            <ul class="footer-links">
+                <li><a href="https://philpeople.org/profiles/shogo-tsuboi" target="_blank" rel="noopener noreferrer">PhilPeople</a></li>
+                <li><a href="https://orcid.org/0009-0004-4500-2648" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+                <li><a href="https://scholar.google.com/citations?user=lXJKEBEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+                <li><a href="https://researchmap.jp/shogo_tsuboi" target="_blank" rel="noopener noreferrer">researchmap</a></li>
+                <li><a href="https://x.com/TSUBOI_Shogo" target="_blank" rel="noopener noreferrer">X</a></li>
+            </ul>
+        </div>
+    </div>
 </footer>
 
 <script>
