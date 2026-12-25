@@ -3,10 +3,10 @@
 :root {
     --base-color: #FAFAFA;
     --surface-color: #F3F4F4;
-    --text-color: #373737;
-    --muted-color: #686A69;
+    --text-color: #1A1A1A;   /* 元: #373737（しっかり濃い黒寄り） */
+    --muted-color: #4D4F4E;  /* 元: #686A69（補助文字もくっきり） */
     --main-color: #007E66;
-    --sub-color: #949593;
+    --sub-color: #808280;    /* 元: #949593（下線やホバーも少し濃く） */
     --border-color: #E2E4E3;
 }
 
@@ -209,6 +209,25 @@ ul.cv-list li:last-child {
     margin-bottom: 0;
 }
 
+ul.cv-list a,
+.post-list a,
+#profile-text a:not(.lang-switch a) {
+    color: var(--text-color);
+    text-decoration-color: var(--sub-color);
+}
+
+footer a {
+    color: inherit;
+}
+
+ul.cv-list a:hover,
+.post-list a:hover,
+footer a:hover,
+#profile-text a:not(.lang-switch a):hover {
+    color: var(--main-color);
+    text-decoration-color: var(--main-color);
+}
+
 h1, h2, h3, h4, h5 {
     line-height: 1.4;
     letter-spacing: -0.01em;
@@ -379,16 +398,19 @@ footer {
     width: 100%;
     max-width: 1240px;
     margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 2em 5em;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 2em 4em;
 }
 
 .footer-group {
     min-width: 0;
     text-align: left;
+}
+
+.footer-group:first-child {
+    justify-self: end;
 }
 
 .footer-heading {
@@ -497,12 +519,6 @@ mjx-container:not([display="true"]) {
     gap: 0.8rem;
     font-size: 0.9rem;
     color: var(--muted-color);
-}
-
-.comments,
-.giscus {
-    margin-top: 2rem;
-    width: 100%;
 }
 
 .share-links button {
@@ -704,15 +720,8 @@ pre code {
         margin-top: 2rem;
     }
 
-    .col-right > .comments,
-    .col-right > .giscus {
-        order: 7;
-        width: 100%;
-        margin-top: 1.5rem;
-    }
-
     .col-right > .to-top {
-        order: 8;
+        order: 7;
     }
 
     .col-left:has(#profile-picture) {
@@ -740,9 +749,12 @@ pre code {
     }
 
     .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
+        grid-template-columns: 1fr;
         gap: 1.6em;
+    }
+
+    .footer-group:first-child {
+        justify-self: start;
     }
 }
 
@@ -798,8 +810,6 @@ pre code {
     nav,
     .lang-switch,
     .share-links,
-    .comments,
-    .giscus,
     .to-top {
         display: none !important;
     }
@@ -911,7 +921,7 @@ pre code {
         white-space: pre-wrap;
     }
 
-    footer
+    footer {
         background-color: transparent;
         border-top: 1px solid var(--border-color);
         margin-top: 3em;
