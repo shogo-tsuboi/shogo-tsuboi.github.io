@@ -59,8 +59,8 @@ header.top-bar {
     align-items: center;
     flex-wrap: wrap;
     gap: 1.5em;
-    padding-top: 0.7em;
-    padding-bottom: 0.7em;
+    padding-top: 1.4em;
+    padding-bottom: 0.9em;
 }
 
 header.top-bar h1,
@@ -341,7 +341,6 @@ th {
 #profile-text {
     flex: 1;
     min-width: 0;
-    max-width: 65ch;
 }
 
 .lang-switch {
@@ -670,7 +669,7 @@ pre code {
     }
 
     .top-bar-inner {
-        padding-top: 1.1em;
+        padding-top: 1.6em;
         padding-bottom: 1.1em;
         gap: 0.8em 1.5em;
     }
