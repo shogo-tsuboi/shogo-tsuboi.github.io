@@ -99,7 +99,7 @@ nav a[aria-current="page"] {
 
 .one-column {
     width: 100%;
-    max-width: 840px;
+    max-width: 960px;
     margin: 0 auto;
     padding: 2em 2em 5em 2em;
 }
@@ -310,17 +310,27 @@ th {
     line-height: 1.75;
 }
 
+/* トップページ（ワンカラム）のプロフィール領域 */
+.profile-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.4em;
+    margin-bottom: 2.5em;
+}
+
 #profile-picture {
-    width: 100%;
+    width: 220px;
     height: auto;
     object-fit: cover;
     display: block;
-    margin-bottom: 1.2em;
+    flex-shrink: 0;
+    margin-bottom: 0;
     border-radius: 4px;
 }
 
 #profile-text {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
 }
 
 .lang-switch {
@@ -671,9 +681,9 @@ pre code {
         max-height: none;
         overflow-y: visible;
         padding-right: 0;
+        display: contents;
     }
 
-    .col-left:not(:has(#profile-picture)),
     .col-right:has(> article),
     .col-right > article {
         display: contents;
@@ -684,17 +694,17 @@ pre code {
         width: 100%;
     }
 
-    .col-left:not(:has(#profile-picture)) > * {
+    .col-left > * {
         order: 5;
     }
 
-    .col-left:not(:has(#profile-picture)) > p:first-child {
+    .col-left > p:first-child {
         order: 2;
         margin-top: 0;
         margin-bottom: 0.6em;
     }
 
-    .col-left:not(:has(#profile-picture)) > p:not(:first-child) {
+    .col-left > p:not(:first-child) {
         order: 3;
         margin-top: 0;
         margin-bottom: 1.2em;
@@ -702,7 +712,7 @@ pre code {
         line-height: 1.65;
     }
 
-    .col-left:not(:has(#profile-picture)) > .toc {
+    .col-left > .toc {
         order: 4;
         margin: 0 0 1.6em 0;
     }
@@ -724,24 +734,13 @@ pre code {
         order: 7;
     }
 
-    .col-left:has(#profile-picture) {
-        position: static;
-        order: 2;
-        display: flex;
-        align-items: flex-start;
-        gap: 1.25em;
+    .profile-header {
+        gap: 1.5em;
         margin-bottom: 2em;
     }
 
-    #profile-picture {
-        width: 160px;
-        flex-shrink: 0;
-        margin-bottom: 0;
-    }
-
-    #profile-text {
-        flex: 1;
-        min-width: 0;
+    #profile-picture{
+        width: 180px;
     }
 
     footer {
@@ -774,14 +773,14 @@ pre code {
 }
 
 @media (max-width: 480px) {
-    .col-left:has(#profile-picture) {
+    .profile-header {
         flex-direction: column;
+        gap: 1.2em;
     }
 
     #profile-picture {
         width: 100%;
-        max-width: 220px;
-        margin-bottom: 1em;
+        max-width: 260px;
     }
 }
 
@@ -839,9 +838,9 @@ pre code {
         max-height: none;
         overflow-y: visible;
         padding-right: 0;
+        display: contents;
     }
 
-    .col-left:not(:has(#profile-picture)),
     .col-right:has(> article),
     .col-right > article {
         display: contents;
@@ -852,17 +851,17 @@ pre code {
         width: 100%;
     }
 
-    .col-left:not(:has(#profile-picture)) > * {
+    .col-left > * {
         order: 5;
     }
 
-    .col-left:not(:has(#profile-picture)) > p:first-child {
+    .col-left > p:first-child {
         order: 2;
         margin-top: 0;
         margin-bottom: 0.6em;
     }
 
-    .col-left:not(:has(#profile-picture)) > p:not(:first-child) {
+    .col-left > p:not(:first-child) {
         order: 3;
         margin-top: 0;
         margin-bottom: 1.2em;
@@ -870,7 +869,7 @@ pre code {
         line-height: 1.65;
     }
 
-    .col-left:not(:has(#profile-picture)) > .toc {
+    .col-left > .toc {
         order: 4;
         margin: 0 0 1.6em 0;
     }
@@ -883,24 +882,13 @@ pre code {
         margin-top: 0;
     }
 
-    .col-left:has(#profile-picture) {
-        position: static;
-        order: 2;
-        display: flex;
-        align-items: flex-start;
+    .profile-header {
         gap: 1.25em;
         margin-bottom: 2em;
     }
 
     #profile-picture {
         width: 140px;
-        flex-shrink: 0;
-        margin-bottom: 0;
-    }
-
-    #profile-text {
-        flex: 1;
-        min-width: 0;
     }
 
     h1 {
