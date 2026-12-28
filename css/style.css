@@ -3,10 +3,10 @@
 :root {
     --base-color: #FAFAFA;
     --surface-color: #F3F4F4;
-    --text-color: #1A1A1A;   /* 元: #373737（しっかり濃い黒寄り） */
-    --muted-color: #4D4F4E;  /* 元: #686A69（補助文字もくっきり） */
+    --text-color: #1A1A1A;
+    --muted-color: #4D4F4E;
     --main-color: #007E66;
-    --sub-color: #808280;    /* 元: #949593（下線やホバーも少し濃く） */
+    --sub-color: #808280;
     --border-color: #E2E4E3;
 }
 
@@ -220,6 +220,7 @@ ul.cv-list li:last-child {
 }
 
 ul.cv-list a,
+.cv-grid a,
 .post-list a,
 #profile-text a:not(.lang-switch a) {
     color: var(--text-color);
@@ -231,6 +232,7 @@ footer a {
 }
 
 ul.cv-list a:hover,
+.cv-grid a:hover,
 .post-list a:hover,
 footer a:hover,
 #profile-text a:not(.lang-switch a):hover {
@@ -310,12 +312,51 @@ th {
 
 .post-list dt {
     color: var(--muted-color);
-    font-size: 0.92em;
     line-height: 1.75;
     font-variant-numeric: tabular-nums;
 }
 
 .post-list dd {
+    margin: 0;
+    line-height: 1.75;
+}
+
+.post-tag {
+    display: inline-block;
+    font-size: 0.78em;
+    line-height: 1.4;
+    padding: 0.08em 0.5em;
+    margin-left: 0.5em;
+    color: var(--muted-color);
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    vertical-align: 0.1em;
+}
+
+.col-left .post-tags {
+    margin: 0 0 0.9em 0;
+}
+
+.col-left .post-tags .post-tag {
+    margin-left: 0;
+}
+
+/* 業績リスト（2列グリッド） */
+.cv-grid {
+    display: grid;
+    grid-template-columns: 4.5em minmax(0, 1fr);
+    gap: 1.1em 3em;
+    margin: 1.2em 0 0 0;
+}
+
+.cv-grid dt {
+    color: var(--muted-color);
+    line-height: 1.75;
+    font-variant-numeric: tabular-nums;
+}
+
+.cv-grid dd {
     margin: 0;
     line-height: 1.75;
 }
@@ -355,7 +396,7 @@ th {
     color: var(--main-color);
     background-color: transparent;
     border: 1px solid var(--main-color);
-    border-radius: 4px;
+    border-radius: 9999px;
     text-decoration: none;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -415,10 +456,10 @@ footer {
 }
 
 .footer-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    gap: 2em 4em;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2.5em 4em;
 }
 
 .footer-group {
@@ -427,7 +468,7 @@ footer {
 }
 
 .footer-group:first-child {
-    justify-self: end;
+    max-width: 21em;
 }
 
 .footer-heading {
@@ -437,9 +478,23 @@ footer {
     color: var(--text-color);
 }
 
+.footer-about,
 .footer-contact {
     margin: 0;
     line-height: 1.7;
+}
+
+.footer-copy {
+    margin: 0.8em 0 0 0;
+    font-size: 0.85em;
+    color: var(--muted-color);
+}
+
+.footer-note {
+    margin: 0.4em 0 0 0;
+    font-size: 0.78em;
+    line-height: 1.5;
+    color: var(--muted-color);
 }
 
 .footer-links {
@@ -447,13 +502,29 @@ footer {
     margin: 0;
     padding: 0;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.35em;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1em;
 }
 
 .footer-links li {
     margin: 0;
+}
+
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    color: var(--muted-color);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+    color: var(--main-color);
+}
+
+.footer-links svg {
+    display: block;
 }
 
 .formula-container {
@@ -533,9 +604,25 @@ mjx-container:not([display="true"]) {
     flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
-    gap: 0.8rem;
+    gap: 1rem;
     font-size: 0.9rem;
     color: var(--muted-color);
+}
+
+.share-links a {
+    display: inline-flex;
+    align-items: center;
+    color: var(--muted-color);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.share-links a:hover {
+    color: var(--main-color);
+}
+
+.share-links svg {
+    display: block;
 }
 
 .share-links button {
@@ -562,7 +649,7 @@ mjx-container:not([display="true"]) {
     flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
-    gap: 0.7rem;
+    gap: 1.2rem;
     font-size: 0.9rem;
 }
 
@@ -649,6 +736,14 @@ pre code {
     border: none;
     border-radius: 0;
     padding: 0;
+}
+
+/* 書籍リストの書誌情報・リンク */
+.book-meta {
+    margin: -0.4em 0 0.7em 0;
+    font-size: 0.9em;
+    line-height: 1.6;
+    color: var(--muted-color);
 }
 
 @media (max-width: 900px) {
@@ -765,13 +860,14 @@ pre code {
         padding: 1.8em 0;
     }
 
-    .footer-inner {
-        grid-template-columns: 1fr;
+.footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
         gap: 1.6em;
     }
 
-    .footer-group:first-child {
-        justify-self: start;
+.footer-group:first-child {
+        max-width: none;
     }
 }
 
@@ -786,6 +882,27 @@ pre code {
     }
 
     .post-list dd:last-child {
+        margin-bottom: 0;
+    }
+
+    .cv-grid {
+        grid-template-columns: 1fr;
+        gap: 0.15em;
+    }
+
+    .cv-grid dt:empty {
+        display: none;
+    }
+
+    .cv-grid dt:not(:empty) {
+        margin-top: 1em;
+    }
+
+    .cv-grid dd {
+        margin-bottom: 0.9em;
+    }
+
+    .cv-grid dd:last-child {
         margin-bottom: 0;
     }
 }
