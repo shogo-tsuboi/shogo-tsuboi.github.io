@@ -415,8 +415,9 @@ th {
     padding: 0.2em 0.65em 0 0.65em;
     font-size: 0.85em;
     line-height: 1.4;
-    color: var(--base-color);
-    background-color: var(--sub-color);
+    color: var(--text-color);
+    background-color: transparent;
+    border: 1px solid var(--text-color);
     border-radius: 9999px;
     text-decoration: none;
     transition: background-color 0.15s ease, color 0.15s ease;
@@ -425,6 +426,7 @@ th {
 .lang-switch a:hover {
     background-color: var(--main-color);
     color: var(--base-color);
+    border: 1px solid var(--main-color);
 }
 
 .toc {
